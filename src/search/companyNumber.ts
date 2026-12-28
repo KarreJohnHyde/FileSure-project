@@ -24,6 +24,8 @@ export interface NumberPart {
 
 const OWNERSHIP: Record<string, string> = { PTC: 'Private limited company', PLC: 'Public limited company' }
 
+export const stateCode = (companyNumber: string): string => companyNumber.slice(6, 8)
+
 /** Splits a company number into its six parts, in order. */
 export function readCompanyNumber(company: Pick<Company, 'companyNumber' | 'state'>): NumberPart[] {
   const part = (start: number, end: number, label: string, meaning?: string): NumberPart => {

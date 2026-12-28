@@ -29,12 +29,15 @@ export type ParsedQuery =
   | { kind: 'number'; value: string }
   | NameQuery
 
+/** State names by the lower-case code used in company numbers, e.g. tg: Telangana */
+export type StateCodes = ReadonlyMap<string, string>
+
 const closeTo = (word: string | undefined, target: string): boolean =>
   word !== undefined && (word === target || (target.length >= 5 && editDistance(word, target) <= 1))
 
 /** Finds a state, written as usual ("Tamil Nadu") or as one word ("Tamilnadu"), and takes it out of the words. */
-function takeState(words: string[], states: readonly string[]): string | null {
-  for (const state of states) {
+function takeStateName(words: string[], states: StateCodes): string | null {
+  for (const state of states.values()) {
     const parts = normalizeText(state).split(' ')
     for (const spelling of [parts, [parts.join('')]]) {
       const start = words.findIndex((_, i) => spelling.every((part, j) => closeTo(words[i + j], part)))
@@ -46,12 +49,18 @@ function takeState(words: string[], states: readonly string[]): string | null {
   return null
 }
 
+/** Finds "TG" after a name. On its own, a two-letter word is more likely the start of a name. */
+function takeStateCode(words: string[], states: StateCodes): string | null {
+  const at = words.findIndex((word, i) => i > 0 && states.has(word))
+  return at > 0 ? states.get(words.splice(at, 1)[0]!)! : null
+}
+
 function takeYear(words: string[]): string | null {
   const at = words.findIndex((word) => /^(19|20)\d\d$/.test(word))
   return at >= 0 ? words.splice(at, 1)[0]! : null
 }
 
-export function parseQuery(raw: string, vocabulary: Vocabulary, states: readonly string[]): ParsedQuery {
+export function parseQuery(raw: string, vocabulary: Vocabulary, states: StateCodes): ParsedQuery {
   const text = raw.trim()
   if (text === '') return { kind: 'empty' }
 
@@ -66,7 +75,7 @@ export function parseQuery(raw: string, vocabulary: Vocabulary, states: readonly
   if (fragment) return { kind: 'number', value: fragment }
 
   const words = [...new Set(toWords(text))]
-  const state = takeState(words, states)
+  const state = takeStateName(words, states) ?? takeStateCode(words, states)
   const year = takeYear(words)
 
   const parsed = repairSpacing(words, vocabulary).map((word): QueryWord => {

@@ -1,4 +1,4 @@
-import { findByNumber } from './companyNumber'
+import { findByNumber, stateCode } from './companyNumber'
 import { countFacets, passes } from './filters'
 import { toWords } from './normalize'
 import { parseQuery, type NameQuery } from './parseQuery'
@@ -63,7 +63,7 @@ export function createSearchEngine(companies: readonly Company[]): SearchEngine 
     formerName: company.formerName ? toWords(company.formerName) : null,
   }))
   const vocabulary = createVocabulary(index.flatMap((e) => (e.formerName ? [e.name, e.formerName] : [e.name])))
-  const states = [...new Set(companies.map((c) => c.state))]
+  const states = new Map(companies.map((c) => [stateCode(c.companyNumber).toLowerCase(), c.state]))
   const alphabetical = [...companies].sort(compareNeutrally)
 
   function listAll(): Found {

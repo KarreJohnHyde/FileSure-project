@@ -312,6 +312,21 @@ describe('states and repeated words', () => {
     expect(hits.every((hit) => hit.company.state === state)).toBe(true)
   })
 
+  it.each([
+    ['Manthan Logistics TG 1997', 'U16488TG1997PTC100685'],
+    ['manthan logistics ka', 'U41667KA1994PTC104110'],
+    ['Manthan Logistics MH', 'U36240MH2012PTC125756'],
+  ])('reads the state code in "%s", as shown in company numbers', (query, first) => {
+    const response = engine.search({ query })
+    expect(response.hits[0]?.company.companyNumber).toBe(first)
+    expect(response.ignoredWords).toEqual([])
+  })
+
+  it('does not take a state code typed alone as a state: it is the start of a name', () => {
+    const names = engine.search({ query: 'ka' }).hits.map((hit) => hit.company.name)
+    expect(names[0]).toMatch(/^Kaveriya/)
+  })
+
   it('reads a word typed twice as one word', () => {
     const twice = engine.search({ query: 'bluepeak bluepeak' })
     const once = engine.search({ query: 'bluepeak' })
