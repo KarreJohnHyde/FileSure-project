@@ -1,0 +1,32 @@
+# Decisions
+
+**Search in the browser, no server.** The whole list is 61 kB and a search takes about 2 ms. A server
+or database would add cost, delay and something to break. It would be the wrong choice for the real
+register of millions of companies. There, the same word-by-word idea belongs in a search index on a server.
+
+**Our own word matching, not Fuse.js.** The first plan was to use Fuse.js. It was measured against
+this engine on the same searches. In its default settings it returned something for 43 of 50
+businesses that are not in the list. In its word-by-word mode that fell to 6, but it missed more
+misspelt names. This engine returned nothing for all 50. Someone checking a company needs
+to trust "no match", so that decided it. Fuse.js does better when two letters are wrong inside one
+short word; see [known limits](KNOWN_LIMITATIONS.md). It remains a development tool for the comparison.
+
+**Never merge companies by name.** 308 of the 600 share a name with another. Every company keeps its
+own row, and rows that share a name say so.
+
+**A near number is not a match.** Company numbers are legal identifiers. One wrong digit gets "No exact
+match", then the closest number with the difference marked.
+
+**Former names count almost as much as current ones.** 53 former names now belong to a different
+company. The present holder comes first, the former one follows, and the page says which is which.
+
+**No preference for active companies.** Status only settles ties. Someone looking for a struck-off
+company should not have to dig for it.
+
+**The search lives in the web address.** It can be shared and bookmarked, and Back works.
+
+**FileSure's own look.** The first plan suggested blue and Inter. filesure.in uses purple, navy and
+Geist, and the task is to build something that could go live there tomorrow.
+
+**Left out on purpose:** sign-in, an AI model behind the search, charts, saved searches, and any
+company detail that is not in the CSV.

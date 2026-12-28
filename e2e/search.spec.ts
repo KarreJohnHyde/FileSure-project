@@ -219,7 +219,7 @@ for (const [width, height] of SIZES) {
       )
       expect(clipped, 'runs off the edge').toEqual([])
 
-      const { violations } = await new AxeBuilder({ page }).analyze()
+      const { violations } = await new AxeBuilder({ page }).options({ rules: { 'target-size': { enabled: true } } }).analyze()
       expect(violations.map((v) => `${v.id}: ${v.nodes[0]!.html}`)).toEqual([])
     })
   }

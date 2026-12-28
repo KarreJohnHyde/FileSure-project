@@ -30,11 +30,17 @@ that has or had that name comes before anything else.
 | Former names, two words misspelt | 80 | This project | 100.0% | 100.0% | 100.0% | 1.000 | 96.3% |
 | Former names, two words misspelt | 80 | Fuse.js, default settings | 92.5% | 100.0% | 100.0% | 0.960 | 87.5% |
 | Former names, two words misspelt | 80 | Fuse.js, word-by-word mode | 95.0% | 100.0% | 100.0% | 0.975 | 88.8% |
+| Current names, two typos in the first word | 371 | This project | 97.6% | 97.6% | 97.6% | 0.976 | 97.6% |
+| Current names, two typos in the first word | 371 | Fuse.js, default settings | 88.7% | 99.2% | 100.0% | 0.937 | 84.9% |
+| Current names, two typos in the first word | 371 | Fuse.js, word-by-word mode | 90.6% | 93.5% | 94.1% | 0.921 | 87.3% |
+| Current names, two typos in each of two words | 371 | This project | 86.3% | 87.9% | 90.0% | 0.880 | 85.4% |
+| Current names, two typos in each of two words | 371 | Fuse.js, default settings | 79.0% | 98.7% | 100.0% | 0.885 | 72.8% |
+| Current names, two typos in each of two words | 371 | Fuse.js, word-by-word mode | 73.6% | 78.4% | 79.2% | 0.760 | 71.7% |
 | Hand-written misspellings | 50 | This project | 100.0% | 100.0% | 100.0% | 1.000 | 100.0% |
 | Hand-written misspellings | 50 | Fuse.js, default settings | 94.0% | 98.0% | 100.0% | 0.964 | 80.0% |
 | Hand-written misspellings | 50 | Fuse.js, word-by-word mode | 92.0% | 98.0% | 98.0% | 0.947 | 80.0% |
 
-Missed by this project: none.
+Missed by this project: `qllon agro india`, `gianr infra`, `udyna textiles india`, `hirnr chemicals`, `qllon textiles`, `deiri infra india`, `gina chemicals india`, `arsaohan software`, `giarr foods india`, `qulon gor india`, `buepeka tadng`, `irar ihnfa india`, `kavpiya ood`, `vvasunhdra stxes india`, `harboruyl ttees india`, `tarazngink ianra`, `chamdiak inar`, `aaran rtseels`, `mapthbn insar`, `pfaravtiya tnfa`, `ignar heafthacre`, `gimrnahr tsels india`, `yashodekeb fira india`, `rohan ixfrza india`, `alconfy scees`, `dvgri healthcae india`, `gigar stels`, `everilze teezs`, `yjaldharz infaqr`, `zephyusr ihnfa`, `gniar wpfoods india`, `dginrar ading`, `tarrngini etels`, `mntan texttilse`, `indryaan fos`, `arhan rolgistics india`, `yahpsodeep weods`, `vansdhra etxtilse`, `partviya ledctricals india`, `jnaldhaar seeas`, `udavn softrwae`, `ylotuefield ods`, `blcpeak intar`, `dyan agor`, `shyzdriya sbels india`, `dlyan tels india`.
 
 ## Companies that are not in the list
 
@@ -48,5 +54,5 @@ Missed by this project: none.
 
 ## Speed
 
-952 misspelt searches over 600 companies, in Node 22.24.0 on the build machine:
-median 1.36 ms, 95th percentile 2.19 ms.
+1694 misspelt searches over 600 companies, in Node 22.24.0 on the build machine:
+median 1.43 ms, 95th percentile 1.98 ms.

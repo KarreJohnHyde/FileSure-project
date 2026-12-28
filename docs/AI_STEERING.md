@@ -1,0 +1,48 @@
+# Working with AI on this project
+
+The AI assistant wrote this log from its working session, covering the build only. The full chats
+belong in [ai-chats](../ai-chats) and are the real record.
+
+## Who did what
+
+**Karre John Hyde** set the direction: the brief, the first plan and its targets, the rules (use only
+the supplied companies, never merge by name, never invent results, no paid services), and the
+assessment to design for.
+
+**The AI assistant** checked the data, wrote the code, tests and documents, and measured the result.
+
+## Where the build left the first plan
+
+| The plan said | What was built | Why |
+| --- | --- | --- |
+| Fuse.js for fuzzy search | Word-by-word correction | Measured side by side. Fuse.js returned results for 43 of 50 absent businesses in default settings; this returned none. |
+| Blue, Inter | Purple, navy, Geist | That is what filesure.in uses |
+| Figma file first | Designed in the browser, checked with screenshots | The deliverable is a page, and time went to testing it |
+
+## What the AI got wrong, how it showed, and the fix
+
+1. **Punctuation twins tied.** "Infra (India)" and "Infra India" are different companies. The first
+   ranking scored them the same. A test over all 600 names caught it. An exact character match now
+   breaks the tie.
+2. **A wrong test, not wrong code.** The assistant expected five answers for "Manthan Logistics" and
+   got six. The CSV showed a sixth, Manthan Logistics Limited in Kerala. The test was corrected from the data.
+3. **A page that contradicted itself.** For a mistyped number it said "1 company matches" and "No
+   company has the number" together. No test failed; reading the screenshot showed it. It now says "No exact match".
+4. **A check that hid the bug it was for.** The phone page passed the "does not scroll sideways" test
+   because the assistant's own styling cut off whatever stuck out. Checking each element for clipping
+   exposed it, and the layout was fixed.
+5. **A search that crashed the page.** Typing `constructor` hit a built-in JavaScript property, because
+   the spelling table was a plain object. Trying odd words by hand found it. A failing test came
+   first, then the table became a `Map`.
+6. **A fix that broke the design.** Hiding rows behind the search box also covered its top border.
+   All tests still passed; the next screenshot showed it. The masking was replaced by a simple wrapper.
+7. **A test that could not fail.** It compared a field that does not exist, so nothing equalled
+   nothing. The type checker caught it.
+8. **Buttons too small to touch.** The accessibility check had that rule switched off, and Lighthouse
+   reported it. The rule is on now, failed 13 times, and passes since the fix.
+
+## What this showed
+
+- Passing tests did not mean a good page. Items 3 and 6 were only visible by looking.
+- Expected answers have to come from the data. An answer taken from the code proves nothing.
+- A second, independent tool finds what the first was not set up to see, as in item 8.
