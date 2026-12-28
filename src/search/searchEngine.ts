@@ -3,19 +3,18 @@ import { countFacets, passes } from './filters'
 import { toWords } from './normalize'
 import { parseQuery, type NameQuery } from './parseQuery'
 import { compareNeutrally, rankNames, type IndexedCompany, type RankedNames } from './rankNames'
-import type { Company, Outcome, SearchHit, SearchRequest, SearchResponse, SortOrder } from './types'
+import type { Company, SearchHit, SearchRequest, SearchResponse, SortOrder } from './types'
 import { createVocabulary, WEIGHT, type Vocabulary } from './vocabulary'
 
 export interface SearchEngine {
   search(request: SearchRequest): SearchResponse
 }
 
-type Found = Pick<SearchResponse, 'hits' | 'correctedQuery' | 'ignoredWords' | 'partial' | 'suggestions'> & {
-  outcome: Outcome
-}
+type Found = Omit<SearchResponse, 'unfilteredTotal' | 'facets'>
 
 const NOTHING: Omit<Found, 'outcome'> = {
   hits: [],
+  readAsNumber: null,
   correctedQuery: null,
   ignoredWords: [],
   partial: false,
@@ -86,7 +85,7 @@ export function createSearchEngine(companies: readonly Company[]): SearchEngine 
       matchedWords: NO_WORDS,
       numberDifferences: differences,
     }))
-    return { ...NOTHING, outcome: hits.length > 0 ? 'results' : 'no_match', hits }
+    return { ...NOTHING, outcome: hits.length > 0 ? 'results' : 'no_match', hits, readAsNumber: value }
   }
 
   function findName(query: NameQuery): Found {

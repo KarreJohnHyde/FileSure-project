@@ -16,6 +16,8 @@ export const isCompanyNumber = (text: string) => FULL_NUMBER.test(text)
 
 export interface NumberPart {
   text: string
+  /** Position of the first character in the whole number */
+  start: number
   label: string
   meaning: string
 }
@@ -24,15 +26,18 @@ const OWNERSHIP: Record<string, string> = { PTC: 'Private limited company', PLC:
 
 /** Splits a company number into its six parts, in order. */
 export function readCompanyNumber(company: Pick<Company, 'companyNumber' | 'state'>): NumberPart[] {
-  const n = company.companyNumber
-  const ownership = n.slice(12, 15)
+  const part = (start: number, end: number, label: string, meaning?: string): NumberPart => {
+    const text = company.companyNumber.slice(start, end)
+    return { text, start, label, meaning: meaning ?? text }
+  }
+  const listed = company.companyNumber.startsWith('L')
   return [
-    { text: n.slice(0, 1), label: 'Stock exchange', meaning: n.startsWith('L') ? 'Listed' : 'Not listed' },
-    { text: n.slice(1, 6), label: 'Industry code', meaning: n.slice(1, 6) },
-    { text: n.slice(6, 8), label: 'State', meaning: company.state },
-    { text: n.slice(8, 12), label: 'Year', meaning: n.slice(8, 12) },
-    { text: ownership, label: 'Type', meaning: OWNERSHIP[ownership] ?? ownership },
-    { text: n.slice(15), label: 'Registration number', meaning: n.slice(15) },
+    part(0, 1, 'Stock exchange', listed ? 'Listed' : 'Not listed'),
+    part(1, 6, 'Industry code'),
+    part(6, 8, 'State', company.state),
+    part(8, 12, 'Year'),
+    part(12, 15, 'Type', OWNERSHIP[company.companyNumber.slice(12, 15)]),
+    part(15, 21, 'Registration number'),
   ]
 }
 

@@ -65,6 +65,8 @@ export interface SearchResponse {
   /** Matches before the state and status filters */
   unfilteredTotal: number
   facets: Facets
+  /** Set when the text was treated as a company number, or part of one */
+  readAsNumber: string | null
   /** The spelling actually searched for, when it differs from what was typed */
   correctedQuery: string | null
   /** Words left out because no company name contains anything like them */

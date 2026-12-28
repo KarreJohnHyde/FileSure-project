@@ -29,17 +29,17 @@ export type ParsedQuery =
   | { kind: 'number'; value: string }
   | NameQuery
 
+const closeTo = (word: string | undefined, target: string): boolean =>
+  word !== undefined && (word === target || (target.length >= 5 && editDistance(word, target) <= 1))
+
+/** Finds a state, written as usual ("Tamil Nadu") or as one word ("Tamilnadu"), and takes it out of the words. */
 function takeState(words: string[], states: readonly string[]): string | null {
   for (const state of states) {
     const parts = normalizeText(state).split(' ')
-    const start = words.findIndex((_, i) =>
-      parts.every((part, j) => {
-        const word = words[i + j]
-        return word !== undefined && (word === part || (part.length >= 5 && editDistance(word, part) <= 1))
-      }),
-    )
-    if (start >= 0) {
-      words.splice(start, parts.length)
+    for (const spelling of [parts, [parts.join('')]]) {
+      const start = words.findIndex((_, i) => spelling.every((part, j) => closeTo(words[i + j], part)))
+      if (start < 0) continue
+      words.splice(start, spelling.length)
       return state
     }
   }
@@ -65,7 +65,7 @@ export function parseQuery(raw: string, vocabulary: Vocabulary, states: readonly
   const fragment = asNumberFragment(text)
   if (fragment) return { kind: 'number', value: fragment }
 
-  const words = toWords(text)
+  const words = [...new Set(toWords(text))]
   const state = takeState(words, states)
   const year = takeYear(words)
 

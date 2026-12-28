@@ -288,3 +288,34 @@ describe('empty, wrong and very long input', () => {
     expect(search('<script>alert(1)</script>').hits).toEqual([])
   })
 })
+
+describe('words that are also JavaScript property names', () => {
+  // Found by hand: "constructor" crashed the page, because the spelling table was a plain object.
+  it.each(['constructor', 'toString', '__proto__', 'valueOf', 'hasOwnProperty'])('treats "%s" as an ordinary word', (query) => {
+    expect(engine.search({ query }).outcome).toBe('no_match')
+  })
+
+  it('still finds the company when one is in the search', () => {
+    expect(engine.search({ query: 'Manthan Logistics constructor' }).hits[0]?.company.name).toMatch(/^Manthan Logistics/)
+  })
+})
+
+describe('states and repeated words', () => {
+  it.each([
+    ['Tamilnadu', 'Tamil Nadu'],
+    ['westbengal', 'West Bengal'],
+    ['Uttarpradesh', 'Uttar Pradesh'],
+    ['Tamilnad', 'Tamil Nadu'],
+  ])('reads "%s" as %s', (query, state) => {
+    const { hits } = engine.search({ query })
+    expect(hits).toHaveLength(rows.filter((row) => row.state === state).length)
+    expect(hits.every((hit) => hit.company.state === state)).toBe(true)
+  })
+
+  it('reads a word typed twice as one word', () => {
+    const twice = engine.search({ query: 'bluepeak bluepeak' })
+    const once = engine.search({ query: 'bluepeak' })
+    expect(twice.partial).toBe(false)
+    expect(twice.hits.map((hit) => hit.company.companyNumber)).toEqual(once.hits.map((hit) => hit.company.companyNumber))
+  })
+})
