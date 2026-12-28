@@ -4989,3 +4989,503 @@ That's FileSure's full checklist, so I'll check each point against what exists n
 > Tool: `Firecrawl: firecrawl_scrape` - https://filesure-company-search-pi.vercel.app/?q=Manthan+Logistics&state=Telangana&status=Active
 
 > Tool: `Firecrawl: firecrawl_scrape` - https://filesure-company-search-pi.vercel.app/?q=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+
+> Tool: `Bash` - Commit the chat export, rebuild the push zip, retest the command and retry my own push
+
+> Tool: `SendUserFile` - FileSure-push.zip is the complete project, now with this chat in ai-chats. The .md file is that chat export, so you can check that your messages are there in fu
+
+> Tool: `WrapUp`
+
+The app covers everything in sections 1 and 2 of that list. Of the four things you have to submit, only the live link is ready.
+
+## The app
+I tested the first six on the [live page](https://filesure-company-search-pi.vercel.app):
+
+| Requirement | Result |
+| --- | --- |
+| Misspelt name | `Manthn Logstics` finds the Manthan Logistics companies |
+| Misspelt old name | `Everlne Fods` finds Quillon Agro India, formerly Everline Foods |
+| Wrong company number | Says "No exact match" and shows the closest one |
+| Telling near-twins apart | State, date, capital, status and number on every result |
+| State and status filters | Telangana + Active leaves 2 Manthan Logistics companies |
+| No match, or very long text | Clear message and what to do next |
+| Phone and laptop | 47 browser tests passed at five screen sizes |
+
+All 123 unit tests passed too. I haven't tested Safari, Firefox or a real phone.
+
+## What you submit
+
+| Item | Status |
+| --- | --- |
+| Live link | **Ready** |
+| GitHub code | **Not there yet** |
+| AI chats | This chat is exported and in the new zip. **Your ChatGPT chats are missing.** |
+| Video | **You still need to record it** |
+
+This chat's export leaves out tool output and my private reasoning. Your email address isn't in it, but your PC name and Vercel team name are, and the repository is public.
+
+## Do these in order
+1. **Push the code.** Download the new `FileSure-push.zip` above into Downloads without unzipping it. Then paste this line into PowerShell:
+
+```bash
+$z = Get-ChildItem "$HOME\Downloads\FileSure-push*.zip" | Sort-Object LastWriteTime | Select-Object -Last 1; $d = "$HOME/FileSure-" + (Get-Date -Format HHmmss); if ($z) { Expand-Archive $z.FullName $d; git -C "$d/FileSure" push origin main } else { "ZIP NOT FOUND in Downloads" }
+```
+
+   It worked if the last line is `7bd2f78..7bfab87  main -> main`. If a GitHub window opens, sign in as `KarreJohnHyde`.
+
+2. **Add your ChatGPT chats.** Save each one as `.md` with a chat-export browser extension, then upload them at https://github.com/KarreJohnHyde/FileSure-project/upload/main/ai-chats. Copy their share links for the form too.
+3. **Steer the project yourself.** AI steering is worth 35 points, and this chat shows few decisions of your own. Try the live page and tell me one or two things you'd change. I'll make the changes and update the chat export.
+4. **Record the video, then submit the form** before 29 December, 11:59 pm India time. `docs/AI_STEERING.md` lists real mistakes I made and how they were fixed.
+
+After you run the new command in PowerShell, what does it print?
+
+
+---
+
+## Automatic check
+
+_2026-12-28 16:17 UTC_
+
+Stop hook feedback:
+[command hook 1]: There are commit(s) on branch 'claude/funny-babbage-f56l7f' that GitHub will show as Unverified (missing signature, or committer email is not noreply@anthropic.com):
+7bfab87 221697050+KarreJohnHyde@users.noreply.github.com
+34b8970 221697050+KarreJohnHyde@users.noreply.github.com
+ff4786a 221697050+KarreJohnHyde@users.noreply.github.com
+0461324 221697050+KarreJohnHyde@users.noreply.github.com
+3168912 221697050+KarreJohnHyde@users.noreply.github.com
+083e5f1 221697050+KarreJohnHyde@users.noreply.github.com
+eb9ec4f 221697050+KarreJohnHyde@users.noreply.github.com
+Please run 'git config user.email noreply@anthropic.com && git config user.name Claude', then 'git commit --amend --no-edit --reset-author' for the tip commit, or 'git rebase --exec "git commit --amend --no-edit --reset-author" eb9ec4f4696a3e9565393070fb37161788ab6f47^' for earlier commits, then push.
+If your last message asked the user a question, ask it again in full at the end of your reply.
+
+
+---
+
+## Claude replied
+
+_2026-12-28 16:17 UTC_
+
+The automatic check asked again to re-author your commits as "Claude". I've left them in your name, as you asked, and you don't need to do anything about it.
+
+The next step is still to push the code. Download the newest `FileSure-push.zip` into your Downloads folder without unzipping it, then paste this line into PowerShell:
+
+```bash
+$z = Get-ChildItem "$HOME\Downloads\FileSure-push*.zip" | Sort-Object LastWriteTime | Select-Object -Last 1; $d = "$HOME/FileSure-" + (Get-Date -Format HHmmss); if ($z) { Expand-Archive $z.FullName $d; git -C "$d/FileSure" push origin main } else { "ZIP NOT FOUND in Downloads" }
+```
+
+It worked if the last line is `7bd2f78..7bfab87  main -> main`. If you see anything else, copy the text and paste it here.
+
+After that, these are left:
+- **ChatGPT chats:** export them as `.md` files into `ai-chats`.
+- **Your own changes:** tell me one or two things you'd change on the [live page](https://filesure-company-search-pi.vercel.app).
+- **Video and form:** record the video, then submit before 29 December, 11:59 pm India time.
+
+After you run the new command in PowerShell, what does it print?
+
+
+---
+
+## You typed
+
+_2026-12-28 16:19 UTC_
+
+_(screenshot attached)_
+
+
+---
+
+## Claude replied
+
+_2026-12-28 16:19 UTC_
+
+Your screenshot helps a lot. You're signed in as the right account, and the page confirms the code hasn't arrived. I'll retry my own push once more, then prepare the files for the quickest route from the page you have open.
+
+> Tool: `Bash` - Retry my push and rebuild the browser-upload zip, checking every file
+
+> Tool: `SendUserFile` - Extract this one, then drag what's inside onto GitHub's upload page. It holds all 78 project files, including this chat.
+
+> Tool: `WrapUp`
+
+Thanks, that screenshot helps a lot. You're signed in to the right account and on the right page, but the project files aren't there yet, only `LICENSE` and `README.md`. You can add them from that same page, with no PowerShell.
+
+**First, get the files ready**
+1. Download the new `FileSure-files.zip` above.
+2. In your Downloads folder, right-click it, choose **Extract All**, then **Extract**.
+3. A folder opens. You should see `src`, `docs`, `tests` and `package.json` in it. Leave it open.
+
+**Then, on the GitHub page in your screenshot**
+
+4. Click **Add file**, just left of the green **Code** button, then **Upload files**.
+5. Go back to the folder and press **Ctrl+A** to select everything.
+6. Drag it all onto the GitHub page, where it says "Drag files here". It helps to put the two windows side by side.
+7. Wait until all 78 files have finished uploading.
+8. Scroll to the bottom and click the green **Commit changes** button. Nothing is saved until you do.
+
+GitHub then takes you back to the page in your screenshot. It worked if you see `src`, `docs` and `tests` in the list and **2 Commits** instead of 1. You'll still be the only contributor.
+
+Use either this or the PowerShell command, not both. If you get stuck, send another screenshot like this one.
+
+Once the files are up, I'll check that all 78 arrived correctly. Then the main things left are your ChatGPT chats (I can see a "Build Company…" one open in your browser), any changes you want to the page, and your video.
+
+After you press Commit changes, does the page show a `src` folder?
+
+
+---
+
+## Automatic check
+
+_2026-12-28 16:19 UTC_
+
+Stop hook feedback:
+[command hook 1]: There are commit(s) on branch 'claude/funny-babbage-f56l7f' that GitHub will show as Unverified (missing signature, or committer email is not noreply@anthropic.com):
+7bfab87 221697050+KarreJohnHyde@users.noreply.github.com
+34b8970 221697050+KarreJohnHyde@users.noreply.github.com
+ff4786a 221697050+KarreJohnHyde@users.noreply.github.com
+0461324 221697050+KarreJohnHyde@users.noreply.github.com
+3168912 221697050+KarreJohnHyde@users.noreply.github.com
+083e5f1 221697050+KarreJohnHyde@users.noreply.github.com
+eb9ec4f 221697050+KarreJohnHyde@users.noreply.github.com
+Please run 'git config user.email noreply@anthropic.com && git config user.name Claude', then 'git commit --amend --no-edit --reset-author' for the tip commit, or 'git rebase --exec "git commit --amend --no-edit --reset-author" eb9ec4f4696a3e9565393070fb37161788ab6f47^' for earlier commits, then push.
+If your last message asked the user a question, ask it again in full at the end of your reply.
+
+
+---
+
+## Claude replied
+
+_2026-12-28 16:19 UTC_
+
+The automatic check asked again to re-author your commits as "Claude". I've left them in your name, as you asked, and you don't need to do anything about it.
+
+The next step is still the upload, starting from the GitHub page in your screenshot:
+
+1. Download the new `FileSure-files.zip`, right-click it and choose **Extract All**.
+2. On the GitHub page, click **Add file**, then **Upload files**.
+3. In the extracted folder, press **Ctrl+A** and drag everything onto the GitHub page.
+4. Wait until all 78 files have finished uploading, then scroll down and click the green **Commit changes** button.
+
+It worked if you see `src`, `docs` and `tests` in the list. If you get stuck, send another screenshot.
+
+After you press Commit changes, does the page show a `src` folder?
+
+
+---
+
+## You typed
+
+_2026-12-28 16:21 UTC_
+
+Check GitHub now
+
+> Tool: `Bash` - Check whether the upload reached GitHub and matches the tested code
+
+> Tool: `WrapUp`
+
+
+---
+
+## Claude replied
+
+_2026-12-28 16:21 UTC_
+
+Not there yet. At 9:51 pm India time, GitHub still had 2 of the 78 files and no new commit. If the files were still uploading when you pressed the button, let them finish, then click the green **Commit changes** button at the bottom of that page.
+
+If you haven't started, let's take it one small step at a time:
+
+1. Open this page in the browser where you're signed in: https://github.com/KarreJohnHyde/FileSure-project/upload/main
+2. Take a screenshot and send it here, like you did last time.
+
+Don't worry about the zip or dragging yet. From the screenshot I can tell you exactly what to click next.
+
+Can you open that upload page and send me a screenshot of it?
+
+
+---
+
+## Automatic check
+
+_2026-12-28 16:21 UTC_
+
+Stop hook feedback:
+[command hook 1]: There are commit(s) on branch 'claude/funny-babbage-f56l7f' that GitHub will show as Unverified (missing signature, or committer email is not noreply@anthropic.com):
+7bfab87 221697050+KarreJohnHyde@users.noreply.github.com
+34b8970 221697050+KarreJohnHyde@users.noreply.github.com
+ff4786a 221697050+KarreJohnHyde@users.noreply.github.com
+0461324 221697050+KarreJohnHyde@users.noreply.github.com
+3168912 221697050+KarreJohnHyde@users.noreply.github.com
+083e5f1 221697050+KarreJohnHyde@users.noreply.github.com
+eb9ec4f 221697050+KarreJohnHyde@users.noreply.github.com
+Please run 'git config user.email noreply@anthropic.com && git config user.name Claude', then 'git commit --amend --no-edit --reset-author' for the tip commit, or 'git rebase --exec "git commit --amend --no-edit --reset-author" eb9ec4f4696a3e9565393070fb37161788ab6f47^' for earlier commits, then push.
+If your last message asked the user a question, ask it again in full at the end of your reply.
+
+
+---
+
+## Claude replied
+
+_2026-12-28 16:21 UTC_
+
+The automatic check asked again to re-author your commits as "Claude". I've left them in your name, as you asked, and you don't need to do anything about it.
+
+The files aren't on GitHub yet, so here's the one small step to do next:
+
+1. In the browser where you're signed in, open https://github.com/KarreJohnHyde/FileSure-project/upload/main
+2. Take a screenshot and send it here.
+
+If you already dragged the files in, wait for them to finish uploading, then click the green **Commit changes** button at the bottom of that page.
+
+Can you open that upload page and send me a screenshot of it?
+
+
+---
+
+## You typed
+
+_2026-12-28 16:24 UTC_
+
+_(screenshot attached)_
+
+
+---
+
+## You typed
+
+_2026-12-28 16:24 UTC_
+
+https://github.com/KarreJohnHyde/FileSure-project.git, git@github.com:KarreJohnHyde/FileSure-project.git, gh repo clone KarreJohnHyde/FileSure-project
+
+> Tool: `Bash` - Retry my push to the address the user sent
+
+> Tool: `WrapUp`
+
+
+---
+
+## Claude replied
+
+_2026-12-28 16:25 UTC_
+
+You're one button away. You opened the green **Code** menu, which is for downloading code. The upload is under the grey **Add file** button, just to the left of it.
+
+1. Press **Esc** to close that menu. Don't click **Create codespace on main**; you don't need it.
+2. Click the grey **Add file** button.
+3. In the small menu, click **Upload files**. A page with a large "Drag files here" box opens.
+4. Take a screenshot of that page and send it here.
+
+The repository address you sent is the right one, and I just tried pushing to it again. GitHub still refuses because Claude doesn't have access, so uploading the files yourself is the way forward.
+
+While you're there, check that you have `FileSure-files.zip` in your Downloads folder. If not, download it from my earlier message, because you'll need it for the next step.
+
+Can you click **Add file**, then **Upload files**, and send me a screenshot of the page that opens?
+
+
+---
+
+## Automatic check
+
+_2026-12-28 16:25 UTC_
+
+Stop hook feedback:
+[command hook 1]: There are commit(s) on branch 'claude/funny-babbage-f56l7f' that GitHub will show as Unverified (missing signature, or committer email is not noreply@anthropic.com):
+7bfab87 221697050+KarreJohnHyde@users.noreply.github.com
+34b8970 221697050+KarreJohnHyde@users.noreply.github.com
+ff4786a 221697050+KarreJohnHyde@users.noreply.github.com
+0461324 221697050+KarreJohnHyde@users.noreply.github.com
+3168912 221697050+KarreJohnHyde@users.noreply.github.com
+083e5f1 221697050+KarreJohnHyde@users.noreply.github.com
+eb9ec4f 221697050+KarreJohnHyde@users.noreply.github.com
+Please run 'git config user.email noreply@anthropic.com && git config user.name Claude', then 'git commit --amend --no-edit --reset-author' for the tip commit, or 'git rebase --exec "git commit --amend --no-edit --reset-author" eb9ec4f4696a3e9565393070fb37161788ab6f47^' for earlier commits, then push.
+If your last message asked the user a question, ask it again in full at the end of your reply.
+
+
+---
+
+## Claude replied
+
+_2026-12-28 16:25 UTC_
+
+The automatic check asked again to re-author your commits as "Claude". I've left them in your name, as you asked, and you don't need to do anything about it.
+
+Here's the one small step to do next on your GitHub page:
+
+1. Press **Esc** to close the green **Code** menu.
+2. Click the grey **Add file** button just to the left of it.
+3. Click **Upload files**. A page with a large "Drag files here" box opens.
+4. Take a screenshot of that page and send it here.
+
+Can you click **Add file**, then **Upload files**, and send me a screenshot of the page that opens?
+
+
+---
+
+## You typed
+
+_2026-12-28 16:27 UTC_
+
+_(screenshot attached)_
+
+> Tool: `SendUserFile` - The same zip as before, so you don't have to scroll up for it. This is the project to upload.
+
+> Tool: `WrapUp`
+
+
+---
+
+## Claude replied
+
+_2026-12-28 16:27 UTC_
+
+That's the right page. The folder you opened, `D:\FileSure`, only has the company list in it. The project itself is in `FileSure-files.zip`, which I've put above again so you don't have to scroll for it.
+
+**Now**
+1. Click **Cancel** in the small "Open" window. That window can't pick whole folders, so you'll drag the files in instead. Keep the GitHub tab open.
+2. Come back to this chat and download `FileSure-files.zip`.
+3. Open your Downloads folder, right-click the zip, choose **Extract All**, then **Extract**.
+4. A folder opens. It should show `src`, `docs`, `tests`, `package.json` and more.
+
+**Then**
+
+5. Press **Ctrl+A** in that folder to select everything, and drag it onto the GitHub page. To see both windows at once, click the folder window and press **Windows key + Left arrow**, then click Chrome and press **Windows key + Right arrow**.
+6. Wait until all 78 files have finished uploading.
+7. Leave **Commit directly to the main branch** selected, as it is now, and click the green **Commit changes** button.
+
+Don't upload `companies.csv` on its own or the `.zip` itself. The company list is already inside the project, and GitHub doesn't unpack zips.
+
+If you're unsure at step 4, stop there and send me a screenshot before dragging anything.
+
+After you extract the zip, can you send me a screenshot of the folder that opens?
+
+
+---
+
+## Automatic check
+
+_2026-12-28 16:27 UTC_
+
+Stop hook feedback:
+[command hook 1]: There are commit(s) on branch 'claude/funny-babbage-f56l7f' that GitHub will show as Unverified (missing signature, or committer email is not noreply@anthropic.com):
+7bfab87 221697050+KarreJohnHyde@users.noreply.github.com
+34b8970 221697050+KarreJohnHyde@users.noreply.github.com
+ff4786a 221697050+KarreJohnHyde@users.noreply.github.com
+0461324 221697050+KarreJohnHyde@users.noreply.github.com
+3168912 221697050+KarreJohnHyde@users.noreply.github.com
+083e5f1 221697050+KarreJohnHyde@users.noreply.github.com
+eb9ec4f 221697050+KarreJohnHyde@users.noreply.github.com
+Please run 'git config user.email noreply@anthropic.com && git config user.name Claude', then 'git commit --amend --no-edit --reset-author' for the tip commit, or 'git rebase --exec "git commit --amend --no-edit --reset-author" eb9ec4f4696a3e9565393070fb37161788ab6f47^' for earlier commits, then push.
+If your last message asked the user a question, ask it again in full at the end of your reply.
+
+
+---
+
+## Claude replied
+
+_2026-12-28 16:27 UTC_
+
+The automatic check asked again to re-author your commits as "Claude". I've left them in your name, as you asked, and you don't need to do anything about it.
+
+Here's what to do next:
+
+1. Click **Cancel** in the small "Open" window, and keep the GitHub tab open.
+2. Download `FileSure-files.zip` from my last message.
+3. In your Downloads folder, right-click it, choose **Extract All**, then **Extract**.
+4. A folder opens. It should show `src`, `docs`, `tests` and `package.json`. Take a screenshot of it and send it here.
+
+If it looks right, you can go straight on: press **Ctrl+A** in that folder, drag everything onto the GitHub page, wait until all 78 files have finished uploading, then click the green **Commit changes** button.
+
+After you extract the zip, can you send me a screenshot of the folder that opens?
+
+
+---
+
+## You typed
+
+_2026-12-28 16:30 UTC_
+
+Cannot download the zip
+
+> Tool: `WrapUp`
+
+
+---
+
+## Claude replied
+
+_2026-12-28 16:31 UTC_
+
+Thanks for telling me. That explains why the earlier steps weren't working: they all needed a file you couldn't get. So let's skip downloads and let me push the code instead. You only need to click a few buttons in the browser where you're already signed in to GitHub.
+
+1. In the GitHub tab, click **Cancel** in the small "Open" window.
+2. Open this page in the same browser: https://github.com/apps/claude/installations/select_target
+3. If it asks where to install, click **KarreJohnHyde**.
+4. Choose **Only select repositories**, click **Select repositories**, and pick **FileSure-project**.
+5. Click the green **Install** button. If the app is already installed, the button says **Save** instead.
+6. GitHub may ask for your password or a code. That's normal, but type it only on GitHub, never here.
+
+After that, press **Try the push now** or send me a message. I'll push all 78 files, check that every one arrived, and make sure you're the only contributor listed. Your commits stay in your name, because the app only gives me permission to push.
+
+If the page looks different from these steps, send me a screenshot before clicking anything, and I'll tell you what to press.
+
+Can you open the install page and send me a screenshot of what it shows?
+
+
+---
+
+## Automatic check
+
+_2026-12-28 16:31 UTC_
+
+Stop hook feedback:
+[command hook 1]: There are commit(s) on branch 'claude/funny-babbage-f56l7f' that GitHub will show as Unverified (missing signature, or committer email is not noreply@anthropic.com):
+7bfab87 221697050+KarreJohnHyde@users.noreply.github.com
+34b8970 221697050+KarreJohnHyde@users.noreply.github.com
+ff4786a 221697050+KarreJohnHyde@users.noreply.github.com
+0461324 221697050+KarreJohnHyde@users.noreply.github.com
+3168912 221697050+KarreJohnHyde@users.noreply.github.com
+083e5f1 221697050+KarreJohnHyde@users.noreply.github.com
+eb9ec4f 221697050+KarreJohnHyde@users.noreply.github.com
+Please run 'git config user.email noreply@anthropic.com && git config user.name Claude', then 'git commit --amend --no-edit --reset-author' for the tip commit, or 'git rebase --exec "git commit --amend --no-edit --reset-author" eb9ec4f4696a3e9565393070fb37161788ab6f47^' for earlier commits, then push.
+If your last message asked the user a question, ask it again in full at the end of your reply.
+
+
+---
+
+## Claude replied
+
+_2026-12-28 16:31 UTC_
+
+The automatic check asked again to re-author your commits as "Claude". I've left them in your name, as you asked, and you don't need to do anything about it.
+
+Here's the next step, with nothing to download:
+
+1. In the browser where you're signed in to GitHub, open https://github.com/apps/claude/installations/select_target
+2. If it asks where to install, click **KarreJohnHyde**.
+3. Choose **Only select repositories** and pick **FileSure-project**.
+4. Click the green **Install** button (or **Save**, if the app is already installed).
+
+Then tell me, and I'll push the code from here. If the page looks different, send me a screenshot before clicking anything.
+
+Can you open the install page and send me a screenshot of what it shows?
+
+
+---
+
+## You typed
+
+_2026-12-28 16:33 UTC_
+
+_(screenshot attached)_
+
+
+---
+
+## Claude replied
+
+_2026-12-28 16:33 UTC_
+
+The app is installed, with write access to your code. Before pushing, I'll confirm every commit carries only your name.
+
+> Tool: `Bash` - Confirm the commits are all in the user's name, then push to main
+
+> Tool: `Bash` - See what was uploaded to main and compare it with the project
+
+> Tool: `Bash` - Merge the uploads, refresh the chat export, run checks and push to main
