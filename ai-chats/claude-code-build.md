@@ -5489,3 +5489,320 @@ The app is installed, with write access to your code. Before pushing, I'll confi
 > Tool: `Bash` - See what was uploaded to main and compare it with the project
 
 > Tool: `Bash` - Merge the uploads, refresh the chat export, run checks and push to main
+
+The push went through. Now I'll check it from the outside: public files, contributors, the automatic checks on GitHub, and that my clone of the public repository builds.
+
+> Tool: `Bash` - Verify the public repository, contributors and automatic checks
+
+> Tool: `Firecrawl: firecrawl_scrape` - https://github.com/KarreJohnHyde/FileSure-project
+
+> Tool: `Bash` - Wait briefly for GitHub's automatic checks to finish
+
+> Tool: `WrapUp`
+
+**Your code is on GitHub.** Installing the app fixed it. Two of your four items are ready to submit, and both open without signing in:
+
+- **Live page:** https://filesure-company-search-pi.vercel.app
+- **GitHub repository:** https://github.com/KarreJohnHyde/FileSure-project
+
+All the project files are there, and you're the only contributor. GitHub ran the unit and browser tests itself, and everything passed.
+
+Your upload earlier did work, but it added only `companies.csv` at the top level. I kept it and merged it in. It's an exact copy of the list already in `public/data`, and nothing uses it.
+
+## What's left before 29 December, 11:59 pm India time
+
+1. **ChatGPT chats.** FileSure won't review the project without your chats. Open the "Build Company…" chat in your browser, save it as `.md` with a chat-export extension, and upload it here: https://github.com/KarreJohnHyde/FileSure-project/upload/main/ai-chats. Press **Commit changes** at the end, and copy the chat's share link for the form. Do the same for any other AI chat you used.
+2. **Your own changes.** AI steering is worth 35 points, and most of the decisions in this chat are mine. Try the live page on your phone and laptop and tell me what you'd change and why. I'll build it, test it and update the live page.
+3. **Video.** Record 5 to 10 minutes with your screen, face and voice, in your own words. For the "what the AI got wrong" part, [these are real examples](https://github.com/KarreJohnHyde/FileSure-project/blob/main/docs/AI_STEERING.md).
+4. **Form.** You can submit only once, so tell me before you do. I'll add the rest of this chat to the repository and check the links with you.
+
+The Claude app can currently access all your repositories. To limit it, go back to the page in your last screenshot, choose **Only select repositories**, pick **FileSure-project** and press **Save**.
+
+Should I remove the extra `companies.csv` you uploaded to the top level of the repository?
+
+
+---
+
+## You typed
+
+_2026-12-28 16:37 UTC_
+
+Remove extra CSV
+
+> Tool: `Bash` - Confirm the extra list is an exact copy, remove it, test and push
+
+> Tool: `WrapUp`
+
+
+---
+
+## Claude replied
+
+_2026-12-28 16:37 UTC_
+
+The extra `companies.csv` is gone from the top level of your repository. The project's own copy in `public/data` is untouched and still matches FileSure's file. The unit tests and build pass, and the live page isn't affected.
+
+**Next, try the page yourself:** https://filesure-company-search-pi.vercel.app. Your own decisions count towards the 35 points for AI steering, and you'll be asked about them in the video. Spend about five minutes on it, on your laptop and your phone:
+
+- Search for a company with a spelling mistake, then by its old name.
+- Search `Kaveriya Trading Pvt Ltd` and see whether you could pick the right one of the five.
+- Click a company to open its details.
+- Search for something that isn't there, and see if the message helps.
+
+Then tell me what felt confusing, slow or missing, and why. Your own words are best, even if it's something small. I'll make the change, test it and update the live page.
+
+**Also still to do:**
+- Upload your ChatGPT chats as `.md` files at https://github.com/KarreJohnHyde/FileSure-project/upload/main/ai-chats, and press **Commit changes** at the end.
+- Record the video.
+- Tell me before you submit the form, so I can add the rest of this chat and check your links.
+
+After trying the live page, what would you change first?
+
+
+---
+
+## You typed
+
+_2026-12-28 16:39 UTC_
+
+I need ideas
+
+
+---
+
+## Claude replied
+
+_2026-12-28 16:39 UTC_
+
+I'll base the ideas on real weak spots, so I'm checking a few on the actual search first.
+
+> Tool: `Bash` - Read the known limits and test some weak spots in the search
+
+> Tool: `WrapUp`
+
+I looked for weak spots in the actual search and found four things you could change. The first three you can see on the live page now.
+
+| Idea | What happens now | What would change | Downside |
+| --- | --- | --- | --- |
+| **1. Separate Limited from Private Limited** | Searching `Manthan Logistics` says "6 companies have this name", but one is **Limited** and five are **Private Limited**. | The two types get their own headings. | One more heading to read |
+| **2. Put active companies first** | The first result for that search is an amalgamated company in Kerala, above four active ones. | Active ones come first when the match is equally good. | People looking for a closed company scroll further |
+| **3. "Did you mean…?"** | `gigar stels` finds nothing and only suggests "Steels". | It asks "Did you mean Girnar Steels?" as a button to click. | It may sometimes suggest the wrong company |
+| **4. Compare side by side** | You compare lookalikes by reading down the list. | Tick two or three companies and see them next to each other. | The biggest job, and tight on a phone |
+
+**I'd start with the first.** Limited and Private Limited are different kinds of company, so counting them as one name could mislead a lawyer or CA. That was my mistake, and it affects 44 names in the list. It would also be a real example for the "what the AI got wrong" part of your video.
+
+You don't have to agree. Before you choose, search `Manthan Logistics` on the [live page](https://filesure-company-search-pi.vercel.app) and see what bothers you most. You can pick a different idea, combine two, or suggest your own. Tell me the reason in your own words, because FileSure reads these chats to see how you think.
+
+Which change should I make first, and why does it matter to you?
+
+
+---
+
+## You typed
+
+_2026-12-28 16:42 UTC_
+
+Separate Limited names
+
+
+---
+
+## Claude replied
+
+_2026-12-28 16:42 UTC_
+
+Good choice. AGENTS.md says to start with a failing test, so first I'll see how often this happens and where the label comes from.
+
+> Tool: `Bash` - Measure the problem in the data and find every place that uses the label
+
+> Tool: `Bash` - Read how the existing tests are written
+
+> Tool: `Bash` - Read the docs that describe grouping and decisions
+
+> Tool: `Bash` - Write browser tests for both problems and confirm they fail on the current page
+
+> Tool: `Bash` - Fix the grouping, add unit tests worked out from the CSV, and run types, lint and unit tests
+
+Types, lint and all 127 unit tests pass, including the check of all 46 names against the CSV. Next are the full browser tests, and a look at the page at laptop and phone size.
+
+> Tool: `Bash` - Build, run all browser tests and take screenshots at both sizes
+
+The headings are right. The browser tests didn't start, because the preview server I was using for screenshots got in their way, so I'll run them on their own while I check the screenshots.
+
+> Tool: `Bash` - Stop my own preview server and run all browser tests
+
+> Tool: `Read` - /tmp/claude-0/s/012643869576/scratchpad/live/wide-manthan.png
+
+> Tool: `Read` - /tmp/claude-0/s/012643869576/scratchpad/live/phone-old.png
+
+> Tool: `Bash` - Re-measure search quality and list the docs that mention the old numbers
+
+> Tool: `Read` - /home/user/FileSure-project/docs/screenshots/desktop-same-name.png
+
+> Tool: `Bash` - Read the architecture and test result pages
+
+Search quality is unchanged; only the timings moved, by 0.02 ms. I'll check which saved screenshot shows the old label, then update the docs.
+
+> Tool: `Read` - /home/user/FileSure-project/docs/screenshots/phone-same-name.png
+
+> Tool: `Bash` - Update the docs and retake the README screenshot
+
+> Tool: `Bash` - Run the checks once more, commit and push to main
+
+> Tool: `Read` - /home/user/FileSure-project/docs/screenshots/desktop-misspelt.png
+
+> Tool: `ToolSearch` - select:mcp__Vercel__create_deployment,mcp__Vercel__get_git_deployment_context
+
+> Tool: `Bash` - Rehearse building the live page from the public repository
+
+> Tool: `Vercel: get_git_deployment_context`
+
+The rehearsal matches, so I'll publish it.
+
+> Tool: `Vercel: create_deployment`
+
+> Tool: `Bash` - Give the live build time to finish and read GitHub's checks
+
+> Tool: `Vercel: get_deployment`
+
+> Tool: `Firecrawl: firecrawl_scrape` - https://filesure-company-search-pi.vercel.app/?q=Manthan+Logistics+Rajasthan
+
+> Tool: `Firecrawl: firecrawl_scrape` - https://filesure-company-search-pi.vercel.app/?q=Manthan+Logistics
+
+> Tool: `WrapUp`
+
+**Limited and Private Limited companies now have separate headings, and it's live.** See it here: https://filesure-company-search-pi.vercel.app/?q=Manthan+Logistics
+
+| | Before | Now |
+| --- | --- | --- |
+| `Manthan Logistics` | "6 companies have this name" | "5 Private Limited companies have this name", then "1 Limited company has this name" |
+| First result | An amalgamated Limited company in Kerala | An active Private Limited company in Karnataka |
+
+- **How many names:** it affects 46 names, not the 44 I told you. My first count missed names that differ only by brackets. Old names are separated the same way.
+- **Order:** Private Limited comes first, because 506 of the 600 companies are that type. That was my choice, so tell me if you'd rather have it the other way round.
+- **A second bug:** `Manthan Logistics Rajasthan` showed the same heading twice, and my earlier tests had missed it. That's fixed too.
+- **Checks:** I wrote failing tests before fixing either bug. All 127 unit tests and 49 browser tests now pass, and search accuracy hasn't changed.
+
+The code is on GitHub in your name. Both bugs are in [the list of what the AI got wrong](https://github.com/KarreJohnHyde/FileSure-project/blob/main/docs/AI_STEERING.md) as items 9 and 10. The first one suits your video well, because you can show the page before and after with one search. The "before" is in the table above.
+
+**For your video and the interview,** be ready to say in your own words why this change matters. So far the chat shows only that you picked it. One sentence from you here would help, for example about who would be misled by the old heading.
+
+**Still to do:** your ChatGPT chats, the video and the form.
+
+Do you want another change to the page, or shall we move on to your ChatGPT chats?
+
+
+---
+
+## You typed
+
+_2026-12-28 16:49 UTC_
+
+Go to ChatGPT chats
+
+> Tool: `Firecrawl: firecrawl_search` - ChatGPT export conversation to Markdown Chrome extension Chrome Web Store one click full conversation
+
+> Tool: `Firecrawl: firecrawl_search` - pionxzh chatgpt-exporter GitHub export ChatGPT Markdown install latest release
+
+> Tool: `Firecrawl: firecrawl_scrape` - https://chromewebstore.google.com/detail/chatgpt-markdown-exporter/dmgehjjgabifepdkoilhaokaojohfbpm
+
+> Tool: `Firecrawl: firecrawl_scrape` - https://chromewebstore.google.com/detail/exportgpt-export-chatgpt/jamcijfplmgbngnppdhmbbogjebgfimn
+
+> Tool: `Firecrawl: firecrawl_scrape` - https://github.com/pionxzh/chatgpt-exporter
+
+> Tool: `Bash` - Read the details of the other two export tools
+
+> Tool: `WrapUp`
+
+
+---
+
+## Claude replied
+
+_2026-12-28 16:49 UTC_
+
+You'll save each ChatGPT chat as a file, then upload it to GitHub the same way you uploaded `companies.csv` earlier. Do everything in the same Chrome window.
+
+**1. Save the chat as a file**
+1. Open this extension's page and click **Add to Chrome**: https://chromewebstore.google.com/detail/chatgpt-markdown-exporter/dmgehjjgabifepdkoilhaokaojohfbpm
+2. Go to your "Build Company…" ChatGPT tab and press **F5** to reload it.
+3. Click the **Export** button that the extension adds to the page. A file ending in `.md` goes to your Downloads folder.
+
+**2. Check it, but don't edit it**
+
+4. Open the file in Notepad and check that your own messages are there in full, from the first to the last. It will be public, so if it contains anything private, tell me before you upload it.
+
+**3. Upload it to GitHub**
+
+5. Open https://github.com/KarreJohnHyde/FileSure-project/upload/main/ai-chats
+6. Click **choose your files**, open **Downloads**, and pick the `.md` file.
+7. Click the green **Commit changes** button.
+
+**4. Copy the share link for the form**
+
+8. In the ChatGPT chat, click **Share** at the top right, then copy the link. Keep it somewhere safe. The address in the browser bar won't work for FileSure.
+
+Do the same for **every other AI chat** you used for this project, including Codex, Cursor or Gemini if you used them. FileSure asks for all of them.
+
+**About the extension:** its maker says your chats never leave your browser. It's small, though, with about 300 users, and I couldn't test it from here. You can remove it once you've exported the chats. Don't ask ChatGPT to write the chat out for you, because FileSure doesn't accept that.
+
+When the files are uploaded, I'll check that they opened correctly and that your messages are in them.
+
+After you upload the chat, should I check it, or are you stuck on a step?
+
+
+---
+
+## You typed
+
+_2026-12-28 16:51 UTC_
+
+Check GitHub now
+
+> Tool: `Bash` - Check whether new chat files reached GitHub and look at them
+
+> Tool: `WrapUp`
+
+
+---
+
+## Claude replied
+
+_2026-12-28 16:51 UTC_
+
+**No ChatGPT chat is on GitHub yet.** I checked at 10:21 pm India time. The `ai-chats` folder has only its README and the export of this chat. If you've only just started, that's fine. You have about a day left.
+
+Let's go one step at a time, like we did with the upload:
+
+1. Open https://chromewebstore.google.com/detail/chatgpt-markdown-exporter/dmgehjjgabifepdkoilhaokaojohfbpm and click **Add to Chrome**, then **Add extension**.
+2. Go to your "Build Company…" ChatGPT tab and press **F5** to reload it.
+3. Look for an **Export** button on the page. If you don't see one, click the puzzle-piece icon at the top right of Chrome and choose **ChatGPT Markdown Exporter**.
+4. Take a screenshot and send it here.
+
+If you've already downloaded the `.md` file, skip these steps. Open https://github.com/KarreJohnHyde/FileSure-project/upload/main/ai-chats, click **choose your files**, pick the file, and press the green **Commit changes** button.
+
+Can you send me a screenshot of your ChatGPT tab after adding the extension?
+
+
+---
+
+## You typed
+
+_2026-12-28 16:53 UTC_
+
+Give me the entire zip file of the project.
+
+
+---
+
+## Claude replied
+
+_2026-12-28 16:53 UTC_
+
+Yes. Now that the project is on GitHub, there's a direct download that doesn't depend on this chat, which matters because the zip here didn't work for you before. I'll bring the chat export up to date first so the zip is complete, then test the link.
+
+> Tool: `Bash` - Check that only messages really typed by the user count as typed in the chat export
+
+The export counts only what you really typed. Now I'll update it, push, and test GitHub's zip the way you'd use it: download, unzip, install, test and build.
+
+> Tool: `Bash` - Update the chat export, push, and test GitHub's zip from download to build
