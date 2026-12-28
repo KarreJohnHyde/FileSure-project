@@ -21,7 +21,10 @@ search(query, state, status, sort)
 SearchResponse      companies, why each one matched, and how the search was read
      |
      v
-React components    show the response; make no search decisions
+groupHits           splits the companies into the sections that get a heading
+     |
+     v
+React components    show the sections; make no search decisions
 ```
 
 | Folder | Job | May use React? |

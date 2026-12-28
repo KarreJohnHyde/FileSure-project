@@ -32,6 +32,7 @@ its look-alikes in the same columns. Copying gives the plain 21 characters.
 | Nothing typed | All 600 companies, with four examples to try |
 | Spelling corrected | How it was read, and what was typed |
 | Shared name | "5 companies have this name. Compare the state, date and number to pick yours." |
+| Shared name, both Limited and Private Limited | Two headings: "5 Private Limited companies have this name" and "1 Limited company has this name" |
 | Old name | "1 company used to have this name", with the old name marked |
 | Near number | "No exact match", then the closest one with the difference marked |
 | Filters hide everything | Which states or statuses do have a match, and a button to clear |

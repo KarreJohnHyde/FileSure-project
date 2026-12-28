@@ -71,6 +71,7 @@ export function createSearchEngine(companies: readonly Company[]): SearchEngine 
       company,
       group: 'listed',
       matchedOn: null,
+      legalForm: null,
       matchedWords: NO_WORDS,
       numberDifferences: [],
     }))
@@ -82,6 +83,7 @@ export function createSearchEngine(companies: readonly Company[]): SearchEngine 
       company,
       group,
       matchedOn: 'company_number',
+      legalForm: null,
       matchedWords: NO_WORDS,
       numberDifferences: differences,
     }))
@@ -97,6 +99,7 @@ export function createSearchEngine(companies: readonly Company[]): SearchEngine 
       company: match.company,
       group: match.sameName ? (match.matchedOn === 'former_name' ? 'former_name' : 'name') : 'similar',
       matchedOn: match.matchedOn,
+      legalForm: match.matchedOn && match.legalForm,
       matchedWords: new Set([...match.readAs.values()].map((m) => m.term)),
       numberDifferences: [],
     }))

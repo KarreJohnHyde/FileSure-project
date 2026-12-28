@@ -1,6 +1,6 @@
 # Working with AI on this project
 
-The AI assistant wrote this log from its working session, covering the build only. The full chats
+The AI assistant wrote this log from its working session, covering the build and the changes after it. The full chats
 belong in [ai-chats](../ai-chats) and are the real record.
 
 ## Who did what
@@ -40,6 +40,12 @@ assessment to design for.
    nothing. The type checker caught it.
 8. **Buttons too small to touch.** The accessibility check had that rule switched off, and Lighthouse
    reported it. The rule is on now, failed 13 times, and passes since the fix.
+9. **A heading that counted two kinds of company as one.** "6 companies have this name" covered five
+   Private Limited companies and one Limited. The assistant found it when asked for ideas after the
+   page was live, listed it with three others, and Karre John Hyde chose it to be fixed first.
+10. **The same heading twice.** While fixing item 9, a search with a state, such as "Manthan Logistics
+   Rajasthan", turned out to show "6 companies have this name" two times. All 123 unit and 47 browser
+   tests had passed with it. Both now have tests, written before the fix.
 
 ## What this showed
 

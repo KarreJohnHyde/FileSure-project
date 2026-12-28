@@ -34,8 +34,8 @@ npm run dev
 | Command | What it does |
 | --- | --- |
 | `npm run build` | Type-checks and builds the page into `dist` |
-| `npm test` | 123 unit tests of the search and the data checks |
-| `npm run test:e2e` | 47 browser tests at five screen sizes, with accessibility checks |
+| `npm test` | 127 unit tests of the search and the data checks |
+| `npm run test:e2e` | 49 browser tests at five screen sizes, with accessibility checks |
 | `npm run lint` | Code rules, including "the search engine may not use React" |
 | `npm run audit:data` | Checks the CSV and rewrites [docs/DATASET_ANALYSIS.md](docs/DATASET_ANALYSIS.md) |
 | `npm run evaluate` | Measures search quality and rewrites [docs/SEARCH_EVALUATION.md](docs/SEARCH_EVALUATION.md), about a minute |

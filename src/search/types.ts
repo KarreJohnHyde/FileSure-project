@@ -35,10 +35,15 @@ export type HitGroup =
   | 'similar' // shares the words, but is a different name
   | 'listed' // no search text: the company is simply in the list
 
+/** How a company name ends. The two are different kinds of company. */
+export type LegalForm = 'Private Limited' | 'Limited'
+
 export interface SearchHit {
   company: Company
   group: HitGroup
   matchedOn: 'company_number' | 'name' | 'former_name' | null
+  /** Ending of the matched name, when the match is on a name */
+  legalForm: LegalForm | null
   /** Words of the matched name that the search accounts for, in normalised form */
   matchedWords: ReadonlySet<string>
   /** Positions in the company number that differ from what was typed */

@@ -1,5 +1,5 @@
 import type { NameQuery, QueryWord } from './parseQuery'
-import type { Company } from './types'
+import type { Company, LegalForm } from './types'
 import { LEGAL_WORDS, type MatchKind, type Vocabulary, type WordMatch } from './vocabulary'
 
 export interface IndexedCompany {
@@ -16,6 +16,7 @@ export interface NameMatch {
   coverage: number
   /** The whole name matches, allowing for spelling: a namesake, not a near twin. */
   sameName: boolean
+  legalForm: LegalForm | null
   /** Identical to what was typed, punctuation included */
   literal: boolean
   /** Register words that each typed word was read as */
@@ -28,6 +29,12 @@ const MIN_COVERAGE = 0.5
 const FORMER_NAME_FACTOR = 0.995
 const WRONG_ORDER_PENALTY = 0.005
 const CONTEXT_WEIGHT = 1
+
+const legalFormOf = (nameWords: readonly string[]): LegalForm | null =>
+  nameWords.includes('private') ? 'Private Limited' : nameWords.includes('limited') ? 'Limited' : null
+
+/** Keeps namesakes of one legal form together, the far more common Private Limited first. */
+const formOrder = ({ sameName, legalForm }: NameMatch) => (sameName && legalForm !== 'Private Limited' ? 1 : 0)
 
 const sum = (values: number[]) => values.reduce((a, b) => a + b, 0)
 
@@ -90,6 +97,7 @@ function scoreName(query: NameQuery, company: Company, nameWords: readonly strin
     score: quality * (0.8 + 0.2 * completeness) - (inOrder ? 0 : WRONG_ORDER_PENALTY),
     coverage: required === 0 ? 1 : requiredFound / required,
     sameName,
+    legalForm: legalFormOf(nameWords),
     readAs: new Map(pairs.map((p) => [p.word, p.match])),
   }
 }
@@ -154,7 +162,9 @@ export function rankNames(
     .sort(
       (a, b) =>
         b.score - a.score ||
+        Number(b.sameName) - Number(a.sameName) ||
         Number(b.literal) - Number(a.literal) ||
+        formOrder(a) - formOrder(b) ||
         compareNeutrally(a.company, b.company),
     )
   const everyKnownWordFound = query.words.every(

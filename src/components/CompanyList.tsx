@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import type { SearchParams } from '../hooks/useSearchParams'
 import type { RelatedCompanies } from '../search/related'
-import type { Company, HitGroup, SearchHit } from '../search/types'
+import { groupHits, type HitSection } from '../search/groupHits'
+import type { Company, SearchHit } from '../search/types'
 import { formatCount, plural } from '../utils/format'
 import { CompanyRow } from './CompanyRow'
 import { moveBetweenRows } from './rowFocus'
@@ -16,8 +17,7 @@ interface CompanyListProps {
   onGoTo: (target: Partial<SearchParams>) => void
 }
 
-interface GroupContext {
-  size: number
+interface SectionContext {
   isFirst: boolean
   isOnly: boolean
   filtered: boolean
@@ -27,15 +27,24 @@ interface GroupContext {
  * Headings appear only where they tell the reader something the rows do not.
  * With a filter on, a count would understate how many companies share the name.
  */
-function groupHeading(group: HitGroup, { size, isFirst, isOnly, filtered }: GroupContext): string | null {
+function sectionHeading(section: HitSection, { isFirst, isOnly, filtered }: SectionContext): string | null {
+  const { group, legalForm } = section
+  const size = section.hits.length
   switch (group) {
     case 'name':
       if (size === 1 && isOnly) return null
+      if (legalForm) {
+        return filtered
+          ? `Same name, ${legalForm}`
+          : plural(size, `${legalForm} company has this name`, `${legalForm} companies have this name`)
+      }
       return size > 1 && !filtered ? `${formatCount(size)} companies have this name` : 'Same name'
-    case 'former_name':
+    case 'former_name': {
+      const asForm = legalForm ? ` as ${legalForm}` : ''
       return filtered
-        ? 'Used to have this name'
-        : `${plural(size, 'company', 'companies')} used to have this name`
+        ? `Used to have this name${asForm}`
+        : `${plural(size, 'company', 'companies')} used to have this name${asForm}`
+    }
     case 'similar':
       return isFirst ? null : 'Similar names'
     default:
@@ -43,19 +52,20 @@ function groupHeading(group: HitGroup, { size, isFirst, isOnly, filtered }: Grou
   }
 }
 
-function splitIntoGroups(hits: SearchHit[], grouped: boolean) {
-  const groups: { group: HitGroup; hits: SearchHit[] }[] = []
-  for (const hit of hits) {
-    const last = groups.at(-1)
-    if (last && (!grouped || last.group === hit.group)) last.hits.push(hit)
-    else groups.push({ group: hit.group, hits: [hit] })
-  }
-  return groups
+/** The first `limit` companies, still in their sections. Headings keep counting the whole section. */
+function takeFirst(sections: HitSection[], limit: number) {
+  let taken = 0
+  return sections.flatMap((section) => {
+    const rows = section.hits.slice(0, Math.max(0, limit - taken))
+    taken += section.hits.length
+    return rows.length > 0 ? [{ section, rows }] : []
+  })
 }
 
 export function CompanyList({ hits, grouped, filtered, findRelated, onGoTo }: CompanyListProps) {
   const [limit, setLimit] = useState(PAGE)
-  const sizeOf = (group: HitGroup) => hits.filter((h) => h.group === group).length
+  const sections: HitSection[] = grouped ? groupHits(hits) : [{ group: 'listed', legalForm: null, hits }]
+  const firstToCompare = sections.find((s) => s.group === 'name' && s.hits.length > 1)
   const remaining = hits.length - limit
 
   return (
@@ -67,21 +77,14 @@ export function CompanyList({ hits, grouped, filtered, findRelated, onGoTo }: Co
         <span>Paid-up capital</span>
         <span>Status</span>
       </div>
-      {splitIntoGroups(hits.slice(0, limit), grouped).map(({ group, hits: rows }, i) => {
-        const heading = grouped
-          ? groupHeading(group, {
-              size: sizeOf(group),
-              isFirst: i === 0,
-              isOnly: sizeOf(group) === hits.length,
-              filtered,
-            })
-          : null
+      {takeFirst(sections, limit).map(({ section, rows }, i) => {
+        const heading = sectionHeading(section, { isFirst: i === 0, isOnly: sections.length === 1, filtered })
         return (
-          <section key={group} className="group">
+          <section key={`${section.group} ${section.legalForm}`} className="group">
             {heading && (
               <h2 className="group__heading">
                 {heading}
-                {group === 'name' && rows.length > 1 && (
+                {section === firstToCompare && (
                   <span className="group__hint">Compare the state, date and number to pick yours.</span>
                 )}
               </h2>

@@ -14,6 +14,10 @@ short word; see [known limits](KNOWN_LIMITATIONS.md). It remains a development t
 **Never merge companies by name.** 308 of the 600 share a name with another. Every company keeps its
 own row, and rows that share a name say so.
 
+**Limited and Private Limited are different names.** 46 names on the list exist in both forms. The
+page first counted them together. Karre John Hyde chose to separate them. They are different kinds of
+company, so each form has its own heading, Private Limited first since it is 506 of the 600.
+
 **A near number is not a match.** Company numbers are legal identifiers. One wrong digit gets "No exact
 match", then the closest number with the difference marked.
 

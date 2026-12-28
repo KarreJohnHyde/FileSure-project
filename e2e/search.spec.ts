@@ -28,7 +28,35 @@ test('typing finds a misspelt name and says how it was read', async ({ page }) =
   await box(page).pressSequentially('Manthn Logstics')
   await expect(summary(page)).toHaveText('7 companies match “Manthan Logistics”')
   await expect(page.getByText('You typed “Manthn Logstics”.')).toBeVisible()
-  await expect(page.getByRole('heading', { name: '6 companies have this name' })).toBeVisible()
+})
+
+test('Limited and Private Limited companies are never counted as one name', async ({ page }) => {
+  await page.goto('/?q=Manthan+Logistics')
+  await expect(page.locator('.group__heading')).toHaveText([
+    /^5 Private Limited companies have this name/,
+    /^1 Limited company has this name$/,
+    'Similar names',
+  ])
+  await page.goto('/?q=Harbourly+Electricals')
+  await expect(page.locator('.group__heading')).toHaveText([
+    '1 Private Limited company has this name',
+    '1 Limited company has this name',
+    '2 companies used to have this name as Private Limited',
+    '1 company used to have this name as Limited',
+    'Similar names',
+  ])
+  await page.goto('/?q=Kaveriya+Trading')
+  await expect(page.locator('.group__heading').first()).toHaveText(/^5 companies have this name/)
+})
+
+test('a state in the search does not split a name into repeated headings', async ({ page }) => {
+  await page.goto('/?q=Manthan+Logistics+Rajasthan')
+  await expect(rows(page).first()).toContainText('Rajasthan')
+  await expect(page.locator('.group__heading')).toHaveText([
+    /^5 Private Limited companies have this name/,
+    /^1 Limited company has this name$/,
+    'Similar names',
+  ])
 })
 
 test('an old name leads to the current one', async ({ page }) => {
