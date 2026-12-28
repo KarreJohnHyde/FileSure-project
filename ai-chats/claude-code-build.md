@@ -1,0 +1,4991 @@
+# Claude Code chat: building the company search
+
+Copied by a script from the Claude Code session log, in order. Nothing was summarised or reworded.
+
+- **You typed** and **Claude replied** are complete and unchanged.
+- Tool calls are shown as one line each. Their output and Claude's private reasoning are left out.
+- **Automatic check** messages were sent by the environment, not typed by a person.
+
+
+---
+
+## You typed
+
+_2026-12-28 15:00 UTC_
+
+@"/root/.claude/uploads/eca55ef1-329a-597b-a6fa-0418a63d76d0/4955ba1a-companies.csv" company_number
+name
+old_name
+state
+incorporated
+status
+paid_up_capital_inr
+1	
+U63241UP2023PTC100000
+Chandika Textiles Private Limited
+Uttar Pradesh
+2023-07-22
+Strike Off
+14200000
+2	
+U26441RJ1988PLC100137
+Bluepeak Infra India Limited
+Rajasthan
+1988-03-18
+Active
+1500000
+3	
+U63583TN2003PTC100274
+Kaveriya Trading India Private Limited
+Tamil Nadu
+2003-11-25
+Strike Off
+10200000
+4	
+U91543WB1991PTC100411
+Quillon Agro India Private Limited
+Everline Foods Pvt Ltd
+West Bengal
+1991-10-04
+Active
+47400000
+5	
+U77625KA1992PTC100548
+Parvatiya Trading Private Limited
+Karnataka
+1992-08-08
+Active
+46700000
+6	
+U16488TG1997PTC100685
+Manthan Logistics Private Limited
+Harbourly Electricals Private Limited
+Telangana
+1997-10-23
+Active
+42900000
+7	
+U17981RJ2009PTC100822
+Sahyadriya Healthcare Private Limited
+Rajasthan
+2009-04-28
+Amalgamated
+34000000
+8	
+U20696TG2013PTC100959
+Sahyadriya Logistics India Private Limited
+Telangana
+2013-04-03
+Strike Off
+41500000
+9	
+U15116WB1993PTC101096
+Bluepeak Trading Private Limited
+West Bengal
+1993-10-15
+Amalgamated
+8300000
+10	
+U61825MH1991PTC101233
+Bluepeak Chemicals Private Limited
+Maharashtra
+1991-09-28
+Active
+38800000
+11	
+U34950MH2019PTC101370
+Kaveriya Trading Private Limited
+Maharashtra
+2019-05-11
+Strike Off
+8500000
+12	
+U33447KL1989PTC101507
+Bluepeak Software India Private Limited
+Kerala
+1989-04-20
+Active
+44600000
+13	
+U43191KA2020PTC101644
+Zephyrus Logistics Private Limited
+Karnataka
+2020-02-09
+Strike Off
+14600000
+14	
+U39395MH1999PTC101781
+Chandika Textiles India Private Limited
+Maharashtra
+1999-12-16
+Active
+10700000
+15	
+U87474KA2021PLC101918
+Manthan Steels India Limited
+Karnataka
+2021-12-24
+Under Liquidation
+33700000
+16	
+U80156RJ2000PTC102055
+Yashodeep Agro Private Limited
+Rajasthan
+2000-10-02
+Active
+4900000
+17	
+U55876TG1990PTC102192
+Kaveriya Chemicals Private Limited
+Telangana
+1990-05-19
+Amalgamated
+12500000
+18	
+U95885KL2008PTC102329
+Yashodeep Chemicals Private Limited
+Kerala
+2008-12-21
+Amalgamated
+42300000
+ Company search
+
+Thank you for applying to FileSure. This is your take-home project: one task, about 3 hours.
+
+FileSure (filesure.in) holds the official records of every Indian company and LLP: master data, directors, financials, filings and the original MCA documents. A small team builds it with the best AI tools available.
+
+Use AI. We expect it. Claude, ChatGPT, Cursor, Copilot, anything you like. We are not testing whether you can work without AI. We are testing how well you work with it: how you prompt it, how you check it, and what you make with it.
+
+There is one task. It takes about 3 hours. Send everything from the Send your work tab by Tuesday, 29 December at 11:59 pm India time.
+
+The task: build a company search
+People rarely type a company’s name the way it’s registered. Build a search page over our list of 600 made-up companies that finds the right one anyway. It should:
+
+Find companies by name, old name or company number, even with a spelling mistake
+Show enough to tell two similar companies apart
+Filter by state and status
+Make it clear when nothing matches, and what to try next
+
+Then put the page online on any free host (GitHub Pages, Vercel, Netlify, …).
+
+How we assess the project. AI steering 35 points, system architecture 20, functionality 20, presentation 15 and design 10. We use automated checks and AI to assess submissions and rank qualified projects for interview slots. Design it as if it were going live on filesure.in tomorrow, for CAs, lawyers and business owners. We will judge:
+
+How clear and pleasant it is to use, the first time, with no instructions
+Layout, typography, spacing and colour
+How it looks and works on a phone as well as on a laptop
+What it shows when the input is empty, wrong, or very long
+What to send
+Live link to the page. It must open for anyone, without signing in.
+Code repository. A public GitHub link, with all your code pushed.
+Your full AI chats. Every conversation you had with AI for this task, unedited. We read them to see how you prompt. For Claude.ai or ChatGPT, share links to the chats, and also save each chat as a Markdown file (.md) in a folder named ai-chats in your repository. Use a chat-export browser extension: it saves the whole chat as Markdown in one click. We need Markdown, not PDF or screenshots. Open the file and check it shows your own messages in full. Don’t ask the AI to write out the chat for you: that is a rewrite, not the chat. We can’t always open share links, and a chat we can’t read counts as not sent. For Claude Code, Cursor or another editor, export the chat history into that same folder.
+A video where you show us your project, as you would in a live interview. About 5 minutes, 10 at most. How to make it is just below.
+Without the AI chats and the video, the project is not reviewed.
+
+The video: show us your project, as you would in a live interview
+Imagine we are sitting across from you and we say, “Show us what you built.” Share your screen, turn your camera on, and talk us through it. About 5 minutes is enough, 10 at most.
+
+We’d like to hear the story of your project:
+
+What you built. Open the page and use it, the way a customer would.
+How the parts connect. Trace one example from input to result. What could go wrong and how would you check it? You can use AI throughout. You don’t need to write or explain individual lines of code.
+The decisions you made. What did you choose, and why? What did you decide against?
+How you steered the AI. What did you ask for, and where did you have to change its direction?
+What the AI got wrong. Show us a real example.
+How you fixed it. How did you notice, and what did you do?
+Talk to us, don’t read to us. In an interview you wouldn’t read your answers from a page, so please don’t do it here, and don’t ask AI to write a script. A few points on paper are fine. So are pauses, small mistakes and simple English. You built this, so nobody can explain it better than you.
+
+If you read from a script, we can’t take your project forward, because we can’t tell what you understand.
+
+The next round: live, with your AI tools
+If we shortlist you, we meet for 30 minutes on a video call. You share your screen, and we ask you to change something in your own page, live, using whatever AI tools you like, while you talk us through it.
+
+What we look at
+Does it work? We’ll search for misspelt names, old names and near-twins.
+
+Is it well designed? Would a first-time visitor understand it and enjoy it?
+
+How do you prompt? Clear asks, good context, steering the AI when it goes wrong, not just accepting its first answer.
+
+Do you understand what you built? Can you explain it simply?
+
+Send your work
+We need all four, and every link must open for anyone without signing in. We test each link when you press Send and tell you which one to fix. You can send only once.
+
+The video: show us your project, as you would in a live interview
+Imagine we are sitting across from you and we say, “Show us what you built.” Share your screen, turn your camera on, and talk us through it. About 5 minutes is enough, 10 at most.
+
+We’d like to hear the story of your project:
+
+What you built. Open the page and use it, the way a customer would.
+How the parts connect. Trace one example from input to result. What could go wrong and how would you check it? You can use AI throughout. You don’t need to write or explain individual lines of code.
+The decisions you made. What did you choose, and why? What did you decide against?
+How you steered the AI. What did you ask for, and where did you have to change its direction?
+What the AI got wrong. Show us a real example.
+How you fixed it. How did you notice, and what did you do?
+Talk to us, don’t read to us. In an interview you wouldn’t read your answers from a page, so please don’t do it here, and don’t ask AI to write a script. A few points on paper are fine. So are pauses, small mistakes and simple English. You built this, so nobody can explain it better than you.
+
+If you read from a script, we can’t take your project forward, because we can’t tell what you understand.
+
+Live page
+
+The working page, open to anyone. Not a file and not localhost
+
+GitHub repository
+
+It must be public. We read your code from here, so push all of it
+
+Your AI chats
+
+Use each chat’s Share button and paste that link, one on each line, up to 10. The address in your browser bar is private. Also save each chat as a Markdown file (.md) in a folder named ai-chats in your repository, with a chat-export browser extension. We don’t accept a project without it: we can’t always open share links, and a chat we can’t read counts as not sent
+
+0 of 10 links
+
+Video
+
+YouTube (unlisted), Loom or Google Drive. About 5 minutes, 10 at most, with your screen, face and voice. Share it so anyone with the link can watch
+
+Anything we should know? optional
+
+0 of 600 characters
+
+I have read how to make the video and I followed it: I explain my project in my own words, and I don’t read from a script
+
+My video shows my screen, face and voice, and every link opens without signing in. basicly i want the project and i will record the explanation of the project on my own. plan how to do  the main project with the dataset provided from FileSure company.
+
+I’ll inspect the CSV first, then design the search logic, interface, testing strategy, and deployment plan around the actual company records and FileSure’s scoring criteria.
+
+import pandas as pd, os
+p='/mnt/data/companies.csv'
+d=pd.read_csv(p,dtype=str,keep_default_na=False)
+print(os.path.getsize(p), d.shape, d.columns.tolist())
+print(d.head(8).to_string(index=False))
+for c in d.columns:
+ print(c, 'unique',d[c].nunique(),'empty',d[c].eq('').sum(), 'top', d[c].value_counts().head(8).to_dict())
+61117 (600, 7) ['company_number', 'name', 'old_name', 'state', 'incorporated', 'status', 'paid_up_capital_inr']
+       company_number                                       name                              old_name         state incorporated      status paid_up_capital_inr
+U63241UP2023PTC100000          Chandika Textiles Private Limited                                       Uttar Pradesh   2023-07-22  Strike Off            14200000
+U26441RJ1988PLC100137               Bluepeak Infra India Limited                                           Rajasthan   1988-03-18      Active             1500000
+U63583TN2003PTC100274     Kaveriya Trading India Private Limited                                          Tamil Nadu   2003-11-25  Strike Off            10200000
+U91543WB1991PTC100411         Quillon Agro India Private Limited                Everline Foods Pvt Ltd   West Bengal   1991-10-04      Active            47400000
+U77625KA1992PTC100548          Parvatiya Trading Private Limited                                           Karnataka   1992-08-08      Active            46700000
+U16488TG1997PTC100685          Manthan Logistics Private Limited Harbourly Electricals Private Limited     Telangana   1997-10-23      Active            42900000
+U17981RJ2009PTC100822      Sahyadriya Healthcare Private Limited                                           Rajasthan   2009-04-28 Amalgamated            34000000
+U20696TG2013PTC100959 Sahyadriya Logistics India Private Limited                                           Telangana   2013-04-03  Strike Off            41500000
+company_number unique 600 empty 0 top {'U63241UP2023PTC100000': 1, 'U26441RJ1988PLC100137': 1, 'U63583TN2003PTC100274': 1, 'U91543WB1991PTC100411': 1, 'U77625KA1992PTC100548': 1, 'U16488TG1997PTC100685': 1, 'U17981RJ2009PTC100822': 1, 'U20696TG2013PTC100959': 1}
+name unique 424 empty 0 top {'Manthan Logistics Private Limited': 5, 'Devgiri Chemicals Private Limited': 5, 'Vasundhra Chemicals Private Limited': 5, 'Kaveriya Trading Private Limited': 5, 'Sahyadriya Foods Private Limited': 4, 'Parvatiya Trading Private Limited': 4, 'Yashodeep Agro Private Limited': 4, 'Rangoliya Textiles Private Limited': 4}
+old_name unique 87 empty 510 top {'': 510, 'Lotusfield Healthcare Pvt Ltd': 2, 'Indrayani Healthcare Private Limited': 2, 'Rangoliya Steels Private Limited': 2, 'Aarohan Foods Pvt Ltd': 2, 'Udayan Healthcare Limited': 1, 'Everline Foods Pvt Ltd': 1, 'Parvatiya Logistics Pvt Ltd': 1}
+state unique 10 empty 0 top {'Uttar Pradesh': 70, 'Delhi': 70, 'Gujarat': 67, 'Rajasthan': 65, 'Karnataka': 62, 'Maharashtra': 60, 'West Bengal': 57, 'Tamil Nadu': 52}
+incorporated unique 584 empty 0 top {'2009-04-28': 2, '2021-06-20': 2, '2014-05-09': 2, '2000-12-05': 2, '2017-11-16': 2, '2005-01-11': 2, '2008-05-25': 2, '2006-12-07': 2}
+status unique 4 empty 0 top {'Active': 339, 'Amalgamated': 91, 'Strike Off': 85, 'Under Liquidation': 85}
+paid_up_capital_inr unique 346 empty 0 top {'33700000': 5, '36500000': 5, '19800000': 5, '29300000': 5, '4900000': 4, '27200000': 4, '7800000': 4, '26700000': 4}
+print(d.state.value_counts().to_string())
+print(d[d.name=='Manthan Logistics Private Limited'].to_string(index=False))
+print(d[d.old_name=='Lotusfield Healthcare Pvt Ltd'].to_string(index=False))
+print(d.company_number.str.len().value_counts().to_dict())
+print(d[d.name.str.contains('Kaveriya Trading',case=False)].to_string(index=False))
+print('duplicate name groups', (d.name.value_counts()>1).sum(), 'rows in groups', d.name.duplicated(False).sum())
+print('capital min/max',d.paid_up_capital_inr.astype(int).agg(['min','max']).to_dict())
+state
+Uttar Pradesh    70
+Delhi            70
+Gujarat          67
+Rajasthan        65
+Karnataka        62
+Maharashtra      60
+West Bengal      57
+Tamil Nadu       52
+Kerala           52
+Telangana        45
+       company_number                              name                              old_name       state incorporated      status paid_up_capital_inr
+U16488TG1997PTC100685 Manthan Logistics Private Limited Harbourly Electricals Private Limited   Telangana   1997-10-23      Active            42900000
+U41667KA1994PTC104110 Manthan Logistics Private Limited                                         Karnataka   1994-04-25      Active              600000
+U36240MH2012PTC125756 Manthan Logistics Private Limited                                       Maharashtra   2012-01-07 Amalgamated            12900000
+U10578RJ2006PTC147813 Manthan Logistics Private Limited                                         Rajasthan   2006-11-19      Active            14600000
+U98736TG2000PTC157129 Manthan Logistics Private Limited             Harbourly Trading Pvt Ltd   Telangana   2000-12-05      Active            32800000
+       company_number                             name                      old_name     state incorporated            status paid_up_capital_inr
+U95186RJ1992PTC115207  Tarangini Foods Private Limited Lotusfield Healthcare Pvt Ltd Rajasthan   1992-11-03            Active             7300000
+U60065GJ2012PTC149868 Udayan Packaging Private Limited Lotusfield Healthcare Pvt Ltd   Gujarat   2012-02-28 Under Liquidation            30100000
+{21: 600}
+       company_number                                   name                 old_name         state incorporated            status paid_up_capital_inr
+U63583TN2003PTC100274 Kaveriya Trading India Private Limited                             Tamil Nadu   2003-11-25        Strike Off            10200000
+U34950MH2019PTC101370       Kaveriya Trading Private Limited                            Maharashtra   2019-05-11        Strike Off             8500000
+U50182KA1985PTC129592       Kaveriya Trading Private Limited                              Karnataka   1985-04-04        Strike Off            14300000
+U36548UP1993PTC155348       Kaveriya Trading Private Limited Rangoliya Steels Pvt Ltd Uttar Pradesh   1993-05-02            Active            48000000
+U66002MH2011PTC161650       Kaveriya Trading Private Limited                            Maharashtra   2011-08-08 Under Liquidation            36500000
+U80190KA2024PTC165760       Kaveriya Trading Private Limited                              Karnataka   2024-10-02            Active            36700000
+duplicate name groups 132 rows in groups 308
+capital min/max {'min': 200000, 'max': 49900000}
+Inspected company dataset structure and data quality patterns
+
+
+Searched the web
+FileSure – Intelligent Company Search Project
+The best approach is to build a production-style company search engine, rather than a basic website that simply filters a CSV file. The project should demonstrate intelligent search, clean software architecture, professional UI/UX, accurate results and responsible use of AI during development.
+
+Since FileSure explicitly encourages AI-assisted development, we can use ChatGPT for planning and architecture, Claude Code for implementation, and Codex in Cursor for independent testing and code review. You can record the project explanation yourself, based on what you understand and the actual decisions made during development.
+
+Project deadline: Tuesday, 29 December 2026, 11:59 PM IST.
+
+1. Analysis of the actual FileSure dataset
+I have inspected your uploaded companies.csv file. It contains 600 fictional company records and seven columns.
+
+Total companies
+600
+600 unique company numbers
+Unique company names
+424
+Names are not always unique
+Companies with previous names
+90
+15% of the dataset
+Geographical coverage
+10 states
+Including Delhi
+Repeated-name groups
+132
+308 records share names with others
+Dataset size
+61.1 KB
+Small enough for browser-side search
+Dataset structure
+Column
+
+Purpose
+
+company_number
+
+Unique company identification number (CIN format)
+
+name
+
+Current registered company name
+
+old_name
+
+Previously registered company name
+
+state
+
+Registered state
+
+incorporated
+
+Date of incorporation
+
+status
+
+Current company status
+
+paid_up_capital_inr
+
+Paid-up capital in Indian rupees
+
+Companies by status
+Active
+
+339 (56.5%)
+
+Amalgamated
+
+91 (15.2%)
+
+Strike Off
+
+85 (14.2%)
+
+Under Liquidation
+
+85 (14.2%)
+
+Companies by state
+0
+20
+40
+60
+80
+Uttar Pradesh
+Delhi
+Gujarat
+Rajasthan
+Karnataka
+Maharashtra
+West Bengal
+Tamil Nadu
+Kerala
+Telangana
+Uttar Pradesh: Companies 70
+Delhi: Companies 70
+Gujarat: Companies 67
+Rajasthan: Companies 65
+Karnataka: Companies 62
+Maharashtra: Companies 60
+West Bengal: Companies 57
+Tamil Nadu: Companies 52
+Kerala: Companies 52
+Telangana: Companies 45
+The most important finding
+The dataset contains several companies with exactly the same registered name.
+
+For example, Manthan Logistics Private Limited appears five times:
+
+Company number
+
+State
+
+Incorporated
+
+Status
+
+U16488TG1997PTC100685
+
+Telangana
+
+1997
+
+Active
+
+U41667KA1994PTC104110
+
+Karnataka
+
+1994
+
+Active
+
+U36240MH2012PTC125756
+
+Maharashtra
+
+2012
+
+Amalgamated
+
+U10578RJ2006PTC147813
+
+Rajasthan
+
+2006
+
+Active
+
+U98736TG2000PTC157129
+
+Telangana
+
+2000
+
+Active
+
+Therefore, we must never remove duplicates based on company names. The company number must serve as the unique identifier.
+
+This is exactly the type of problem FileSure will likely use to evaluate the project.
+
+2. Proposed project architecture
+I recommend a client-side intelligent search architecture. The entire dataset is only 61 KB, so we do not need a database, paid API, backend server or an LLM running in production.
+
+This makes the application fast, inexpensive to host, easy to maintain and straightforward to explain during your interview.
+
+
+FileSure CSV dataset
+
+Validated records loaded into the search index at initialization.
+Technology stack
+Component
+
+Technology
+
+Frontend
+
+React
+
+Programming language
+
+TypeScript
+
+Build system
+
+Vite
+
+Styling
+
+Tailwind CSS or modular CSS
+
+Fuzzy search
+
+Fuse.js
+
+Exact matching
+
+Custom TypeScript engine
+
+Typo detection
+
+Edit distance and fuzzy matching
+
+Data parsing
+
+Papa Parse
+
+Icons
+
+Lucide React
+
+Unit testing
+
+Vitest
+
+Browser testing
+
+Playwright
+
+Version control
+
+Git and GitHub
+
+Deployment
+
+Vercel
+
+Development environment
+
+Cursor
+
+AI development
+
+Claude Code, Codex, ChatGPT
+
+API cost
+
+₹0
+
+Database cost
+
+₹0
+
+Fuse.js supports approximate text matching, including missing characters, spelling mistakes and character transpositions. We can combine it with deterministic matching to improve ranking reliability. 
+
+Fuse.js
++1
+
+3. Intelligent search engine
+The search engine is the core of this project. A beautiful interface will not compensate for poor search results.
+
+A. Search normalization
+Convert different user inputs into comparable representations while preserving the original registered names for display.
+
+User input
+
+Normalized representation
+
+Manthan Logistics Pvt. Ltd.
+
+manthan logistics private limited
+
+MANTHAN LOGISTICS
+
+manthan logistics
+
+manthan-logistics
+
+manthan logistics
+
+Manthan Logistics
+
+manthan logistics
+
+Pvt Ltd
+
+private limited
+
+U16488 TG1997 PTC100685
+
+U16488TG1997PTC100685
+
+Maintain a secondary name representation without common legal suffixes to support shorter searches. Do not remove meaningful words such as India, Healthcare, Trading or Logistics.
+
+B. Hybrid search algorithm
+Rather than depending entirely on Fuse.js, implement multiple search strategies.
+
+01
+
+Exact company number
+
+Highest priority for uniquely identifying a company.
+02
+
+Exact current or previous name
+
+Return every record with that matching name.
+03
+
+Prefix and substring search
+
+Find companies from partially entered names.
+04
+
+Token-based search
+
+Support different word orders and legal abbreviations.
+05
+
+Fuzzy name search
+
+Recover spelling mistakes and missing characters.
+06
+
+Fuzzy company number search
+
+Allow carefully constrained corrections and label approximate matches.
+07
+
+Relevance ranking
+
+Combine candidates, remove duplicates by CIN and apply stable sorting.
+C. Proposed ranking system
+Search match
+
+Initial priority score
+
+Exact CIN
+
+100
+
+Exact current name
+
+99
+
+Exact previous name
+
+98
+
+Normalized full name
+
+95
+
+All significant words match
+
+90
+
+Prefix match
+
+85
+
+Partial name match
+
+80
+
+Fuzzy current name
+
+60–79
+
+Fuzzy previous name
+
+60–79
+
+Approximate CIN
+
+50–59
+
+These are proposed starting values. We should tune them using search tests, not treat them as measured accuracy or confidence percentages.
+
+D. Match explanations
+The application should explain why a particular company appeared.
+
+For example:
+
+Registered name matches
+
+Previously known as Everline Foods Pvt Ltd
+
+Similar spelling
+
+Exact company number
+
+Similar company number
+
+This is particularly useful for lawyers and chartered accountants because an approximate search result is not necessarily the correct legal entity.
+
+4. Professional UI/UX design
+FileSure's existing public search page focuses on company identification and corporate information. Our project should fit naturally into that professional business environment. 
+
+FileSure
++1
+
+Reference: FileSure's official search page.
+
+I recommend a light enterprise design inspired by modern financial and compliance platforms rather than a colourful student dashboard.
+
+Proposed interface concept
+FileSure
+Company directory
+
+COMPANY SEARCH
+
+Find the right company.
+Search by registered name, previous name or company identification number.
+
+Manthan Logistics
+
+Search
+
+All states
+
+All statuses
+
+Reset filters
+
+5 matching companies
+
+Relevance
+
+Manthan Logistics Private Limited
+
+U16488TG1997PTC100685
+
+Active
+
+State
+Telangana
+
+Incorporated
+23 Oct 1997
+
+Paid-up capital
+₹4.29 crore
+
+Manthan Logistics Private Limited
+
+U41667KA1994PTC104110
+
+Active
+
+State
+Karnataka
+
+Incorporated
+25 Apr 1994
+
+Paid-up capital
+₹6 lakh
+
+Manthan Logistics Private Limited
+
+U36240MH2012PTC125756
+
+Amalgamated
+
+State
+Maharashtra
+
+Incorporated
+7 Jan 2012
+
+Paid-up capital
+₹1.29 crore
+
+Showing 3 of 5 results · Illustrative interface
+
+FileSure take-home project · Fictional company records
+
+This is the proposed design direction, using real examples from the supplied CSV. It is not yet the implemented website.
+
+Design system
+Deep navy
+
+#10243E
+Primary blue
+
+#1749A6
+Background
+
+#F5F7FA
+Active
+
+#15803D
+Liquidation
+
+#B45309
+Strike Off
+
+#B91C1C
+Typography
+Find the right company.
+Inter / System Sans-serif
+
+Readable company names, clear metadata, generous spacing and accessible contrast.
+5. All planned application features
+Feature
+
+Priority
+
+Registered name search
+
+Essential
+
+Previous name search
+
+Essential
+
+Company number search
+
+Essential
+
+Spelling correction
+
+Essential
+
+Partial name matching
+
+Essential
+
+Abbreviation handling
+
+Essential
+
+Identical-name disambiguation
+
+Essential
+
+State filtering
+
+Essential
+
+Status filtering
+
+Essential
+
+Combined filters
+
+Essential
+
+Responsive desktop and mobile layout
+
+Essential
+
+Empty input handling
+
+Essential
+
+Invalid and long input handling
+
+Essential
+
+No-results suggestions
+
+Essential
+
+Match explanations
+
+High
+
+Highlight matching text
+
+High
+
+Copy company number
+
+High
+
+Relevant result ranking
+
+High
+
+Clear search and reset filters
+
+High
+
+Indian currency formatting
+
+High
+
+Keyboard navigation
+
+High
+
+Result count
+
+High
+
+Expandable company details
+
+Medium
+
+Shareable search URL
+
+Medium
+
+Sort by name or incorporation date
+
+Medium
+
+Pagination
+
+Medium
+
+Recent searches stored locally
+
+Optional
+
+Optional features should only be implemented after every essential requirement passes testing.
+
+6. Handling different search situations
+FileSure specifically mentioned empty, incorrect and very long inputs. These deserve intentional designs rather than generic error messages.
+
+Empty search
+
+Search for a company
+
+Enter a company name, previous name or CIN. You can also browse all 600 companies using the filters.
+Manthan Logistics
+
+Kaveriya Trading
+
+Misspelled search
+
+Search: Manthn Logstics
+
+Did you mean Manthan Logistics?
+
+Display relevant approximate matches and retain the original search query.
+No matching companies
+
+No companies found for “zzzzxyz”.
+
+Check the spelling, try a shorter company name, search using its CIN or remove the selected filters.
+Excessively long input
+
+Your search is too long.
+
+Use a company name or identification number of up to 200 characters. Keep the page responsive and avoid running unnecessary fuzzy searches.
+Previous company name
+
+Quillon Agro India Private Limited
+
+Previously known as: Everline Foods Pvt Ltd
+
+U91543WB1991PTC100411 · West Bengal · Active
+7. Project folder structure
+Create a separate workspace for FileSure so it does not interfere with your other projects.
+
+Recommended location: D:\FileSure-Company-Search
+
+FileSure-Company-Search/
+│
+├── public/
+│   └── data/
+│       └── companies.csv
+│
+├── src/
+│   ├── components/
+│   │   ├── Header.tsx
+│   │   ├── SearchBar.tsx
+│   │   ├── SearchFilters.tsx
+│   │   ├── CompanyCard.tsx
+│   │   ├── CompanyDetails.tsx
+│   │   ├── SearchResults.tsx
+│   │   ├── MatchExplanation.tsx
+│   │   ├── EmptyState.tsx
+│   │   └── Pagination.tsx
+│   │
+│   ├── search/
+│   │   ├── normalize.ts
+│   │   ├── exactSearch.ts
+│   │   ├── fuzzySearch.ts
+│   │   ├── ranking.ts
+│   │   ├── searchEngine.ts
+│   │   └── filters.ts
+│   │
+│   ├── data/
+│   │   ├── loader.ts
+│   │   └── validation.ts
+│   │
+│   ├── hooks/
+│   │   └── useCompanySearch.ts
+│   │
+│   ├── types/
+│   │   └── company.ts
+│   │
+│   ├── utils/
+│   │   └── formatters.ts
+│   │
+│   ├── App.tsx
+│   ├── main.tsx
+│   └── index.css
+│
+├── tests/
+│   ├── dataset.test.ts
+│   ├── normalization.test.ts
+│   ├── search.test.ts
+│   ├── ranking.test.ts
+│   ├── filters.test.ts
+│   └── edgeCases.test.ts
+│
+├── e2e/
+│   └── company-search.spec.ts
+│
+├── ai-chats/
+│   └── README.md
+│
+├── docs/
+│   ├── ARCHITECTURE.md
+│   ├── DECISIONS.md
+│   ├── TEST_RESULTS.md
+│   └── AI_STEERING.md
+│
+├── .github/
+│   └── workflows/
+│       └── ci.yml
+│
+├── README.md
+├── package.json
+├── package-lock.json
+├── vite.config.ts
+└── tsconfig.json
+We should keep the search engine independent of React. This means we can test or replace the matching algorithm without changing the interface.
+
+8. Testing strategy using the actual dataset
+This is one area where we can distinguish your submission from applicants who simply generate a website using AI and deploy it without verification.
+
+Search test cases
+Input
+
+Expected behaviour
+
+U63241UP2023PTC100000
+
+Exact Chandika Textiles record ranked first
+
+u63241up2023ptc100000
+
+Same record
+
+U63241UP2023PTC100001
+
+Original record returned as a labelled approximate match
+
+Chandika Textils
+
+Chandika Textiles among top results
+
+Manthn Logstics
+
+Manthan Logistics results
+
+Manthan Logistics Private Limited
+
+All five exact-name records preserved
+
+Logistics Manthan
+
+Token-based matching
+
+Everline Foods Pvt Ltd
+
+Quillon Agro India Private Limited
+
+Lotusfield Healthcare Pvt Ltd
+
+Both matching previous-name records
+
+Kaveriya Trading Pvt Ltd
+
+All five equivalent full-name records, with other relevant matches below
+
+manthan + Telangana
+
+Only matching Telangana companies
+
+manthan + Amalgamated
+
+Only matching amalgamated companies
+
+Empty string
+
+Browse or initial search state
+
+Spaces only
+
+Same behaviour as empty input
+
+zzzzxyz
+
+No results with useful suggestions
+
+10,000-character input
+
+Safely handled without freezing
+
+HTML or script-like input
+
+Treated only as plain text
+
+Automated evaluation targets
+Exact CIN retrieval
+
+600/600
+
+Exact name retrieval
+
+600/600 records
+
+Previous name retrieval
+
+90/90 records
+
+State and status filter correctness
+
+100%
+
+Duplicate company numbers
+
+0
+
+Synthetic typo top-5 retrieval
+
+>95%
+
+Search latency on a typical laptop
+
+<50 ms (p95)
+
+Lighthouse performance
+
+≥95 target
+
+Lighthouse accessibility
+
+≥95 target
+
+These are acceptance targets, not achieved results. We must actually run the benchmarks and report whatever results the implementation produces.
+
+The evaluation should include every exact CIN, all previous names, synthetic spelling mistakes, ambiguous names, combined filters and irrelevant queries. We should measure false matches as well as successful retrieval.
+
+9. How to maximize FileSure's 100-point assessment
+
+AI steering
+
+35
+
+Architecture
+
+20
+
+Functionality
+
+20
+
+Presentation
+
+15
+
+Design
+
+10
+
+Assessment
+
+Our strategy
+
+AI steering – 35
+
+Detailed prompts, iterative feedback, genuine corrections, unedited AI conversations and independent review
+
+Architecture – 20
+
+Modular TypeScript, separated search engine, validated data loading and documented decisions
+
+Functionality – 20
+
+Hybrid search, former names, typo tolerance, CIN matching, filters and automated tests
+
+Presentation – 15
+
+Clear README, architecture documentation, measured test results and your own video explanation
+
+Design – 10
+
+Professional enterprise interface, responsive layout, accessibility and meaningful empty states
+
+Notice that AI steering carries more points than functionality or design individually. Simply giving Claude one prompt and accepting its first implementation would miss an important part of the assessment.
+
+10. AI development workflow
+We will divide responsibilities across AI tools.
+
+ChatGPT — System architect
+
+Dataset analysis, requirements, architecture, algorithm selection and acceptance criteria.
+Claude Code — Primary developer
+
+Implement the search engine, interface, components and unit tests.
+Codex — Independent reviewer
+
+Review code, challenge ranking assumptions, test edge cases and identify bugs.
+Cursor — Development workspace
+
+Run the application, inspect code changes, manage Git and perform integration.
+You — Project owner
+
+Make decisions, verify results, steer the agents, approve fixes and explain the implementation.
+Do not let Claude Code and Codex edit the same files simultaneously. Use one as the developer and the other as a reviewer, with Git commits between major changes.
+
+For every genuine bug discovered, document the original behaviour, how you detected it, the fix and the regression test. Preserve the actual AI conversation. Do not manufacture mistakes for the interview.
+
+11. Three-hour implementation plan
+Initialize project
+
+00–15 min
+CSV validation, requirements, Git repository and React setup.
+Build intelligent search engine
+
+15–55 min
+Normalization, exact search, fuzzy search, ranking and filters.
+Develop professional interface
+
+55–95 min
+Search bar, result cards, company details and responsive design.
+Testing and evaluation
+
+95–125 min
+Vitest, generated typo cases, ranking and browser tests.
+Independent AI review
+
+125–145 min
+Codex review, actual bug fixes and final regression tests.
+Documentation and deployment
+
+145–160 min
+README, GitHub, Vercel and public link verification.
+Submission preparation
+
+160–180 min
+Export AI chats, record your video and verify submission links.
+Total planned time: 180 minutes. Additional design features should be dropped if they threaten the core functionality or submission requirements.
+
+12. Deployment plan
+Use a public GitHub repository and Vercel.
+
+Suggested repository name:
+
+filesure-company-search
+Vercel supports Vite applications, including automatic builds from connected Git repositories. 
+
+Vite
++1
+
+Deployment setting
+
+Value
+
+Framework
+
+Vite
+
+Production branch
+
+main
+
+Install command
+
+npm ci
+
+Build command
+
+npm run build
+
+Output directory
+
+dist
+
+Environment variables
+
+None required
+
+Authentication
+
+Not required
+
+Resources: GitHub · Vercel · Vite deployment documentation.
+
+Before submitting, test the deployed website in an incognito browser on both laptop and mobile. Verify that deployment protection is disabled and the dataset loads correctly.
+
+13. Final submission checklist
+0/17
+0% completed
+
+
+All 600 company records loaded and validated
+
+Exact name, previous name and CIN searches working
+
+Spelling mistakes handled correctly
+
+Identical company names preserved
+
+State and status filters tested
+
+Mobile and desktop UI verified
+
+Empty, invalid and long inputs handled
+
+Automated tests passed
+
+Actual benchmark results documented
+
+Production build completed
+
+Public GitHub repository ready
+
+Vercel live website accessible without login
+
+All AI conversations exported as unedited Markdown
+
+AI chat share links prepared
+
+Video recorded in your own words with face, screen and voice
+
+Every submission link verified in incognito mode
+
+FileSure submission form completed
+14. What we should not build
+To avoid unnecessary complexity and finish within the assigned time, I recommend excluding:
+
+LLM-powered search APIs, embeddings and vector databases.
+
+PostgreSQL, Supabase or other unnecessary database services.
+
+User registration, authentication and payment systems.
+
+Actual MCA scraping or external company information.
+
+Financial forecasting and unrelated business dashboards.
+
+Artificial accuracy claims or fabricated testing results.
+
+For a 600-record dataset, a well-tested deterministic and fuzzy search engine is more appropriate than an expensive AI-powered backend.
+
+Final project specification
+Attribute
+
+Decision
+
+Project name
+
+FileSure – Intelligent Company Search
+
+Project category
+
+Enterprise company discovery application
+
+Dataset
+
+Official FileSure take-home CSV
+
+Search architecture
+
+Hybrid deterministic and fuzzy retrieval
+
+Frontend
+
+React + TypeScript + Vite
+
+Backend
+
+Not required
+
+Hosting
+
+Vercel
+
+Repository
+
+Public GitHub
+
+Development cost
+
+₹0 using free tiers and existing tools
+
+Primary developer
+
+Claude Code
+
+Independent reviewer
+
+Codex
+
+Project owner
+
+Karre John Hyde
+
+Current status: Dataset inspected, requirements analyzed, architecture selected, interface conceptualized, testing strategy prepared and implementation planned. No application code has been implemented or deployed yet.
+
+The next development stage should be to prepare a comprehensive implementation master prompt for Claude Code, followed by a separate verification prompt for Codex. Both should use this specification and the original FileSure CSV as their source of truth.
+
+
+Convert to PDF
+company_number
+name
+old_name
+state
+incorporated
+status
+paid_up_capital_inr
+1	
+U63241UP2023PTC100000
+Chandika Textiles Private Limited
+Uttar Pradesh
+2023-07-22
+Strike Off
+14200000
+2	
+U26441RJ1988PLC100137
+Bluepeak Infra India Limited
+Rajasthan
+1988-03-18
+Active
+1500000
+3	
+U63583TN2003PTC100274
+Kaveriya Trading India Private Limited
+Tamil Nadu
+2003-11-25
+Strike Off
+10200000
+4	
+U91543WB1991PTC100411
+Quillon Agro India Private Limited
+Everline Foods Pvt Ltd
+West Bengal
+1991-10-04
+Active
+47400000
+5	
+U77625KA1992PTC100548
+Parvatiya Trading Private Limited
+Karnataka
+1992-08-08
+Active
+46700000
+6	
+U16488TG1997PTC100685
+Manthan Logistics Private Limited
+Harbourly Electricals Private Limited
+Telangana
+1997-10-23
+Active
+42900000
+7	
+U17981RJ2009PTC100822
+Sahyadriya Healthcare Private Limited
+Rajasthan
+2009-04-28
+Amalgamated
+34000000
+8	
+U20696TG2013PTC100959
+Sahyadriya Logistics India Private Limited
+Telangana
+2013-04-03
+Strike Off
+41500000
+9	
+U15116WB1993PTC101096
+Bluepeak Trading Private Limited
+West Bengal
+1993-10-15
+Amalgamated
+8300000
+10	
+U61825MH1991PTC101233
+Bluepeak Chemicals Private Limited
+Maharashtra
+1991-09-28
+Active
+38800000
+11	
+U34950MH2019PTC101370
+Kaveriya Trading Private Limited
+Maharashtra
+2019-05-11
+Strike Off
+8500000
+12	
+U33447KL1989PTC101507
+Bluepeak Software India Private Limited
+Kerala
+1989-04-20
+Active
+44600000
+13	
+U43191KA2020PTC101644
+Zephyrus Logistics Private Limited
+Karnataka
+2020-02-09
+Strike Off
+14600000
+14	
+U39395MH1999PTC101781
+Chandika Textiles India Private Limited
+Maharashtra
+1999-12-16
+Active
+10700000
+15	
+U87474KA2021PLC101918
+Manthan Steels India Limited
+Karnataka
+2021-12-24
+Under Liquidation
+33700000
+16	
+U80156RJ2000PTC102055
+Yashodeep Agro Private Limited
+Rajasthan
+2000-10-02
+Active
+4900000
+17	
+U55876TG1990PTC102192
+Kaveriya Chemicals Private Limited
+Telangana
+1990-05-19
+Amalgamated
+12500000
+18	
+U95885KL2008PTC102329
+Yashodeep Chemicals Private Limited
+Kerala
+2008-12-21
+Amalgamated
+42300000
+In light of the foregoing, could you please direct me to the appropriate place in Claude code and Codex to complete the front-end work for the Figma plugin? The next step is to analyse and prepare the provided dataset. Use algorithms, source codes, and a full-stack project to plan, build, and implement the system's architecture and full working project. 
+
+Your take-home project for FileSure is to build a company search page over a list of 600 made-up Indian companies. The deadline to submit everything is Tuesday, 29 December at 11:59 pm IST. from the given dataset
+
+
+You can start by grabbing the dataset directly from the page using the Download the company list (CSV) button.
+
+What Your App Needs to Do
+Because people rarely type a company's exact registered name, your search page needs to handle messy inputs and help CAs, lawyers, and business owners find the right record quickly:
+
+Forgiving search: Find companies by their current name, old name, or company number (CIN)—even if the user makes a spelling mistake.
+Disambiguation: Show enough metadata on each result so a user can easily tell two similar or "near-twin" companies apart.
+Filtering: Allow users to filter results by state and status.
+Edge cases & empty states: Clearly communicate when nothing matches and suggest what to try next. Also make sure the UI handles empty, wrong, or very long inputs gracefully.
+Responsive design: Make it look clean, intuitive (no instructions needed), and work well on both mobile and laptop screens—as if it were going live on  tomorrow.
+What You Need to Submit
+Once built, deploy it to a free host (like Vercel, Netlify, or GitHub Pages) and submit all four items via the  tab:
+
+Live page link: Publicly accessible with no sign-in required.
+GitHub repository: Public link with all your code pushed.
+Full AI chats: Unedited transcripts of every AI conversation you had for this task, saved as Markdown (.md) files inside an ai-chats folder in your repo (plus share links if you used Claude.ai or ChatGPT). Note: PDFs, screenshots, or AI-rewritten summaries are not accepted.
+Demo video (5–10 mins): Screen share with your camera on, walking through what you built, how the parts connect, the decisions you made, how you steered the AI, and a real example of something the AI got wrong and how you fixed it. (Do not read from a script.)Plan the search architecture and fuzzy-matching approach
+
+Design the UI layout and edge-case states
+How It's Graded
+AI steering: 35 points
+System architecture: 20 points
+Functionality: 20 points
+Presentation: 15 points
+Design: 10 points
+The best way to communicate
+
+Updated page
+repository on the Git platform
+Chats powered by AI.      provide prompts for cursor and antigravity
+FileSure – Complete AI-Assisted Development Plan
+For this project, I recommend using Cursor as your primary development environment, Claude Code as the software developer, Codex as the independent code reviewer, Figma for frontend design, and Google Antigravity for browser testing and UI refinement.
+
+All the tools should work on the same Git repository, but they should not modify the same files simultaneously.
+
+The objective is to build a complete, deployable company search application, not just a frontend prototype.
+
+1. Verified dataset analysis
+I inspected your newly uploaded companies(1).csv directly.
+
+Company records
+600
+Unique registered names
+424
+Records with former names
+90
+Unique company numbers
+600
+Repeated-name groups
+132
+Records sharing registered names
+308
+States and territories
+10
+Original CSV size
+61.1 KB
+Dataset field
+
+Type
+
+Search purpose
+
+company_number
+
+String
+
+Unique company identifier
+
+name
+
+String
+
+Registered name search
+
+old_name
+
+Nullable string
+
+Previous name search
+
+state
+
+String
+
+Geographic filtering
+
+incorporated
+
+Date
+
+Company identification
+
+status
+
+String
+
+Status filtering
+
+paid_up_capital_inr
+
+Integer
+
+Financial metadata
+
+0
+90
+180
+270
+360
+Active
+Amalgamated
+Strike Off
+Under Liquidation
+Active: Companies 339
+Amalgamated: Companies 91
+Strike Off: Companies 85
+Under Liquidation: Companies 85
+Important discovery: 308 of the 600 records share their registered names with other companies. Therefore, the search engine must preserve every individual company and use the CIN as its unique identifier.
+
+The system must also retain original company information without inventing directors, addresses, financial records or other MCA information that is not present in the CSV.
+
+2. Complete system architecture
+
+Complete application architecture with separated presentation, search, data and verification layers.
+Layer
+
+Technology
+
+Design
+
+Figma MCP
+
+Frontend
+
+React, TypeScript, Vite
+
+Styling
+
+Tailwind CSS or modular CSS
+
+Components
+
+Lucide React, accessible native components
+
+Data processing
+
+Papa Parse and schema validation
+
+Fuzzy search
+
+Fuse.js
+
+String similarity
+
+Damerau–Levenshtein distance
+
+Ranking
+
+Custom deterministic scoring
+
+Storage
+
+Original CSV and in-memory search index
+
+Unit testing
+
+Vitest
+
+Browser testing
+
+Playwright
+
+Accessibility testing
+
+axe-core
+
+Performance testing
+
+Lighthouse
+
+CI/CD
+
+GitHub Actions
+
+Hosting
+
+Vercel
+
+Although you requested a full-stack project, I recommend implementing all application layers without a separate backend server. A 61 KB dataset does not justify PostgreSQL, Supabase, FastAPI or an external AI API. This is a deliberate architectural decision that you can defend during your interview.
+
+3. Which AI tool to use and where
+「食べログ」「価格.com」運営のカカクコム、全エンジニア約500人にAIコードエディタ「Cursor」を導入──開発生産性向上とAIネイティブ組織へ | Ledge.ai
+Cursor — Main workspace
+
+Open your project folder, manage Git, install extensions and coordinate development.
+
+Download Cursor
+
+Claude Hackathon x UVicHacks: Build with Claude. Compete for $1,500 in Anthropic API credits. One day to make something that matters. - Devpost
+Claude Code — Primary implementation
+
+Dataset preparation, architecture, algorithms, source code and frontend development.
+
+Claude Code installation
+Codex by OpenAI - A command center for working with agents | ProductCool
+Codex — Independent engineering review
+
+Detect ranking errors, check functionality, improve tests and verify production readiness.
+
+Codex IDE extension
+Figma Logo & Brand Usage Guidelines | Figma
+Figma — UI/UX design
+
+Design system, responsive screens, reusable components and frontend handoff.
+
+Figma MCP setup
+What key features does Google Antigravity offer?
+Google Antigravity — Browser verification
+
+Test the real application, inspect screenshots, identify visual issues and refine responsive layouts.
+
+Google Antigravity
+
+4. Set up your Windows project workspace
+Open PowerShell and run:
+
+New-Item -ItemType Directory -Force "D:\FileSure-Company-Search"
+Set-Location "D:\FileSure-Company-Search"
+
+New-Item -ItemType Directory -Force ".\public\data"
+New-Item -ItemType Directory -Force ".\ai-chats"
+New-Item -ItemType Directory -Force ".\docs"
+
+Invoke-WebRequest -UseBasicParsing `
+  -Uri "https://careers.filesure.in/public/data/companies.csv" `
+  -OutFile ".\public\data\companies.csv"
+
+git init
+git branch -M main
+
+cursor .
+
+Verify the dataset:
+
+(Import-Csv ".\public\data\companies.csv").Count
+
+Get-FileHash ".\public\data\companies.csv" -Algorithm SHA256
+
+The expected record count is 600. The SHA-256 of your uploaded copy is:
+
+fad7d590ec092e0fd3c67a2cd499b39f7e7a84906cfc5357fde6277b1a572e09
+If the downloaded file has a different hash, investigate the difference before replacing the original dataset.
+
+5. Connect Figma with Cursor, Claude Code and Codex
+A. Cursor Figma plugin
+Open Cursor's command palette using Ctrl + Shift + P, search for Open Chat, and enter:
+
+/add-plugin figma
+Install the plugin, then navigate to Cursor Settings → Tools & MCP → Figma → Connect and authorize access.
+
+If plugin installation is unavailable, the manual MCP configuration is:
+
+{
+  "mcpServers": {
+    "figma": {
+      "url": "https://mcp.figma.com/mcp"
+    }
+  }
+}
+
+B. Claude Code inside Cursor
+Open Extensions using Ctrl + Shift + X, search for Claude Code by Anthropic, install it and sign in.
+
+If you also have the standalone Claude Code CLI installed, use Cursor's integrated terminal:
+
+claude plugin install figma@claude-plugins-official
+
+Restart Claude Code after installation. Alternatively, register the remote MCP server directly:
+
+claude mcp add --transport http figma https://mcp.figma.com/mcp
+
+C. Codex inside Cursor
+Install the Codex IDE extension, open its sidebar and authenticate your account.
+
+If the Codex CLI is installed, register Figma using:
+
+codex mcp add figma --url https://mcp.figma.com/mcp
+
+Figma also provides a dedicated plugin in the Codex application. The editor, Claude Code and Codex may require separate MCP configuration and authorization. 
+
+Developer Docs
++2
+
+Once connected, you can copy the link to an individual Figma frame and paste it into your coding agent's conversation. The agent can then inspect that design and implement it in your frontend.
+
+Official guide: Figma remote MCP installation.
+
+6. Prompt 1 — Figma frontend design
+Where to paste: Cursor Agent chat after connecting the Figma plugin.
+
+Use this prompt before implementing the frontend. It establishes the design language for the entire application.
+
+
+Act as a principal product designer, senior UX researcher and enterprise UI/UX architect.
+
+PROJECT:
+FileSure – Intelligent Company Search
+
+OBJECTIVE:
+Design a production-quality company search application for Indian chartered accountants, lawyers, compliance professionals and business owners.
+
+This is a real take-home assessment for FileSure. The design should feel like a professional feature that could be integrated into filesure.in tomorrow.
+
+Use the connected Figma MCP server and its available design tools. Follow the Figma plugin's design skills and inspect existing design context before creating components.
+
+REFERENCE:
+https://www.filesure.in/
+
+DATASET:
+public/data/companies.csv
+
+The dataset contains:
+- 600 fictional companies
+- 600 unique CINs
+- 424 unique registered names
+- 90 records with previous company names
+- 132 repeated-name groups
+- 10 states and territories
+- 4 company statuses
+
+Inspect the actual CSV before creating realistic examples.
+
+DESIGN DIRECTION:
+- Premium enterprise SaaS application
+- Professional financial and legal technology aesthetic
+- Minimal, modern, trustworthy and accessible
+- Clear visual hierarchy
+- Inter or equivalent readable typography
+- Consistent spacing and alignment
+- Restrained navy, white, slate and blue palette
+- Subtle borders and purposeful shadows
+- Accessible status colours with text labels
+- No unnecessary gradients, animations or decorative dashboards
+
+CREATE A FIGMA DESIGN SYSTEM:
+1. Colour variables
+2. Typography scale
+3. Spacing tokens
+4. Border-radius tokens
+5. Responsive grid
+6. Button components
+7. Search input components
+8. Filter components
+9. Status indicators
+10. Company result cards
+11. Company details component
+12. Pagination components
+13. Empty and error state components
+
+CREATE DESKTOP AND MOBILE FRAMES:
+- Desktop: 1440px
+- Laptop: 1280px
+- Tablet: 768px
+- Mobile: 390px
+- Small mobile: 320px
+
+DESIGN ALL APPLICATION STATES:
+
+A. Initial search
+- Clear headline: Find the right company.
+- Search by company name, previous name or CIN.
+- Search examples from actual dataset.
+- State and status filters.
+- Option to browse all 600 companies.
+
+B. Search results
+- Registered company name.
+- CIN with copy action.
+- Previous company name when available.
+- State.
+- Incorporation date.
+- Company status.
+- Paid-up capital in Indian currency format.
+- Match explanation.
+- Search result count.
+
+C. Duplicate registered names
+Show multiple companies with the same registered name.
+Make their CIN, state, incorporation date and status immediately distinguishable.
+
+D. Misspelled search
+Show relevant approximate matches.
+Clearly explain that spelling similarity is involved.
+Provide an appropriate spelling suggestion when justified.
+
+E. Previous-name search
+Display the current registered name prominently.
+Display the former name and explain why it matched.
+
+F. No results
+Provide helpful actions:
+- Check spelling.
+- Try a shorter name.
+- Search using CIN.
+- Clear filters.
+
+G. Additional states
+- Empty query.
+- Filters without a search query.
+- Excessively long input.
+- Dataset loading.
+- Dataset loading failure.
+- Company details.
+- Keyboard focus.
+- Mobile filter expansion.
+
+Use actual CSV records for all displayed company information.
+Never fabricate company data.
+
+Use Auto Layout, reusable components, variables and component variants where supported.
+
+Create an implementation-ready design with consistent component names.
+
+DELIVERABLES:
+- Native editable Figma frames, if MCP write access permits.
+- Figma frame links.
+- Design tokens.
+- Component specifications.
+- Responsive behaviour specifications.
+- Accessibility requirements.
+- docs/DESIGN_SPEC.md.
+
+If Figma write access is unavailable, produce a detailed local design specification and continue without blocking the project.
+
+Do not implement unrelated features, authentication, dashboards or payment systems.
+Proposed frontend visual direction
+Companyinfo.de | Unternehmensauskunft online: Unternehmen und Firmendaten finden | Company.info - Companyinfo
+Desktop design inspiration
+
+Search-focused interface with readable company information.
+Custom interactive maps for your business - Mapplic
+Mobile design inspiration
+
+Stacked cards, accessible controls and concise metadata.
+These are visual references, not completed FileSure designs. The Figma agent should create the actual interface using the dataset.
+
+7. Prompt 2 — Ultimate master prompt for Cursor / Claude Code
+Where to paste: Claude Code panel inside Cursor.
+
+This is the main implementation prompt. It covers dataset engineering, algorithms, source code, architecture, frontend, testing and deployment.
+
+
+You are acting as a principal software architect, senior full-stack engineer, search relevance engineer, data engineer, UI/UX developer, QA automation engineer and DevOps engineer.
+
+Your task is to PLAN, BUILD, IMPLEMENT, TEST and prepare for deployment a complete production-quality application for the FileSure company search take-home assessment.
+
+Do not stop after providing a plan. Implement the working source code inside the current workspace and verify it using actual tests.
+
+==================================================
+1. PROJECT CONTEXT
+==================================================
+
+Project name:
+FileSure – Intelligent Company Search
+
+Developer:
+Karre John Hyde
+
+Workspace:
+D:\FileSure-Company-Search
+
+Deadline:
+29 December 2026, 11:59 PM IST
+
+Official company:
+https://www.filesure.in/
+
+Official dataset:
+https://careers.filesure.in/public/data/companies.csv
+
+Local dataset:
+public/data/companies.csv
+
+Submission portal:
+https://careers.filesure.in/project/send
+
+Target users:
+- Chartered accountants
+- Lawyers
+- Company secretaries
+- Compliance professionals
+- Business owners
+
+Assessment:
+- AI steering: 35 points
+- System architecture: 20 points
+- Functionality: 20 points
+- Presentation: 15 points
+- Design: 10 points
+
+Use this grading distribution when prioritizing work.
+
+==================================================
+2. NON-NEGOTIABLE REQUIREMENTS
+==================================================
+
+Build a fully working application that supports:
+
+- Current registered company name search.
+- Former company name search.
+- Exact company number search.
+- Misspelled company name search.
+- Misspelled former name search.
+- Carefully constrained approximate CIN search.
+- Partial name search.
+- Case-insensitive search.
+- Legal abbreviation normalization.
+- Word-order-independent matching.
+- Duplicate-name and near-twin disambiguation.
+- State filtering.
+- Status filtering.
+- Combined filters.
+- Meaningful no-result suggestions.
+- Empty search handling.
+- Very long input handling.
+- Responsive desktop and mobile layouts.
+- Keyboard accessibility.
+- Public static deployment.
+
+Use the actual FileSure CSV exclusively.
+
+Do not fabricate records.
+Do not remove companies with identical names.
+Do not alter original CINs.
+Do not generate artificial test results.
+Do not introduce paid APIs.
+Do not add unnecessary authentication.
+Do not scrape real MCA documents.
+Do not submit the FileSure application automatically.
+
+==================================================
+3. INITIAL WORKSPACE INSPECTION
+==================================================
+
+Before implementation:
+
+- Inspect all existing project files.
+- Check Git status.
+- Check Node.js, npm and Git availability.
+- Inspect the installed package versions.
+- Locate the actual company dataset.
+- Check whether Figma MCP is connected.
+- Check whether a Figma design specification exists.
+- Preserve existing valid work.
+- Avoid destructive commands.
+- Work only within the project workspace.
+
+If the dataset is missing, download it from the official URL.
+
+Use a reproducible package-lock.json.
+
+Use a currently supported Node.js LTS version compatible with all dependencies.
+
+Create an AGENTS.md file documenting shared engineering rules for Claude Code, Codex, Cursor and Antigravity.
+
+==================================================
+4. DATASET ENGINEERING AND VALIDATION
+==================================================
+
+Inspect and validate the CSV using a robust parser such as Papa Parse.
+
+Actual source columns:
+
+company_number
+name
+old_name
+state
+incorporated
+status
+paid_up_capital_inr
+
+Expected observations from the supplied CSV:
+
+- 600 records
+- 600 unique CINs
+- 424 unique registered names
+- 90 non-empty old_name values
+- 510 empty old_name values
+- 132 repeated-name groups
+- 308 records belonging to repeated-name groups
+- 10 distinct states
+- 4 distinct statuses
+
+Status counts:
+Active: 339
+Amalgamated: 91
+Strike Off: 85
+Under Liquidation: 85
+
+Verify these figures independently.
+
+Validate:
+- Required fields.
+- Unique CIN values.
+- Company number format.
+- ISO incorporation dates.
+- Non-negative integer paid-up capital.
+- Valid state and status values.
+- Empty previous names.
+- Unexpected CSV columns.
+- Malformed CSV rows.
+- UTF-8 encoding.
+- Whitespace inconsistencies.
+
+Preserve every original record.
+
+Never silently drop invalid rows.
+Report discrepancies clearly.
+
+Create:
+scripts/audit-dataset.mjs
+src/data/loadCompanies.ts
+src/data/validateCompanies.ts
+src/types/company.ts
+docs/DATASET_ANALYSIS.md
+
+Generate a machine-readable dataset audit report with source hash, record counts, duplicate-name groups and validation results.
+
+==================================================
+5. SYSTEM ARCHITECTURE
+==================================================
+
+Use a modular layered architecture.
+
+Recommended stack:
+- React
+- TypeScript
+- Vite
+- Tailwind CSS or maintainable modular CSS
+- Papa Parse
+- Fuse.js
+- Lucide React
+- Vitest
+- Playwright
+- axe-core
+- ESLint
+- GitHub Actions
+
+Use client-side search because the dataset is approximately 61 KB.
+
+Do not introduce a database or backend service unless a demonstrated requirement makes it necessary.
+
+Separate:
+1. Presentation layer.
+2. Application state.
+3. Search service.
+4. Data validation and loading.
+5. Search indexing.
+6. Matching and ranking.
+7. Testing and evaluation.
+
+The search engine must not depend on React.
+
+Expose a typed search interface conceptually equivalent to:
+
+searchCompanies({
+  query,
+  state,
+  status,
+  page,
+  pageSize,
+  sort
+})
+
+Return:
+- Matched companies.
+- Match types.
+- Matched field.
+- Relevant matching name.
+- Total results.
+- Pagination information.
+- Search suggestions.
+- Input validation information.
+- Measured search time when benchmarking.
+
+Keep internal ranking scores separate from public confidence claims.
+
+==================================================
+6. INTELLIGENT SEARCH ALGORITHMS
+==================================================
+
+Implement a hybrid search engine combining:
+
+A. Exact matching
+B. Normalized matching
+C. Prefix matching
+D. Substring matching
+E. Token matching
+F. Fuse.js fuzzy matching
+G. Damerau-Levenshtein-style edit distance
+H. Deterministic relevance ranking
+
+Create independent normalization functions.
+
+NAME NORMALIZATION:
+
+- Unicode normalization.
+- Case folding.
+- Trim leading and trailing spaces.
+- Collapse multiple spaces.
+- Normalize punctuation.
+- Normalize common legal abbreviations.
+
+Examples:
+Pvt. Ltd. -> Private Limited
+Pvt Ltd -> Private Limited
+Ltd. -> Limited
+
+Maintain both:
+1. Full normalized legal name.
+2. Core searchable name excluding terminal legal suffixes.
+
+Never remove meaningful words such as India, Healthcare, Trading or Logistics.
+
+Do not automatically treat different legal company types as identical exact matches.
+
+CIN NORMALIZATION:
+
+- Convert to uppercase.
+- Remove whitespace.
+- Normalize user-entered separators where appropriate.
+- Preserve original displayed company number.
+
+EXACT MATCH PRIORITIES:
+
+1. Exact CIN.
+2. Exact registered name.
+3. Exact previous name.
+4. Equivalent normalized full name.
+5. Core-name equivalence.
+6. All meaningful tokens match.
+7. Prefix match.
+8. Substring match.
+9. Fuzzy registered-name match.
+10. Fuzzy previous-name match.
+11. Approximate CIN match.
+
+Evaluate and tune ranking priorities using actual test queries.
+
+For an exact CIN query, return the exact company as the primary result.
+
+Do not show unrelated fuzzy companies when an exact CIN uniquely identifies a record.
+
+For duplicate registered names, preserve every matching CIN.
+
+For former-name matches, display the current company name and explain the old-name match.
+
+FUSE.JS:
+
+Build a reusable search index over:
+- Normalized registered names.
+- Normalized previous names.
+- Significant name tokens.
+
+Use conservative fuzzy matching settings.
+
+Do not blindly accept Fuse.js default thresholds.
+Tune thresholds through evaluation.
+Prevent single-character and generic legal-suffix queries from returning misleading fuzzy matches.
+
+EDIT DISTANCE:
+
+Support:
+- Missing characters.
+- Extra characters.
+- Character substitutions.
+- Adjacent character transpositions.
+
+If using the optimal string alignment algorithm rather than unrestricted Damerau-Levenshtein, document the distinction accurately.
+
+For approximate CIN search:
+- Require a sufficiently complete CIN-like query.
+- Prefer at most one character edit initially.
+- Do not silently correct a legal identifier.
+- Label approximate CIN results explicitly.
+- Never present an approximate CIN as an exact result.
+
+TOKEN MATCHING:
+
+Handle:
+Manthan Logistics
+Logistics Manthan
+MANTHAN LOGISTICS PVT LTD
+Manthan-Logistics
+
+Use meaningful token coverage to reduce unrelated matches.
+
+RANKING:
+
+Use a deterministic scoring system with match-type precedence.
+
+Combine relevance evidence without counting the same evidence repeatedly.
+
+Break equal-score ties deterministically using stable secondary criteria and CIN.
+
+Do not automatically prioritize Active companies over inactive companies when relevance is otherwise more important.
+
+FILTERS:
+
+Apply state and status using exact source values.
+
+State AND status AND query constraints must be respected.
+
+Never allow fuzzy fallback to bypass selected filters.
+
+PAGINATION:
+
+Rank and filter the complete candidate set before pagination.
+
+Reset the current page when query or filters change.
+
+DEDUPLICATION:
+
+Only deduplicate candidates by company_number.
+Never deduplicate by registered name.
+
+SEARCH EXPLANATIONS:
+
+- Exact company number.
+- Registered name matches.
+- Previous name matches.
+- Partial name match.
+- Similar spelling.
+- Similar company number.
+
+Spelling suggestions must be supported by actual dataset candidates.
+
+Do not display internal ranking scores as percentages of legal-identity certainty.
+
+==================================================
+7. FRONTEND IMPLEMENTATION
+==================================================
+
+Inspect the connected Figma MCP design and docs/DESIGN_SPEC.md.
+
+If an actual Figma frame URL exists, retrieve its design context, component hierarchy, assets and relevant styling information.
+
+Translate the design into reusable React components.
+
+Do not use a screenshot as the functioning webpage.
+
+Do not hardcode search results.
+
+Build a professional enterprise search experience.
+
+Design requirements:
+- White and subtle slate background.
+- Professional navy and blue primary colours.
+- Readable typography.
+- Consistent spacing.
+- Responsive layout.
+- Restrained status badges.
+- Strong visual hierarchy.
+- Accessible contrast.
+- Visible keyboard focus.
+- Clear loading and interaction states.
+
+Required components:
+
+Header
+SearchBar
+SearchFilters
+SearchExamples
+ResultSummary
+SearchResults
+CompanyCard
+CompanyDetails
+MatchExplanation
+StatusIndicator
+EmptyState
+ErrorState
+Pagination
+Footer
+
+Each company result must display:
+- Registered name.
+- CIN.
+- Former name when available.
+- State.
+- Incorporation date.
+- Status.
+- Paid-up capital.
+
+Use en-IN number formatting and INR currency formatting.
+
+Display both concise capital formatting and an accessible exact amount where appropriate.
+
+Provide a working copy-CIN action.
+
+If clipboard access is unavailable, handle it gracefully.
+
+Make company details accessible through a working expansion or details panel.
+
+Ensure that long names and CINs do not overflow.
+
+Implement responsive filters that remain visible or easily accessible on mobile.
+
+Avoid unnecessary navigation links and buttons that do not work.
+
+If using search-result highlighting, render it safely as React text nodes. Never use untrusted HTML.
+
+==================================================
+8. EDGE CASES AND ERROR HANDLING
+==================================================
+
+Implement and test:
+
+- Empty query.
+- Whitespace-only query.
+- State-only filter.
+- Status-only filter.
+- Combined filters.
+- No-result query.
+- Typographical errors.
+- Duplicate names.
+- Old name equals another company's current name.
+- Very short query.
+- Generic terms.
+- Legal suffix only.
+- Very long query.
+- Special characters.
+- Unicode input.
+- HTML-like and script-like text.
+- Missing dataset.
+- Malformed dataset.
+- Network fetch failure.
+- Clipboard failure.
+
+For very long input, use a documented maximum supported query length such as 200 characters.
+
+Do not run expensive fuzzy calculations on excessively long input.
+
+Explain the input limitation clearly.
+
+For no results:
+- Preserve the user's query.
+- Suggest checking spelling.
+- Suggest shorter terms.
+- Offer clear filters.
+- Suggest searching by CIN.
+- Provide spelling suggestions only when supported by the dataset.
+
+==================================================
+9. PERFORMANCE AND SECURITY
+==================================================
+
+Build the search index once after validated data loading.
+
+Avoid rebuilding the entire index on every keystroke.
+
+Use memoization where beneficial.
+
+Use a short debounce if benchmarks demonstrate a need.
+
+Keep all interactions responsive.
+
+Avoid premature use of Web Workers for a 600-record dataset.
+
+Avoid unnecessary dependencies and large assets.
+
+Prevent unsafe HTML rendering.
+
+Do not store API keys or secrets.
+
+Use only the fictional supplied dataset.
+
+Document actual bundle size and search performance.
+
+==================================================
+10. REQUIRED AUTOMATED TESTS
+==================================================
+
+Create comprehensive Vitest unit and integration tests.
+
+Dataset tests:
+- All 600 records loaded.
+- All 600 CINs unique.
+- Source fields preserved.
+- Expected state/status distribution.
+- Former names retained.
+
+Search tests:
+- All 600 exact CINs.
+- Every registered name.
+- Every non-empty previous name.
+- Uppercase and lowercase variants.
+- Abbreviation handling.
+- Word-order variation.
+- Missing-character typos.
+- Extra-character typos.
+- Substitution typos.
+- Character transpositions.
+- Partial names.
+- Duplicate registered names.
+- Near-twin companies.
+- Approximate CIN behaviour.
+- Generic and nonsense queries.
+- No-result queries.
+
+Use actual examples including:
+
+U63241UP2023PTC100000
+Chandika Textiles Private Limited
+Chandika Textils
+Manthan Logistics Private Limited
+Manthn Logstics
+Logistics Manthan
+Everline Foods Pvt Ltd
+Lotusfield Healthcare Pvt Ltd
+Kaveriya Trading Private Limited
+
+Manthan Logistics Private Limited has five exact-name records in the uploaded CSV.
+
+Ensure all five are retained.
+
+Everline Foods Pvt Ltd should retrieve its associated current registered company, Quillon Agro India Private Limited.
+
+Use the source CSV to verify expected CINs before writing assertions.
+
+Filter tests:
+- Every state.
+- Every status.
+- Every state/status combination.
+- Search plus filters.
+- Filter reset.
+- Empty result after filtering.
+
+Do not write tests that simply reproduce the search implementation's own logic as expected answers.
+
+==================================================
+11. SEARCH QUALITY EVALUATION
+==================================================
+
+Create:
+scripts/evaluate-search.ts
+
+Build an evaluation dataset using actual company records and reproducible synthetic typo generation.
+
+Use a fixed random seed.
+
+Separate threshold-tuning queries from final evaluation queries where practical.
+
+Measure:
+- Exact CIN retrieval accuracy.
+- Exact registered-name recall.
+- Previous-name recall.
+- Typo Hit@1.
+- Typo Hit@3.
+- Typo Hit@5.
+- Mean reciprocal rank.
+- Precision@5 where relevance labels exist.
+- False-positive behaviour.
+- Duplicate-name recall.
+- Filter correctness.
+- Median search latency.
+- p95 search latency.
+
+Treat ambiguous-name queries correctly:
+All relevant company records must be recognized as relevant, not just one arbitrarily selected CIN.
+
+Acceptance targets:
+- Exact CIN retrieval: 600/600.
+- Exact registered-name recall: 100%.
+- Previous-name recall: 100%.
+- Duplicate-name preservation: 100%.
+- State/status filter correctness: 100%.
+- Synthetic typo group Hit@5: target 95% or above.
+- Typical laptop p95 search latency: target below 50ms.
+
+These are targets, not achieved results.
+
+Never fabricate a metric.
+
+If a target is missed, report the actual result and remaining limitations.
+
+==================================================
+12. BROWSER AND ACCESSIBILITY TESTING
+==================================================
+
+Use Playwright to test the actual running application.
+
+Test viewports:
+- 1440x900
+- 1280x800
+- 768x1024
+- 390x844
+- 320x568
+
+Verify:
+- Search input works.
+- Results update.
+- Filters work.
+- Clear/reset controls work.
+- Company details work.
+- Copy CIN works where supported.
+- Pagination works.
+- Former names are visible.
+- Duplicate names are distinguishable.
+- No-result message is useful.
+- Long input is handled.
+- Keyboard navigation works.
+- There is no horizontal overflow.
+- No unexpected console errors.
+- No failed required network requests.
+
+Run accessibility checks using axe-core.
+
+Run Lighthouse when available.
+
+Save actual test and benchmark evidence.
+
+Do not claim that browser tests or Lighthouse passed unless they were actually executed.
+
+==================================================
+13. REQUIRED PROJECT STRUCTURE
+==================================================
+
+public/
+  data/
+    companies.csv
+
+src/
+  components/
+  data/
+  search/
+    normalize.ts
+    editDistance.ts
+    exactSearch.ts
+    fuzzySearch.ts
+    ranking.ts
+    filters.ts
+    searchEngine.ts
+  hooks/
+  types/
+  utils/
+  App.tsx
+  main.tsx
+  index.css
+
+scripts/
+  audit-dataset.mjs
+  evaluate-search.ts
+
+tests/
+e2e/
+
+docs/
+  ARCHITECTURE.md
+  DATASET_ANALYSIS.md
+  DESIGN_SPEC.md
+  DECISIONS.md
+  SEARCH_EVALUATION.md
+  TEST_RESULTS.md
+  KNOWN_LIMITATIONS.md
+  AI_STEERING.md
+
+ai-chats/
+  README.md
+
+.github/
+  workflows/
+    ci.yml
+
+AGENTS.md
+README.md
+package.json
+package-lock.json
+vite.config.ts
+tsconfig.json
+vercel.json
+.gitignore
+
+Adapt this structure only when a simpler equivalent is better.
+
+==================================================
+14. DOCUMENTATION AND AI TRANSPARENCY
+==================================================
+
+Document:
+- Architecture.
+- Data flow.
+- Search algorithms.
+- Ranking rules.
+- Design decisions.
+- Rejected alternatives.
+- Data validation results.
+- Test results.
+- Known limitations.
+- Local setup.
+- Production deployment.
+
+AI_STEERING.md may contain a truthful engineering decision log.
+
+However, it is NOT a replacement for the full AI conversation transcripts.
+
+Never manufacture AI mistakes, prompts, corrections or chat transcripts.
+
+Do not write a scripted interview video for the developer.
+
+Create ai-chats/README.md explaining that the developer must export the actual unedited conversations into Markdown files.
+
+==================================================
+15. CI/CD AND DEPLOYMENT
+==================================================
+
+Configure npm scripts for:
+
+npm run dev
+npm run lint
+npm run typecheck
+npm run test
+npm run test:e2e
+npm run evaluate
+npm run build
+npm run preview
+
+Ensure commands match the actual installed tools.
+
+Configure GitHub Actions to:
+- Install dependencies reproducibly.
+- Validate the dataset.
+- Run linting.
+- Run type checking.
+- Run unit tests.
+- Run production build.
+
+Configure Vercel for static Vite hosting.
+
+Output directory: dist
+
+No required production secrets.
+No authentication requirement.
+No paid runtime infrastructure.
+
+If authenticated GitHub and Vercel access already exists, show the planned publishing actions and request approval before creating a public repository or production deployment.
+
+Never submit the FileSure application form.
+
+==================================================
+16. EXECUTION WORKFLOW
+==================================================
+
+Phase 1:
+Inspect workspace, dataset and design context.
+
+Phase 2:
+Build data validation and search algorithms.
+
+Phase 3:
+Implement the frontend.
+
+Phase 4:
+Create tests and evaluate ranking.
+
+Phase 5:
+Fix discovered issues.
+
+Phase 6:
+Run browser and accessibility checks.
+
+Phase 7:
+Build production application and documentation.
+
+Phase 8:
+Prepare GitHub and Vercel deployment.
+
+Prioritize a working, tested search over optional visual features.
+
+Create incremental Git checkpoints when appropriate.
+
+Do not hide failing tests.
+
+At completion, provide:
+- Files created and modified.
+- Architecture implemented.
+- Working feature list.
+- Test counts and actual outcomes.
+- Search metrics.
+- Known bugs and limitations.
+- Actual commands required to run the project.
+- Deployment status.
+- Remaining manual submission steps.
+
+Start now by inspecting the workspace and actual company dataset. Present the initial implementation plan, then proceed with implementation in reviewable phases.
+8. Search algorithm design
+This is the intended logic Claude Code should implement.
+
+
+Interactive edit-distance example
+You can use this small demonstration to understand one of the algorithms before your interview.
+
+User input
+manthn
+Dataset name
+manthan
+Edit distance
+1
+Normalized similarity
+85.7%
+
+Optimal string alignment distance supporting insertions, deletions, substitutions and adjacent transpositions. Inputs in this demonstration are limited to 14 characters.
+The similarity shown above is string similarity, not proof that two company records identify the same legal entity.
+
+9. Prompt 3 — Codex independent code review
+Where to paste: Codex sidebar inside Cursor, after Claude Code completes its initial implementation.
+
+Do not ask Codex to rebuild everything. Its primary purpose is to challenge Claude's implementation and identify real issues.
+
+
+Act as an independent principal software engineer, search relevance specialist, security reviewer, QA engineer and technical interviewer.
+
+Review the existing FileSure Intelligent Company Search project implemented by Claude Code.
+
+Workspace:
+D:\FileSure-Company-Search
+
+Read:
+- AGENTS.md
+- README.md
+- docs/
+- package.json
+- src/
+- tests/
+- e2e/
+- scripts/
+- public/data/companies.csv
+
+Do not assume the previous AI implementation is correct.
+
+PHASE 1 — READ-ONLY AUDIT
+
+Inspect the complete application and compare it against FileSure's original requirements.
+
+Review:
+- Data integrity.
+- Search algorithms.
+- TypeScript architecture.
+- Fuzzy matching.
+- Exact matching.
+- Previous-name retrieval.
+- CIN handling.
+- Ranking.
+- State/status filtering.
+- Duplicate-name preservation.
+- Accessibility.
+- Responsive design.
+- Error handling.
+- Performance.
+- Deployment configuration.
+
+Report genuine issues ranked:
+P0: Submission-blocking.
+P1: Major functional or correctness issue.
+P2: Important usability or maintainability issue.
+P3: Optional enhancement.
+
+For each issue provide:
+- Affected file.
+- Reproduction steps.
+- Actual behaviour.
+- Expected behaviour.
+- Root cause.
+- Proposed fix.
+
+PHASE 2 — ADVERSARIAL SEARCH TESTING
+
+Independently derive expected search results from the source CSV.
+
+Test all 600 exact CINs.
+
+Test every registered company name.
+
+Test all 90 records containing old names.
+
+Check that 132 repeated-name groups and their 308 records are preserved.
+
+Find cases where:
+- Exact matches are ranked below fuzzy matches.
+- Old-name matches are omitted.
+- Legal suffix normalization changes meaning.
+- Duplicate names are removed.
+- Similar CINs are incorrectly treated as exact.
+- Fuzzy results bypass filters.
+- Generic queries return excessive irrelevant results.
+- Search ranking is unstable.
+- Short queries are overly fuzzy.
+- Page changes hide otherwise valid results.
+- Empty or long inputs break the application.
+
+Generate independent typo examples using:
+- Insertions.
+- Deletions.
+- Substitutions.
+- Adjacent transpositions.
+- Word-order changes.
+- Punctuation changes.
+- Abbreviations.
+
+Use fixed seeds for reproducibility.
+
+Measure actual retrieval quality and false-positive behaviour.
+
+PHASE 3 — RUN EXISTING TESTS
+
+Run the available project commands:
+- Dataset audit.
+- Lint.
+- Type checking.
+- Unit tests.
+- Search evaluation.
+- Browser tests.
+- Production build.
+
+Inspect actual command outputs.
+
+Never claim a test passed unless it was executed successfully.
+
+PHASE 4 — IMPLEMENT VERIFIED FIXES
+
+After identifying reproducible issues, implement minimal targeted fixes.
+
+Do not unnecessarily replace the complete application.
+
+Preserve the design system and working features.
+
+For every real bug:
+1. Reproduce the original problem.
+2. Create a failing regression test where practical.
+3. Implement the fix.
+4. Run the regression test.
+5. Run related tests.
+6. Document the actual change.
+
+Never deliberately introduce or manufacture bugs to improve the developer's assessment story.
+
+PHASE 5 — FINAL VERIFICATION
+
+Verify:
+- Exact CIN retrieval.
+- Registered-name recall.
+- Previous-name recall.
+- Duplicate-name recall.
+- Filter correctness.
+- Typos and near-twins.
+- Mobile behaviour.
+- Accessibility.
+- Build output.
+- Vercel deployment configuration.
+
+Review all repository changes.
+
+Check that no secrets, API keys, private configuration or unrelated files are included.
+
+Update:
+docs/CODE_REVIEW.md
+docs/TEST_RESULTS.md
+docs/SEARCH_EVALUATION.md
+docs/KNOWN_LIMITATIONS.md
+
+Provide a final engineering report containing:
+- Genuine issues found.
+- Issues fixed.
+- Remaining issues.
+- Before/after behaviour.
+- Test results.
+- Measured search metrics.
+- Files changed.
+- Release readiness recommendation.
+
+Do not invent test evidence or regenerate AI chat transcripts.
+
+Begin with independent workspace inspection and a read-only audit before making changes.
+10. Prompt 4 — Google Antigravity development and frontend verification
+Where to paste: Google Antigravity's agent conversation after opening the same project folder.
+
+Antigravity supports browser interaction, local application testing, screenshot inspection, console inspection and verification of visual fixes. 
+
+Google Antigravity Docs
++1
+
+Use its browser capabilities to verify the real webpage rather than relying entirely on source code analysis.
+
+
+Act as an autonomous senior product engineer, frontend specialist, UX auditor, browser automation engineer and production release reviewer.
+
+PROJECT:
+FileSure – Intelligent Company Search
+
+WORKSPACE:
+D:\FileSure-Company-Search
+
+OFFICIAL DATASET:
+https://careers.filesure.in/public/data/companies.csv
+
+LOCAL DATASET:
+public/data/companies.csv
+
+REFERENCE WEBSITE:
+https://www.filesure.in/
+
+Your goal is to deliver a production-quality, visually polished and fully functional company search application.
+
+If the workspace already contains the Claude Code implementation, preserve the existing architecture and functionality.
+
+If the workspace is empty, use AGENTS.md, the project design specification and the full FileSure requirements to implement the complete application.
+
+Do not create a second competing application or replace working code unnecessarily.
+
+==================================================
+1. INITIAL INSPECTION
+==================================================
+
+Inspect:
+- Git status.
+- Existing frontend.
+- Search implementation.
+- Actual CSV.
+- Tests.
+- Design specification.
+- Figma frame links.
+- Deployment configuration.
+
+Run the local development server using the actual package.json commands.
+
+Open the running application using the Antigravity browser agent.
+
+If browser access is unavailable, use existing Playwright tests and clearly report the limitation.
+
+==================================================
+2. PROFESSIONAL DESIGN REVIEW
+==================================================
+
+Evaluate the application as a real customer would.
+
+Target users:
+- Chartered accountants.
+- Lawyers.
+- Company secretaries.
+- Business owners.
+
+Check:
+- First-time usability.
+- Visual hierarchy.
+- Typography.
+- Spacing.
+- Alignment.
+- Colour consistency.
+- Search affordance.
+- Filter discoverability.
+- Company metadata readability.
+- Status readability.
+- Duplicate company disambiguation.
+
+Compare the actual rendered website with the Figma specification if available.
+
+If Figma MCP access is supported and authorized, retrieve the relevant design context.
+
+Otherwise use the exported design specification and approved screenshots.
+
+Do not claim Figma integration succeeded unless verified.
+
+Improve:
+- Search section layout.
+- Result card hierarchy.
+- Filter interactions.
+- Responsive spacing.
+- Text wrapping.
+- Empty states.
+- Error states.
+- Keyboard focus.
+- Mobile touch targets.
+
+Use a restrained professional visual language.
+Avoid decorative gradients, excess animation, irrelevant charts and non-functional controls.
+
+==================================================
+3. LIVE BROWSER FUNCTIONAL TESTING
+==================================================
+
+Interact with the application in the browser.
+
+Search:
+- Manthan Logistics Private Limited
+- Manthn Logstics
+- Logistics Manthan
+- Chandika Textils
+- Everline Foods Pvt Ltd
+- Lotusfield Healthcare Pvt Ltd
+- U63241UP2023PTC100000
+- Lowercase CIN
+- Partial company name
+- An independently selected valid CIN
+- An independently generated one-character CIN typo
+- Nonsense query
+- Empty query
+- Very long query
+
+Check expected records using the actual CSV.
+
+Verify that the five companies named Manthan Logistics Private Limited remain distinguishable.
+
+Test:
+- Telangana filter.
+- Active status filter.
+- Combined Telangana and Active.
+- Filter clearing.
+- Search clearing.
+- Pagination.
+- Company details.
+- Copy CIN.
+- Former-name explanations.
+
+Use the browser to inspect actual rendered behaviour.
+
+Do not rely only on code inspection.
+
+==================================================
+4. RESPONSIVE BROWSER VERIFICATION
+==================================================
+
+Test at:
+1440x900
+1280x800
+768x1024
+390x844
+320x568
+
+Capture actual screenshots.
+
+Check:
+- Horizontal overflow.
+- Truncated company names.
+- Broken layouts.
+- Oversized headers.
+- Unreachable controls.
+- Hidden filters.
+- Small touch targets.
+- Status badge wrapping.
+- CIN overflow.
+- Incorrect result counts.
+- Empty-state usability.
+
+Fix genuine UI problems and repeat the browser checks.
+
+Save evidence to:
+docs/screenshots/
+
+Suggested screenshots:
+desktop-initial.png
+desktop-results.png
+desktop-duplicate-names.png
+desktop-former-name.png
+desktop-no-results.png
+mobile-initial.png
+mobile-results.png
+mobile-filters.png
+mobile-no-results.png
+
+Only save screenshots of the actual running application.
+
+==================================================
+5. ACCESSIBILITY AND PERFORMANCE
+==================================================
+
+Check:
+- Keyboard-only operation.
+- Logical tab order.
+- Search field labels.
+- Accessible dropdown labels.
+- Visible focus indicators.
+- Screen reader result announcements.
+- Colour contrast.
+- Reduced motion support.
+- Accessible company details.
+- Accessible buttons and status information.
+
+Inspect browser console and network requests.
+
+Check for:
+- JavaScript errors.
+- Failed dataset loading.
+- Missing assets.
+- Unexpected network calls.
+- Slow interactions.
+- Layout shifts.
+
+Use Lighthouse and axe-core when available.
+
+Record actual findings.
+
+==================================================
+6. TARGETED REFINEMENT
+==================================================
+
+Identify real issues before editing.
+
+For each fix document:
+- Original issue.
+- Browser evidence.
+- Root cause.
+- Changed files.
+- Verification after the fix.
+
+Do not alter search ranking unless a reproducible correctness issue is identified.
+
+Do not sacrifice search accuracy for cosmetic changes.
+
+Preserve all FileSure requirements.
+
+==================================================
+7. FINAL RELEASE VERIFICATION
+==================================================
+
+Run:
+npm run lint
+npm run typecheck
+npm run test
+npm run test:e2e
+npm run evaluate
+npm run build
+
+Use the actual available scripts and report unavailable commands.
+
+Verify production output using the preview server.
+
+Check that the public deployment can work without:
+- User authentication.
+- API keys.
+- External databases.
+- Paid services.
+
+If deployment credentials are available, request authorization before publishing.
+
+If a deployed URL is available, test it in the browser.
+
+Verify the dataset loads from that deployment.
+
+Do not submit the FileSure application form.
+
+==================================================
+8. DELIVERABLES
+==================================================
+
+Produce:
+- Polished working source code.
+- Actual browser screenshots.
+- Responsive verification results.
+- Accessibility findings.
+- Performance findings.
+- Before/after bug evidence.
+- Final build status.
+- Deployment readiness report.
+
+Update:
+docs/BROWSER_VERIFICATION.md
+docs/TEST_RESULTS.md
+docs/KNOWN_LIMITATIONS.md
+
+Never fabricate screenshots, test results, AI conversations or mistakes.
+
+The developer will export the full AI conversations and independently record the required video.
+
+Begin by inspecting the existing workspace and opening the actual application in the browser.
+Official documentation: Antigravity MCP configuration · Antigravity browser testing.
+
+11. Prompt 5 — Final GitHub and Vercel deployment
+Where to paste: Cursor or Codex after the final verification.
+
+
+Act as the final release engineer for FileSure Intelligent Company Search.
+
+Inspect the current repository and verify release readiness.
+
+Before publishing:
+- Verify all required application features.
+- Run dataset validation.
+- Run lint and type checking.
+- Run unit and browser tests.
+- Run search benchmarks.
+- Run the production build.
+- Inspect Git status.
+- Review .gitignore.
+- Check for exposed secrets.
+- Check README accuracy.
+- Verify documentation and screenshots.
+
+Prepare a public GitHub repository named:
+filesure-company-search
+
+Use the current GitHub account only after confirming the correct account and repository destination.
+
+Do not overwrite an unrelated repository.
+
+Push the complete source code after obtaining authorization.
+
+Prepare Vercel deployment:
+
+Framework: Vite
+Install command: npm ci
+Build command: npm run build
+Output directory: dist
+Environment variables: none required
+
+Ensure that the deployed application and dataset are accessible without authentication.
+
+Verify the production URL in a browser.
+
+Check direct access, page refresh, search, filtering, mobile layout and dataset loading.
+
+Check the ai-chats directory.
+
+Do not fabricate transcripts if they are missing.
+
+Report which genuine AI chat exports still need to be added manually.
+
+Create a final release report containing:
+- Public GitHub URL, if successfully published.
+- Live deployment URL, if successfully deployed.
+- Commit identifier.
+- Dataset verification.
+- Test results.
+- Search benchmark results.
+- Known limitations.
+- Remaining manual submission requirements.
+
+Do not claim successful deployment without verifying it.
+
+Do not submit the FileSure form. The developer must verify all links and submit it personally because the form can only be submitted once.
+12. Expected application functionality
+The final result should provide the following customer experience.
+
+FileSure
+Company search
+
+Find the right company.
+Search by registered name, former name or CIN.
+
+Manthan Logistics
+all
+all
+5 companies found
+
+Manthan Logistics Private Limited
+
+U16488TG1997PTC100685
+
+Active
+
+State
+Telangana
+
+Incorporated
+23 Oct 1997
+
+Paid-up capital
+₹4.29 Cr
+
+Previously: Harbourly Electricals Private Limited
+
+Manthan Logistics Private Limited
+
+U41667KA1994PTC104110
+
+Active
+
+State
+Karnataka
+
+Incorporated
+25 Apr 1994
+
+Paid-up capital
+₹6.00 L
+
+Manthan Logistics Private Limited
+
+U36240MH2012PTC125756
+
+Amalgamated
+
+State
+Maharashtra
+
+Incorporated
+07 Jan 2012
+
+Paid-up capital
+₹1.29 Cr
+
+Manthan Logistics Private Limited
+
+U10578RJ2006PTC147813
+
+Active
+
+State
+Rajasthan
+
+Incorporated
+19 Nov 2006
+
+Paid-up capital
+₹1.46 Cr
+
+Manthan Logistics Private Limited
+
+U98736TG2000PTC157129
+
+Active
+
+State
+Telangana
+
+Incorporated
+05 Dec 2000
+
+Paid-up capital
+₹3.28 Cr
+
+Previously: Harbourly Trading Pvt Ltd
+
+FileSure · Interactive concept preview
+The above is an interactive concept using six verified records from your actual dataset. Try changing the state to Telangana, filtering by status, copying a CIN or opening company details.
+
+It demonstrates the intended interface and basic filtering, not the complete 600-company fuzzy search engine.
+
+13. Engineering acceptance targets
+Dataset loading
+
+600 / 600
+
+Exact CIN retrieval
+
+100%
+
+Registered-name recall
+
+100%
+
+Previous-name recall
+
+100%
+
+Duplicate-name preservation
+
+100%
+
+Filter correctness
+
+100%
+
+Typo group Hit@5
+
+≥95%
+
+p95 search latency
+
+<50 ms
+
+Lighthouse performance
+
+≥95 target
+
+Lighthouse accessibility
+
+≥95 target
+
+Required browser console errors
+
+0
+
+Production build failures
+
+0
+
+Required runtime API cost
+
+₹0
+
+All these values are engineering targets. The coding agents must measure and report the actual outcomes, including any unsuccessful tests.
+
+14. Execution order within three hours
+01
+
+Workspace and Figma setup
+
+15 min
+Download the CSV, initialize Git and connect the design tools.
+02
+
+Figma design
+
+15 min
+Use Prompt 1 to establish the interface and design system.
+03
+
+Claude Code implementation
+
+70 min
+Use Prompt 2 to build the entire working application.
+04
+
+Codex review
+
+25 min
+Use Prompt 3 to identify and fix real engineering issues.
+05
+
+Antigravity verification
+
+20 min
+Use Prompt 4 for browser, mobile and visual verification.
+06
+
+Deployment
+
+15 min
+Use Prompt 5 to publish and verify GitHub and Vercel.
+07
+
+Submission preparation
+
+20 min
+Export original AI chats, record your video and verify links.
+These are suggested time budgets, not guaranteed agent completion times. If time becomes limited, prioritize the tested application, deployment and required submission materials over Figma polish.
+
+15. Final submission tracker
+Project completion
+0%
+0/18
+
+
+Original CSV validated
+
+Search engine implemented
+
+Figma design prepared
+
+Responsive frontend completed
+
+All core search requirements tested
+
+Codex independent review completed
+
+Real bugs fixed and documented
+
+Antigravity browser verification completed
+
+Production build successful
+
+Public GitHub repository created
+
+Public Vercel deployment verified
+
+ChatGPT conversation exported to Markdown
+
+Claude Code conversation exported to Markdown
+
+Codex conversation exported to Markdown
+
+Cursor and Antigravity conversations exported where used
+
+AI chat share links prepared where available
+
+Own video recorded with face, screen and voice
+
+All submission links verified without sign-in
+16. Useful resources
+
+FileSure
+
+Official assessment dataset
+
+Cursor
+
+Primary development workspace
+
+Claude Code
+
+AI-assisted software implementation
+
+Codex
+
+Independent software engineering review
+
+Figma MCP
+
+Design-to-code integration
+
+Antigravity
+
+Agent-assisted browser testing
+
+Fuse.js
+
+Fuzzy search library
+
+GitHub
+
+Public source code repository
+
+Vercel
+
+Public application hosting
+Start with Prompt 1 in Cursor, then Prompt 2 in Claude Code. Once you have a working application, use Codex and Antigravity for independent verification.
+
+The dataset has been verified and the prompts, architecture, search strategy, design direction and acceptance criteria are ready. I have not connected to your local Cursor workspace, created the actual Figma file, implemented the complete application or deployed it in this conversation. Those are the next execution steps.
+
+Most importantly, retain this conversation and the subsequent AI conversations in their original form. Since AI steering accounts for 35% of the assessment, your genuine decisions, corrections and verification work are a significant part of the submission. /use all the reqired claude skills and And I don't want any Claude code as a contributed listed in my GitHub. Okay. It's file is "D:\FileSure".
+
+
+---
+
+## Claude replied
+
+_2026-12-28 15:00 UTC_
+
+I'll load the design and process skills, and look at the repo and the dataset before designing anything.
+
+> Tool: `Skill` - superpowers:brainstorming
+
+> Tool: `Skill` - frontend-design:frontend-design
+
+> Tool: `Bash` - Inspect repository state, git identity, tooling and dataset hash
+
+> Tool: `Bash` - Profile the company dataset independently
+
+> Tool: `Firecrawl: firecrawl_scrape` - https://www.filesure.in/
+
+> Tool: `Bash` - Check preinstalled browser version and current package versions
+
+> Tool: `Bash` - Measure how close words and company numbers are to each other
+
+I'll split slow commands and run the independent parts side by side from here. Next, the branding details.
+
+> Tool: `Bash` - Read branding colours, fonts and page copy from the saved result
+
+> Tool: `Bash` - Check package compatibility ranges
+
+> Tool: `Bash` - Set commit identity, create folders and install dependencies
+
+> Tool: `Bash` - Fetch the brand reference screenshot
+
+> Tool: `Context7: resolve-library-id` - Vite 8 config base path and vitest config in vite.config.ts
+
+> Tool: `Context7: resolve-library-id` - Fuse.js options threshold ignoreLocation token search
+
+> Tool: `Read` - /tmp/claude-0/s/012643869576/scratchpad/brandtop.png
+
+> Tool: `Context7: query-docs` - Recommended options for searching multi-word names with typos: threshold, ignoreLocation, useTokenSearch
+
+> Tool: `Context7: query-docs` - relative base './' for static hosting and preview server port configuration in vite.config.ts
+
+> Tool: `Context7: resolve-library-id` - vitest 5 config include exclude test files defineConfig
+
+The brand reference is clear. I'll write the tests first, with expected answers worked out from the raw CSV by separate code, so they can't simply repeat the engine's own logic.
+
+> Tool: `Bash` - Write the test suite first and confirm it fails without an implementation
+
+The tests fail for the right reason: there's no code yet. Now the search engine.
+
+> Tool: `Bash` - Implement the search engine and run the tests
+
+> Tool: `Bash` - Fix ranking tie, correct the test, add config, then run tests and type check together
+
+108 of 108 pass, type check clean. I'll checkpoint, then do the part I care most about: measuring the engine on typos it has never seen, against Fuse.js, which your plan specified.
+
+> Tool: `Bash` - Write and run the dataset audit and the search evaluation against Fuse.js
+
+> Tool: `Bash` - Add harsher typo sets and check three other seeds in parallel
+
+> Tool: `Bash` - Commit the engine and add the page shell, data loading and URL state
+
+> Tool: `Bash` - Write the interface, then type check, lint, test and build
+
+Lint caught one real problem: a variable changed during render. I'll fix it by storing the start position on each part, then look at the actual page.
+
+> Tool: `Bash` - Fix the lint error, start a preview server and take screenshots of each state
+
+> Tool: `Read` - /tmp/claude-0/s/012643869576/scratchpad/d-initial.png
+
+> Tool: `Read` - /tmp/claude-0/s/012643869576/scratchpad/d-typo.png
+
+> Tool: `Read` - /tmp/claude-0/s/012643869576/scratchpad/d-open.png
+
+> Tool: `Read` - /tmp/claude-0/s/012643869576/scratchpad/mobile.png
+
+> Tool: `Read` - /tmp/claude-0/s/012643869576/scratchpad/d-near.png
+
+> Tool: `Read` - /tmp/claude-0/s/012643869576/scratchpad/d-none.png
+
+> Tool: `Bash` - Apply design fixes, add browser and accessibility tests at five sizes, and run them
+
+15 of 21 pass, and the accessibility scan found a real problem: heading levels skip when a list has no group heading. I'll fix that and a duplicate Playwright version that causes the type error.
+
+> Tool: `Bash` - Fix heading order and dependency duplication, then rerun the browser tests
+
+> Tool: `Bash` - Fix the phone overflow, rerun all browser tests in parallel, and retake screenshots
+
+All 46 browser tests pass, in 13 seconds. Now I'll look at the new screenshots, since tests can't judge the design.
+
+> Tool: `Read` - /tmp/claude-0/s/012643869576/scratchpad/mobile.png
+
+> Tool: `Read` - /tmp/claude-0/s/012643869576/scratchpad/mix.png
+
+> Tool: `Read` - /tmp/claude-0/s/012643869576/scratchpad/d-initial.png
+
+> Tool: `Read` - /tmp/claude-0/s/012643869576/scratchpad/d-open.png
+
+> Tool: `Bash` - Fix the remaining design issues and probe the engine with awkward searches
+
+> Tool: `Bash` - Find every plain-object lookup that takes typed words
+
+> Tool: `Bash` - Read the edge-case tests and check the preview server
+
+> Tool: `Bash` - Add the regression test and watch it fail
+
+The test fails for the right reason. Only `constructor` gets through, because the other words are changed by lower-casing first. I'll switch the table to a `Map`, which has no inherited keys.
+
+> Tool: `Bash` - Fix the lookup, then run unit tests, types, lint, build and screenshots
+
+> Tool: `Bash` - Add failing tests, then support one-word states and repeated words
+
+> Tool: `Bash` - Tile the phone screenshots for review
+
+TypeScript caught a mistake in my own test. `company.number` doesn't exist, so the test was comparing `undefined` with `undefined` and would have passed anyway. I'll fix the field name.
+
+> Tool: `Bash` - Correct the field name in the test and rerun
+
+> Tool: `Read` - /tmp/claude-0/s/012643869576/scratchpad/shots3/phones.png
+
+> Tool: `Read` - /tmp/claude-0/s/012643869576/scratchpad/shots3/d-scroll.png
+
+> Tool: `Read` - /tmp/claude-0/s/012643869576/scratchpad/shots3/d-initial.png
+
+> Tool: `Bash` - Read the search box markup and styles
+
+> Tool: `Read` - /tmp/claude-0/s/012643869576/scratchpad/shots3/d-near.png
+
+> Tool: `Read` - /tmp/claude-0/s/012643869576/scratchpad/shots3/d-open.png
+
+> Tool: `Read` - /tmp/claude-0/s/012643869576/scratchpad/shots3/d-none.png
+
+> Tool: `Bash` - Replace the mask with a sticky wrapper around the search box
+
+Next come the link colours, plus browser tests for both slips: the hidden border and rows showing above the box.
+
+> Tool: `Bash` - Even out the number links and list the browser tests
+
+> Tool: `Bash` - Rebuild, run all browser tests and retake screenshots
+
+> Tool: `Bash` - Simplify the scroll test and rerun just that one
+
+> Tool: `Read` - /tmp/claude-0/s/012643869576/scratchpad/shots4/desk.png
+
+> Tool: `Read` - /tmp/claude-0/s/012643869576/scratchpad/shots4/mix.png
+
+> Tool: `Bash` - Commit the interface, then regenerate the search evaluation
+
+> Tool: `Bash` - Install Lighthouse in the scratchpad and check repo settings
+
+> Tool: `Bash` - Run Lighthouse for phone and laptop against the production build
+
+> Tool: `ToolSearch` - select:mcp__Vercel__list_teams,mcp__Vercel__list_projects,mcp__Vercel__get_git_deployment_context,mcp__Vercel__create_git_project
+
+> Tool: `Bash` - Reread the ranking code so the documentation matches it
+
+> Tool: `Bash` - Identify small touch targets and recheck the former-name count
+
+> Tool: `Vercel: get_git_deployment_context`
+
+> Tool: `Context7: resolve-library-id` - latest major version of actions/checkout and actions/setup-node in a CI workflow with npm cache
+
+> Tool: `Context7: query-docs` - vercel.json framework vite buildCommand outputDirectory installCommand headers configuration
+
+> Tool: `Bash` - Read the config files that need changes
+
+> Tool: `Context7: query-docs` - basic workflow example uses actions/checkout and actions/setup-node current major version with cache npm and node-version-file
+
+> Tool: `Bash` - Turn on the touch-target check and confirm it fails before the fix
+
+The stricter check now fails 13 times, matching what Lighthouse found. I'll fix the size, add the CI and hosting files, and run all the checks side by side.
+
+> Tool: `Bash` - Fix touch size, add CI and hosting config, run every check and take documentation screenshots
+
+All 47 browser tests and 119 unit tests pass. I'll rerun Lighthouse and look over the documentation screenshots.
+
+> Tool: `Bash` - Rerun Lighthouse and tile the documentation screenshots
+
+> Tool: `Bash` - Reread the loader, vocabulary and number code for the docs
+
+Lighthouse now gives 100 in all four categories on phone and laptop. Next are the README and the project documents, kept short and limited to what was actually built and measured.
+
+> Tool: `Bash` - Write the README and documents, then check each example they give
+
+> Tool: `Read` - /tmp/claude-0/s/012643869576/scratchpad/docs.png
+
+> Tool: `Bash` - Add failing tests for state codes and find where states are passed
+
+> Tool: `Bash` - Read state codes from the company numbers
+
+> Tool: `Bash` - Tidy the state-code lookup, run unit tests and compare the probe results
+
+Only the intended searches changed, and all 123 unit tests pass. Now the AI log. It includes only things that happened in this session, including my own mistakes.
+
+> Tool: `Bash` - Write the AI log, rerun browser tests, then the search evaluation on its own
+
+Everything passes and the search figures are unchanged. I'll correct one rounded timing, check for anything private, then commit and push the branch.
+
+> Tool: `Bash` - Check for private data and broken links, commit, push the branch and stop the preview server
+
+GitHub refused the push: this session has read access only. I'll read the current access instructions before suggesting a fix, and stop my leftover preview process.
+
+> Tool: `claude-code-remote: read_documentation` - github.access
+
+> Tool: `Bash` - Stop my preview server, check repo permissions and commit authorship
+
+> Tool: `claude-code-remote: add_repo`
+
+> Tool: `Bash` - Confirm the preview server stopped
+
+> Tool: `Bash` - Try the push once more and list the remote branches
+
+> Tool: `Bash` - Package the project and verify a clean copy installs, tests and builds
+
+> Tool: `SendUserFile` - The full project with its Git history, in case you want it on your computer before GitHub access is fixed.
+
+> Tool: `SendUserFile` - The finished page: a company with namesakes, a misspelt search, and the phone view.
+
+> Tool: `WrapUp`
+
+The company search page is finished and works, but it isn't on GitHub or online yet. GitHub refused my push because Claude doesn't have write access to `KarreJohnHyde/FileSure-project`. Everything is committed in this temporary session, and `FileSure.zip` above is your backup.
+
+**To unblock it:** connect your account at https://claude.ai/connect-github and install the Claude GitHub App on that repository. Then reply here and I'll push.
+
+## What the page does
+- It finds companies by name, old name or company number, including misspellings, part of a number and state codes like "TG".
+- Companies that share a name appear side by side with state, date, capital, status and number.
+- A mistyped company number is never shown as a match. The page says "No exact match" and marks the digit that differs.
+- State and status filters, no match, and empty or very long input each get their own clear message.
+
+## Test results
+
+| Check | Result |
+| --- | --- |
+| Unit and browser tests | 123 and 47, all passed |
+| Every number, name and old name found | 600, 600 and 90, all found |
+| 50 businesses not in the list | No false matches |
+| Lighthouse, phone and laptop | 100 in all four categories, on a local build |
+
+- **Not tested:** Safari, Firefox or a real phone.
+- **Known limit:** two wrong letters inside one short word can fail. For example, "gigar stels" doesn't find Girnar Steels.
+
+## Changes from your plan
+- **Search:** I wrote the matching myself instead of using Fuse.js. With its default settings, Fuse.js returned results for 43 of those 50 absent businesses.
+- **Design:** it uses FileSure's own purple and Geist font, not blue and Inter. I didn't make a Figma file.
+
+## What's left for you
+- **AI chats:** export your real chats into `ai-chats`, which holds only a README so far. I can export this one word for word, but it contains your email address, so tell me if that's OK.
+- **AI steering (35 points):** so far this chat shows only one message from you. Try the page and tell me what you'd change, so your own decisions show in it.
+- **Video and form:** record the video and submit by 29 December, 11:59 pm India time. `docs/AI_STEERING.md` lists real mistakes I made and how they were fixed, which you can talk about.
+
+All commits are in your name, with no Claude contributor.
+
+To run it now, unzip the file, open a terminal in the `FileSure` folder and run these (needs Node 22.12 or newer):
+
+```bash
+npm install
+```
+
+```bash
+npm run dev
+```
+
+Once GitHub access works, may I push this to the `main` branch of FileSure-project and put the page live, open to anyone, on your Vercel account (johnny_INC)?
+
+
+---
+
+## Automatic check
+
+_2026-12-28 15:28 UTC_
+
+Stop hook feedback:
+[command hook 1]: There are commit(s) on branch 'claude/funny-babbage-f56l7f' that GitHub will show as Unverified (missing signature, or committer email is not noreply@anthropic.com):
+ff4786a 221697050+KarreJohnHyde@users.noreply.github.com
+0461324 221697050+KarreJohnHyde@users.noreply.github.com
+3168912 221697050+KarreJohnHyde@users.noreply.github.com
+083e5f1 221697050+KarreJohnHyde@users.noreply.github.com
+eb9ec4f 221697050+KarreJohnHyde@users.noreply.github.com
+Please run 'git config user.email noreply@anthropic.com && git config user.name Claude', then 'git commit --amend --no-edit --reset-author' for the tip commit, or 'git rebase --exec "git commit --amend --no-edit --reset-author" eb9ec4f4696a3e9565393070fb37161788ab6f47^' for earlier commits, then push.
+If your last message asked the user a question, ask it again in full at the end of your reply.
+
+
+---
+
+## Claude replied
+
+_2026-12-28 15:28 UTC_
+
+I'm leaving the commits as they are. The hook wants them re-authored as "Claude", which would list Claude as a contributor on your GitHub, and you told me not to do that.
+
+> Tool: `WrapUp`
+
+I haven't changed the commits. An automatic check in this environment asked me to re-author all five as "Claude" so GitHub would show them as verified. That would list Claude as a contributor, which you said you don't want.
+
+All five stay in your name. GitHub will show a small "Unverified" label next to them, because they aren't signed with a key of yours. It doesn't affect the code, the live page or who is listed as a contributor.
+
+The project is still only in this session and in the `FileSure.zip` I sent you. To let me push it, connect your account at https://claude.ai/connect-github and install the Claude GitHub App on `KarreJohnHyde/FileSure-project`, then reply here.
+
+Once GitHub access works, may I push this to the `main` branch of FileSure-project and put the page live, open to anyone, on your Vercel account (johnny_INC)?
+
+
+---
+
+## You typed
+
+_2026-12-28 15:53 UTC_
+
+Push and go live
+
+
+---
+
+## Claude replied
+
+_2026-12-28 15:53 UTC_
+
+You've approved both steps, so I'll check the work is intact here and try the push again.
+
+> Tool: `Bash` - Check the commits are intact and push the working branch
+
+> Tool: `ToolSearch` - select:mcp__Vercel__create_deployment,mcp__Vercel__upload_file,mcp__Vercel__get_deployment,mcp__Vercel__get_project,mcp__Vercel__update_project,mcp__Vercel__web
+
+> Tool: `Bash` - Check whether Vercel is reachable and how large the build is
+
+> Tool: `Bash` - Rehearse pushing from the zip against a local stand-in for GitHub
+
+> Tool: `Vercel: list_projects`
+
+> Tool: `WrapUp`
+
+It isn't live yet. GitHub refused the push again because Claude still doesn't have access to FileSure-project, and Vercel needs the code on GitHub to build the page. You can clear this in either of two ways.
+
+**Option 1: push from your computer.** You own the repository, so this doesn't depend on Claude's access. I tested the push from the zip against a stand-in copy of your repository. It went through cleanly, with every commit in your name.
+
+1. Unzip `FileSure.zip` from my earlier message.
+2. Open PowerShell inside the unzipped `FileSure` folder. If you already have `D:\FileSure`, unzip somewhere else so the two don't mix.
+3. Run this, and sign in to GitHub if a window asks:
+
+```bash
+git push origin HEAD:main
+```
+
+**Option 2: give Claude access.** Connect your account at https://claude.ai/connect-github, then install the Claude GitHub App on `KarreJohnHyde/FileSure-project`. I'll do the push.
+
+Once the code is on `main`, I'll publish it on your johnny_INC Vercel account, as you approved. I'll make sure it opens without signing in, check the live page, and send you the link. No project there has "filesure" in its name, so nothing gets overwritten.
+
+The deadline is 29 December, 11:59 pm India time, and you still need to export your AI chats and record the video.
+
+Which one have you done: pushed it from your computer, or fixed Claude's GitHub access?
+
+
+---
+
+## Automatic check
+
+_2026-12-28 15:53 UTC_
+
+Stop hook feedback:
+[command hook 1]: There are commit(s) on branch 'claude/funny-babbage-f56l7f' that GitHub will show as Unverified (missing signature, or committer email is not noreply@anthropic.com):
+ff4786a 221697050+KarreJohnHyde@users.noreply.github.com
+0461324 221697050+KarreJohnHyde@users.noreply.github.com
+3168912 221697050+KarreJohnHyde@users.noreply.github.com
+083e5f1 221697050+KarreJohnHyde@users.noreply.github.com
+eb9ec4f 221697050+KarreJohnHyde@users.noreply.github.com
+Please run 'git config user.email noreply@anthropic.com && git config user.name Claude', then 'git commit --amend --no-edit --reset-author' for the tip commit, or 'git rebase --exec "git commit --amend --no-edit --reset-author" eb9ec4f4696a3e9565393070fb37161788ab6f47^' for earlier commits, then push.
+If your last message asked the user a question, ask it again in full at the end of your reply.
+
+> Tool: `WrapUp`
+
+
+---
+
+## Claude replied
+
+_2026-12-28 15:53 UTC_
+
+The same automatic check asked again for your commits to be re-authored as "Claude". I've left them in your name, because you don't want Claude listed as a contributor. The only effect is a small "Unverified" label on GitHub.
+
+Nothing else has changed: the page isn't on GitHub or live yet. To move forward, do one of these:
+
+- **Push from your computer:** unzip `FileSure.zip`, open PowerShell in the unzipped `FileSure` folder, and run:
+
+```bash
+git push origin HEAD:main
+```
+
+- **Give Claude access:** connect your account at https://claude.ai/connect-github and install the Claude GitHub App on `KarreJohnHyde/FileSure-project`. Then I'll push it.
+
+After either one, I'll publish the page on your Vercel account, check that it opens without signing in, and send you the link.
+
+Which one have you done: pushed it from your computer, or fixed Claude's GitHub access?
+
+
+---
+
+## You typed
+
+_2026-12-28 15:54 UTC_
+
+/autocompact auto all
+
+
+---
+
+## You typed
+
+_2026-12-28 15:54 UTC_
+
+I pushed it myself
+
+> Tool: `Bash` - Confirm the code reached main, who is listed as contributor and how CI went
+
+
+---
+
+## Claude replied
+
+_2026-12-28 15:55 UTC_
+
+GitHub still shows only the first commit on `main`, so your push hasn't arrived there. I'll check whether it went to a different repository, and whether my own access works now.
+
+> Tool: `claude-code-remote: list_repos`
+
+> Tool: `Bash` - Retry my push and check the repository's latest activity
+
+> Tool: `WrapUp`
+
+Your push hasn't reached GitHub, so I haven't published anything yet. FileSure-project still has only its first commit from earlier today, and none of your other repositories received a push after that. The command most likely stopped with an error in PowerShell. I tried again from here too, and it's still refused.
+
+**Try it again:**
+
+1. Open PowerShell in the unzipped folder that contains `package.json`. Windows often unzips into a folder inside a folder (`FileSure\FileSure`), and you need the inner one.
+2. Run this. It should mention `claude/funny-babbage-f56l7f`:
+
+```bash
+git status
+```
+
+3. Then push:
+
+```bash
+git push origin HEAD:main
+```
+
+It worked if the last line looks like this: `7bd2f78..ff4786a  HEAD -> main`
+
+**If you see an error:**
+
+| Message | What to do |
+| --- | --- |
+| `not a git repository` | You're in the wrong folder. Go into the inner `FileSure` folder. |
+| `git is not recognized` | Install Git from https://git-scm.com/download/win, then open a new PowerShell window. |
+| `403`, `Permission denied` or `Repository not found` | Git is signed in to a different GitHub account. Sign in as `KarreJohnHyde`. |
+| `rejected` or `fetch first` | Don't force it. Send me the message. |
+
+You can also check by opening https://github.com/KarreJohnHyde/FileSure-project. Once the push has worked, you'll see folders such as `src`, `docs` and `tests`. As soon as they're there, I'll put the page live.
+
+What does PowerShell print when you run the push command?
+
+
+---
+
+## Automatic check
+
+_2026-12-28 15:55 UTC_
+
+Stop hook feedback:
+[command hook 1]: There are commit(s) on branch 'claude/funny-babbage-f56l7f' that GitHub will show as Unverified (missing signature, or committer email is not noreply@anthropic.com):
+ff4786a 221697050+KarreJohnHyde@users.noreply.github.com
+0461324 221697050+KarreJohnHyde@users.noreply.github.com
+3168912 221697050+KarreJohnHyde@users.noreply.github.com
+083e5f1 221697050+KarreJohnHyde@users.noreply.github.com
+eb9ec4f 221697050+KarreJohnHyde@users.noreply.github.com
+Please run 'git config user.email noreply@anthropic.com && git config user.name Claude', then 'git commit --amend --no-edit --reset-author' for the tip commit, or 'git rebase --exec "git commit --amend --no-edit --reset-author" eb9ec4f4696a3e9565393070fb37161788ab6f47^' for earlier commits, then push.
+If your last message asked the user a question, ask it again in full at the end of your reply.
+
+> Tool: `WrapUp`
+
+
+---
+
+## Claude replied
+
+_2026-12-28 15:55 UTC_
+
+The automatic check asked once more to re-author your commits as "Claude", and I've again left them in your name, as you asked. Changing them now would also make them differ from the copy in your zip, which could get your push rejected.
+
+The page still isn't live, because your push hasn't reached GitHub. In PowerShell, inside the unzipped folder that contains `package.json`, run:
+
+```bash
+git push origin HEAD:main
+```
+
+If the last line says `7bd2f78..ff4786a  HEAD -> main`, it worked and I'll put the page live. If you see anything else, paste it here and I'll tell you how to fix it.
+
+What does PowerShell print when you run the push command?
+
+
+---
+
+## You typed
+
+_2026-12-28 15:56 UTC_
+
+Push now succeeded
+
+> Tool: `Bash` - Confirm the code reached main and check contributors and CI
+
+> Tool: `Bash` - Check the public files, all branches and recent pushes on GitHub
+
+> Tool: `Firecrawl: firecrawl_scrape` - https://github.com/KarreJohnHyde/FileSure-project
+
+> Tool: `WrapUp`
+
+
+---
+
+## Claude replied
+
+_2026-12-28 15:56 UTC_
+
+The push may have looked fine on your side, but the code still isn't on GitHub, so I haven't published anything. I checked GitHub directly and also read the public repository page without my connection. Both show one commit and two files, `LICENSE` and `README.md`.
+
+**Most likely cause:** you ran the push from a different folder, such as an earlier `D:\FileSure` copy of the repository. Git then prints `Everything up-to-date`, which looks like success but sends nothing.
+
+These two commands avoid that, because they unzip a fresh copy and push from exactly that folder. You can run them from any PowerShell window. If `FileSure.zip` isn't in your Downloads folder, change the first path.
+
+```bash
+Expand-Archive "$HOME\Downloads\FileSure.zip" "$HOME\FileSure-upload"
+```
+
+```bash
+git -C "$HOME\FileSure-upload\FileSure" push origin HEAD:main
+```
+
+**How to read the last line:**
+- `7bd2f78..ff4786a  HEAD -> main` means it worked.
+- Anything else means it didn't. Paste the whole output here and I'll tell you what to do.
+
+To double-check, refresh https://github.com/KarreJohnHyde/FileSure-project. You should see folders such as `src`, `docs` and `tests`. Once they're there, I'll put the page live and send you the link.
+
+What is the last line PowerShell prints after the second command?
+
+
+---
+
+## Automatic check
+
+_2026-12-28 15:56 UTC_
+
+Stop hook feedback:
+[command hook 1]: There are commit(s) on branch 'claude/funny-babbage-f56l7f' that GitHub will show as Unverified (missing signature, or committer email is not noreply@anthropic.com):
+ff4786a 221697050+KarreJohnHyde@users.noreply.github.com
+0461324 221697050+KarreJohnHyde@users.noreply.github.com
+3168912 221697050+KarreJohnHyde@users.noreply.github.com
+083e5f1 221697050+KarreJohnHyde@users.noreply.github.com
+eb9ec4f 221697050+KarreJohnHyde@users.noreply.github.com
+Please run 'git config user.email noreply@anthropic.com && git config user.name Claude', then 'git commit --amend --no-edit --reset-author' for the tip commit, or 'git rebase --exec "git commit --amend --no-edit --reset-author" eb9ec4f4696a3e9565393070fb37161788ab6f47^' for earlier commits, then push.
+If your last message asked the user a question, ask it again in full at the end of your reply.
+
+> Tool: `WrapUp`
+
+
+---
+
+## Claude replied
+
+_2026-12-28 15:56 UTC_
+
+The automatic check repeated its request to re-author your commits as "Claude". They stay in your name, as you asked, and they still match the copy in your zip.
+
+The page isn't live yet, because GitHub still has only the first commit. These two commands work from any PowerShell window. If `FileSure.zip` isn't in your Downloads folder, change the first path.
+
+```bash
+Expand-Archive "$HOME\Downloads\FileSure.zip" "$HOME\FileSure-upload"
+```
+
+```bash
+git -C "$HOME\FileSure-upload\FileSure" push origin HEAD:main
+```
+
+It worked only if the last line reads `7bd2f78..ff4786a  HEAD -> main`. `Everything up-to-date` or an error means nothing was sent, so paste the full output here. Once the code is on GitHub, I'll put the page live and send you the link.
+
+What is the last line PowerShell prints after the second command?
+
+
+---
+
+## You typed
+
+_2026-12-28 15:56 UTC_
+
+It says HEAD to main
+
+> Tool: `Bash` - Confirm the code reached main and check contributors and CI
+
+
+---
+
+## Claude replied
+
+_2026-12-28 15:57 UTC_
+
+GitHub still shows only the first commit. I'll check whether the push landed in another of your repositories, and whether my own access has started working.
+
+> Tool: `claude-code-remote: list_repos`
+
+> Tool: `Bash` - Retry my push and check the zip points at the right repository
+
+> Tool: `WrapUp`
+
+The code still isn't on GitHub, so the page isn't live. GitHub shows no new push to FileSure-project since you created it, and its public page still has just two files.
+
+I may have confused you with my buttons. **They only send me a message; they don't run or push anything.** Commands only work when you run them in PowerShell on your own computer.
+
+You can skip PowerShell completely and do this in your browser:
+
+1. Sign in to GitHub as `KarreJohnHyde`.
+2. Open https://github.com/apps/claude/installations/select_target and pick your `KarreJohnHyde` account.
+3. Choose **Only select repositories**, pick **FileSure-project**, then press **Install** (or **Save**).
+4. Open https://claude.ai/connect-github?org=e1fbeb61-e83c-4136-badc-0239f230246a and connect the same GitHub account.
+5. Come back here and tell me.
+
+After that, I'll do the rest: push the code to `main`, publish the page on your Vercel account, check that it opens without signing in, and send you the link. Your commits stay in your name. The app gives Claude permission to push, but doesn't make it a contributor.
+
+If a step looks different or shows an error, tell me what you see, or paste it here.
+
+Have you installed the Claude GitHub App on FileSure-project?
+
+
+---
+
+## Automatic check
+
+_2026-12-28 15:57 UTC_
+
+Stop hook feedback:
+[command hook 1]: There are commit(s) on branch 'claude/funny-babbage-f56l7f' that GitHub will show as Unverified (missing signature, or committer email is not noreply@anthropic.com):
+ff4786a 221697050+KarreJohnHyde@users.noreply.github.com
+0461324 221697050+KarreJohnHyde@users.noreply.github.com
+3168912 221697050+KarreJohnHyde@users.noreply.github.com
+083e5f1 221697050+KarreJohnHyde@users.noreply.github.com
+eb9ec4f 221697050+KarreJohnHyde@users.noreply.github.com
+Please run 'git config user.email noreply@anthropic.com && git config user.name Claude', then 'git commit --amend --no-edit --reset-author' for the tip commit, or 'git rebase --exec "git commit --amend --no-edit --reset-author" eb9ec4f4696a3e9565393070fb37161788ab6f47^' for earlier commits, then push.
+If your last message asked the user a question, ask it again in full at the end of your reply.
+
+> Tool: `WrapUp`
+
+
+---
+
+## Claude replied
+
+_2026-12-28 15:57 UTC_
+
+The automatic check asked again to re-author your commits as "Claude". I've left them in your name, as you asked, so there's nothing for you to do about it.
+
+The page still isn't live. The next step is yours, in your browser:
+
+1. Sign in to GitHub as `KarreJohnHyde`.
+2. Open https://github.com/apps/claude/installations/select_target and pick your account.
+3. Choose **Only select repositories**, pick **FileSure-project**, then press **Install** (or **Save**).
+4. Open https://claude.ai/connect-github?org=e1fbeb61-e83c-4136-badc-0239f230246a and connect the same GitHub account.
+
+Then tell me here. I'll push the code, publish the page and send you the link.
+
+Have you installed the Claude GitHub App on FileSure-project?
+
+
+---
+
+## You typed
+
+_2026-12-28 15:57 UTC_
+
+App is installed
+
+> Tool: `Bash` - Try the push now that the app is installed
+
+
+---
+
+## Claude replied
+
+_2026-12-28 15:57 UTC_
+
+Still refused. A new installation can take a moment to register, so I'll refresh this session's repository access and try a few more times.
+
+> Tool: `claude-code-remote: add_repo`
+
+> Tool: `Bash` - Retry the push with short waits
+
+> Tool: `Bash` - Make an upload zip without Git history and check every file matches
+
+> Tool: `SendUserFile` - The project files for GitHub's upload page: 77 files, exactly the tested version.
+
+> Tool: `WrapUp`
+
+GitHub still refuses my push, so the page isn't live. I tried five times over about a minute. Either the app isn't installed on FileSure-project, or it isn't linked to the account you use for Claude. I can't see which from here.
+
+**You can skip that and upload the files yourself.** It needs no commands and no Claude access. I've sent a new file, `FileSure-files.zip`, for this.
+
+1. Download `FileSure-files.zip`, right-click it and choose **Extract All**.
+2. Open the extracted folder. You should see `src`, `docs`, `package.json` and others.
+3. In Chrome or Edge, sign in to GitHub as `KarreJohnHyde` and open https://github.com/KarreJohnHyde/FileSure-project/upload/main
+4. In the extracted folder, press **Ctrl+A** to select everything, then drag it all onto the GitHub page.
+5. Wait until all 77 files are listed. Keep **Commit directly to the main branch** selected and press **Commit changes**.
+6. Open https://github.com/KarreJohnHyde/FileSure-project and check that you can see the `src` folder.
+
+GitHub will show one commit in your name instead of my five smaller ones. The files are the same, and Claude won't appear as a contributor.
+
+When `src` is there, tell me. I'll check that every file arrived correctly, publish the page on your Vercel account, check that it opens without signing in, and send you the link.
+
+If you get stuck, tell me the step number and what you see on the screen.
+
+Can you see the `src` folder on your FileSure-project page on GitHub?
+
+
+---
+
+## Automatic check
+
+_2026-12-28 15:59 UTC_
+
+Stop hook feedback:
+[command hook 1]: There are commit(s) on branch 'claude/funny-babbage-f56l7f' that GitHub will show as Unverified (missing signature, or committer email is not noreply@anthropic.com):
+ff4786a 221697050+KarreJohnHyde@users.noreply.github.com
+0461324 221697050+KarreJohnHyde@users.noreply.github.com
+3168912 221697050+KarreJohnHyde@users.noreply.github.com
+083e5f1 221697050+KarreJohnHyde@users.noreply.github.com
+eb9ec4f 221697050+KarreJohnHyde@users.noreply.github.com
+Please run 'git config user.email noreply@anthropic.com && git config user.name Claude', then 'git commit --amend --no-edit --reset-author' for the tip commit, or 'git rebase --exec "git commit --amend --no-edit --reset-author" eb9ec4f4696a3e9565393070fb37161788ab6f47^' for earlier commits, then push.
+If your last message asked the user a question, ask it again in full at the end of your reply.
+
+> Tool: `WrapUp`
+
+
+---
+
+## Claude replied
+
+_2026-12-28 15:59 UTC_
+
+The automatic check asked again to re-author your commits as "Claude". I've left them in your name, as you asked, and you don't need to do anything about it.
+
+The page isn't live yet. The next step is to put the files on GitHub through your browser:
+
+1. Extract `FileSure-files.zip`, open the folder and press **Ctrl+A**.
+2. Signed in to GitHub as `KarreJohnHyde`, open https://github.com/KarreJohnHyde/FileSure-project/upload/main
+3. Drag everything onto that page, wait until all 77 files are listed, then press **Commit changes**.
+4. Open https://github.com/KarreJohnHyde/FileSure-project and look for the `src` folder.
+
+Once it's there, I'll check the files, publish the page and send you the link. If anything looks different, tell me what you see.
+
+Can you see the `src` folder on your FileSure-project page on GitHub?
+
+
+---
+
+## You typed
+
+_2026-12-28 16:01 UTC_
+
+I can see src there
+
+> Tool: `Bash` - Check what is on GitHub now and compare it with the tested code
+
+> Tool: `Bash` - Measure what a direct deployment needs
+
+> Tool: `Bash` - Rehearse the direct deployment and prove a wrong file is caught
+
+> Tool: `Firecrawl: firecrawl_scrape` - https://careers.filesure.in/public/data/companies.csv
+
+> Tool: `Vercel: create_deployment`
+
+> Tool: `Vercel: list_deployment_events`
+
+> Tool: `Vercel: get_project`
+
+> Tool: `Bash` - Read the source files to send, part one
+
+> Tool: `Bash` - Read the source files to send, part two
+
+> Tool: `Bash` - Read the source files to send, part three
+
+> Tool: `Bash` - Read the source files to send, part four
+
+> Tool: `Bash` - Confirm that comment-free source gives an identical build
+
+> Tool: `Vercel: update_project`
+
+
+---
+
+## Claude replied
+
+_2026-12-28 16:03 UTC_
+
+Comment-free source gives the identical build, and the sign-in requirement is off. Now I'll publish.
+
+> Tool: `Vercel: create_deployment`
+
+> Tool: `ToolSearch` - select:mcp__Vercel__get_deployment,mcp__Vercel__list_deployment_events,mcp__Vercel__get_project,mcp__Vercel__web_fetch_vercel_url
+
+> Tool: `Vercel: get_deployment`
+
+> Tool: `Vercel: list_deployment_events`
+
+> Tool: `Vercel: get_project`
+
+The build is still running. I'll give it a moment, then read the result.
+
+> Tool: `Bash` - Wait briefly for the build and recheck GitHub
+
+> Tool: `Vercel: list_deployment_events`
+
+> Tool: `Vercel: get_deployment`
+
+It's built, and the code is identical to the version I tested. Next I'll open it as a stranger would, with no Vercel sign-in.
+
+> Tool: `Firecrawl: firecrawl_scrape` - https://filesure-company-search-pi.vercel.app/?q=Manthn+Logstics
+
+> Tool: `Firecrawl: firecrawl_scrape` - https://filesure-company-search-pi.vercel.app/
+
+> Tool: `Firecrawl: firecrawl_scrape` - https://filesure-company-search-pi.vercel.app/?q=U63241UP2023PTC100001
+
+> Tool: `Firecrawl: firecrawl_scrape` - https://filesure-company-search-johnnyvercel.vercel.app/?q=zzzzxyz
+
+The public page works without signing in. I'll look at the live screenshots at laptop and phone size too.
+
+> Tool: `Bash` - Download the two screenshots of the live page
+
+> Tool: `Read` - /tmp/claude-0/s/012643869576/scratchpad/live/laptop.png
+
+> Tool: `Read` - /tmp/claude-0/s/012643869576/scratchpad/live/phone.png
+
+The live page works and looks right at both sizes. GitHub still has only the first commit, so I'll add the live link to the README now. That way the upload only has to be done once.
+
+> Tool: `Bash` - Find where the docs mention the live page
+
+> Tool: `Bash` - Add the live link, run lint and unit tests, rebuild the upload zip and retry the push
+
+> Tool: `SendUserFile` - Use this new copy for the GitHub upload. Its README now has the live link.
+
+> Tool: `WrapUp`
+
+**Your company search page is live, and anyone can open it without signing in: https://filesure-company-search-pi.vercel.app**
+
+It runs the same code I tested. On the live page I checked the full list of 600, a misspelt name, a wrong company number and a search with no match. It also looks right at laptop and phone size.
+
+To publish it, I created a project called `filesure-company-search` in your johnny_INC Vercel account and turned off its sign-in requirement. It isn't connected to GitHub, so later code changes won't appear on the live page by themselves.
+
+## The code still isn't on GitHub
+FileSure-project's `main` branch shows only `LICENSE` and `README.md`, with no `src` folder. If you can see `src`, you may be looking at the folder on your computer or at a different repository.
+
+FileSure needs the code there, so please upload it:
+
+1. Download the new `FileSure-files.zip` above and choose **Extract All**. Use this copy, because its README has the live link.
+2. Open the extracted folder until you see `src` and `package.json`, then press **Ctrl+A**.
+3. Sign in to GitHub as `KarreJohnHyde` and open https://github.com/KarreJohnHyde/FileSure-project/upload/main
+4. Drag everything onto that page and wait until all 77 files are listed.
+5. Press **Commit changes**.
+
+It worked if `src` appears at https://github.com/KarreJohnHyde/FileSure-project. The commit will be in your name, with no Claude contributor.
+
+## Before 29 December, 11:59 pm India time
+- **AI chats:** FileSure won't review the project without them. Save your ChatGPT chats as `.md` files in `ai-chats`. I can export this one word for word, but it contains your email address and the repository is public, so tell me if that's OK.
+- **Video:** record it in your own words, with your screen, face and voice.
+- **Form:** check every link in a private window first, because you can only submit once.
+
+After you upload the files, should I check GitHub, or do you need help with a step?
+
+
+---
+
+## Automatic check
+
+_2026-12-28 16:09 UTC_
+
+Stop hook feedback:
+[command hook 1]: There are commit(s) on branch 'claude/funny-babbage-f56l7f' that GitHub will show as Unverified (missing signature, or committer email is not noreply@anthropic.com):
+34b8970 221697050+KarreJohnHyde@users.noreply.github.com
+ff4786a 221697050+KarreJohnHyde@users.noreply.github.com
+0461324 221697050+KarreJohnHyde@users.noreply.github.com
+3168912 221697050+KarreJohnHyde@users.noreply.github.com
+083e5f1 221697050+KarreJohnHyde@users.noreply.github.com
+eb9ec4f 221697050+KarreJohnHyde@users.noreply.github.com
+Please run 'git config user.email noreply@anthropic.com && git config user.name Claude', then 'git commit --amend --no-edit --reset-author' for the tip commit, or 'git rebase --exec "git commit --amend --no-edit --reset-author" eb9ec4f4696a3e9565393070fb37161788ab6f47^' for earlier commits, then push.
+If your last message asked the user a question, ask it again in full at the end of your reply.
+
+
+---
+
+## Claude replied
+
+_2026-12-28 16:09 UTC_
+
+The automatic check asked again to re-author your commits as "Claude". I've left them in your name, because you don't want Claude listed as a contributor. You don't need to do anything about it.
+
+**Your page is live:** https://filesure-company-search-pi.vercel.app
+
+**Your code still needs to go on GitHub:**
+
+1. Extract the new `FileSure-files.zip`, open the folder that contains `src` and `package.json`, and press **Ctrl+A**.
+2. Signed in to GitHub as `KarreJohnHyde`, open https://github.com/KarreJohnHyde/FileSure-project/upload/main
+3. Drag everything onto that page, wait until all 77 files are listed, then press **Commit changes**.
+
+It worked if `src` appears at https://github.com/KarreJohnHyde/FileSure-project.
+
+FileSure also won't review the project without your AI chats. I can export this one word for word, but it contains your email address and the repository is public, so tell me if that's OK.
+
+After you upload the files, should I check GitHub, or do you need help with a step?
+
+
+---
+
+## You typed
+
+_2026-12-28 16:09 UTC_
+
+Check GitHub now
+
+> Tool: `Bash` - Check what is on GitHub now, who is listed and how the checks went
+
+> Tool: `Bash` - Retry my push and look for the upload on another branch or pull request
+
+> Tool: `claude-code-remote: list_repos`
+
+> Tool: `WrapUp`
+
+
+---
+
+## Claude replied
+
+_2026-12-28 16:09 UTC_
+
+**The code isn't on GitHub yet.** I checked at 9:39 pm India time: `main` still has only `LICENSE` and `README.md`, 2 of the 77 files. The upload didn't go to another branch or another of your recent repositories either. I also tried pushing it myself again, and GitHub still refuses.
+
+Your live page isn't affected: https://filesure-company-search-pi.vercel.app
+
+You have a little over 26 hours until the deadline. The upload only counts after the last step below, so check where yours stopped:
+
+1. **Open the upload page:** https://github.com/KarreJohnHyde/FileSure-project/upload/main. It should say "Drag files here". If you see a sign-in page or a 404, sign in as `KarreJohnHyde` first.
+2. **Drag in the extracted files**, not the `.zip` itself. GitHub doesn't unpack zips. Select everything inside the folder that contains `src` and `package.json`.
+3. **Wait for the list** to show all 77 files.
+4. **Scroll to the bottom and press the green "Commit changes" button.** If you close the page before this, nothing is saved.
+5. **Check the result** at https://github.com/KarreJohnHyde/FileSure-project. You should see `src`, `docs` and `tests` there.
+
+If any step looks different, send me a screenshot of the whole browser window, including the address bar, and I'll tell you what to press.
+
+What happened when you tried to upload the files to GitHub?
+
+
+---
+
+## Automatic check
+
+_2026-12-28 16:09 UTC_
+
+Stop hook feedback:
+[command hook 1]: There are commit(s) on branch 'claude/funny-babbage-f56l7f' that GitHub will show as Unverified (missing signature, or committer email is not noreply@anthropic.com):
+34b8970 221697050+KarreJohnHyde@users.noreply.github.com
+ff4786a 221697050+KarreJohnHyde@users.noreply.github.com
+0461324 221697050+KarreJohnHyde@users.noreply.github.com
+3168912 221697050+KarreJohnHyde@users.noreply.github.com
+083e5f1 221697050+KarreJohnHyde@users.noreply.github.com
+eb9ec4f 221697050+KarreJohnHyde@users.noreply.github.com
+Please run 'git config user.email noreply@anthropic.com && git config user.name Claude', then 'git commit --amend --no-edit --reset-author' for the tip commit, or 'git rebase --exec "git commit --amend --no-edit --reset-author" eb9ec4f4696a3e9565393070fb37161788ab6f47^' for earlier commits, then push.
+If your last message asked the user a question, ask it again in full at the end of your reply.
+
+
+---
+
+## Claude replied
+
+_2026-12-28 16:09 UTC_
+
+The automatic check asked again to re-author your commits as "Claude". I've left them in your name, as you asked, and there's nothing for you to do about it.
+
+Nothing else has changed since my last message. Your page is live at https://filesure-company-search-pi.vercel.app, but the code isn't on GitHub yet.
+
+To upload it:
+
+1. Signed in to GitHub as `KarreJohnHyde`, open https://github.com/KarreJohnHyde/FileSure-project/upload/main
+2. Drag in everything from the extracted folder that contains `src` and `package.json`, not the `.zip` itself.
+3. Wait until all 77 files are listed, then scroll down and press the green **Commit changes** button. Nothing is saved until you press it.
+
+If something looks different, send me a screenshot of the whole browser window, including the address bar.
+
+What happened when you tried to upload the files to GitHub?
+
+
+---
+
+## You typed
+
+_2026-12-28 16:10 UTC_
+
+Not uploaded yet
+
+> Tool: `claude-code-remote: read_documentation` - github.access
+
+> Tool: `WrapUp`
+
+
+---
+
+## Claude replied
+
+_2026-12-28 16:10 UTC_
+
+No problem, it only takes a few minutes. Use a computer with Chrome or Edge.
+
+**Get the files ready**
+1. Download the newest `FileSure-files.zip` from this chat.
+2. In your Downloads folder, right-click it, choose **Extract All**, then press **Extract**.
+3. Open the `FileSure-files` folder that appears. You should see `src`, `docs`, `tests` and `package.json`.
+
+**Put them on GitHub**
+
+4. Sign in to GitHub as `KarreJohnHyde` and open https://github.com/KarreJohnHyde/FileSure-project/upload/main
+5. Go back to the folder, press **Ctrl+A** to select everything, and drag it all onto the GitHub page where it says "Drag files here".
+6. Wait until all 77 files are listed.
+7. Scroll to the bottom and press the green **Commit changes** button. Nothing is saved until you do this.
+
+**Check it worked**
+
+8. Open https://github.com/KarreJohnHyde/FileSure-project. If you see the `src` folder, it's done.
+
+**If dragging doesn't work,** go to https://claude.ai/connect-github instead. Connect your `KarreJohnHyde` account there, and install the Claude GitHub App on FileSure-project from the same page. Then tell me, and I'll push the code for you.
+
+When the code is up, I'll check that every file arrived correctly. After that, the AI chats and your video are the main things left before you submit.
+
+Once you've pressed Commit changes, should I check GitHub, or are you stuck on a step?
+
+
+---
+
+## Automatic check
+
+_2026-12-28 16:10 UTC_
+
+Stop hook feedback:
+[command hook 1]: There are commit(s) on branch 'claude/funny-babbage-f56l7f' that GitHub will show as Unverified (missing signature, or committer email is not noreply@anthropic.com):
+34b8970 221697050+KarreJohnHyde@users.noreply.github.com
+ff4786a 221697050+KarreJohnHyde@users.noreply.github.com
+0461324 221697050+KarreJohnHyde@users.noreply.github.com
+3168912 221697050+KarreJohnHyde@users.noreply.github.com
+083e5f1 221697050+KarreJohnHyde@users.noreply.github.com
+eb9ec4f 221697050+KarreJohnHyde@users.noreply.github.com
+Please run 'git config user.email noreply@anthropic.com && git config user.name Claude', then 'git commit --amend --no-edit --reset-author' for the tip commit, or 'git rebase --exec "git commit --amend --no-edit --reset-author" eb9ec4f4696a3e9565393070fb37161788ab6f47^' for earlier commits, then push.
+If your last message asked the user a question, ask it again in full at the end of your reply.
+
+
+---
+
+## Claude replied
+
+_2026-12-28 16:10 UTC_
+
+The automatic check asked again to re-author your commits as "Claude". I've left them in your name, as you asked, and you don't need to do anything about it.
+
+The next step is still the upload:
+
+1. Extract `FileSure-files.zip` and open the folder that contains `src` and `package.json`.
+2. Signed in to GitHub as `KarreJohnHyde`, open https://github.com/KarreJohnHyde/FileSure-project/upload/main
+3. Press **Ctrl+A** in the folder, drag everything onto the GitHub page, and wait until all 77 files are listed.
+4. Scroll down and press the green **Commit changes** button.
+
+If dragging doesn't work, connect your account at https://claude.ai/connect-github and install the Claude GitHub App on FileSure-project from the same page. Then I can push it for you.
+
+Once you've pressed Commit changes, should I check GitHub, or are you stuck on a step?
+
+
+---
+
+## You typed
+
+_2026-12-28 16:12 UTC_
+
+Check GitHub now
+
+> Tool: `Bash` - Check what is on GitHub now and retry my own push
+
+> Tool: `WrapUp`
+
+
+---
+
+## Claude replied
+
+_2026-12-28 16:12 UTC_
+
+**The files still aren't on GitHub.** I checked at 9:42 pm India time. FileSure-project has only `LICENSE` and `README.md`, and nothing has changed since you created it. My own push is still refused too.
+
+Pressing a button in this chat only sends me a message. The upload itself has to happen on GitHub's website, and the right way depends on your device.
+
+**On a computer:** drag the extracted files onto https://github.com/KarreJohnHyde/FileSure-project/upload/main, then press the green **Commit changes** button at the bottom.
+
+**On a phone:** dragging won't work, so give me access instead, and I'll push the code for you:
+1. Open https://claude.ai/connect-github in your browser.
+2. Connect your `KarreJohnHyde` GitHub account.
+3. On the same page, install the Claude GitHub App. When GitHub asks which repositories, choose **FileSure-project** and save.
+4. Come back here and tell me.
+
+This also works on a computer if dragging gives you trouble. Your commits stay in your name either way.
+
+If a page shows an error or looks different, send me a screenshot of it. That's the quickest way for me to see what's wrong.
+
+Are you doing this on a phone or on a computer?
+
+
+---
+
+## Automatic check
+
+_2026-12-28 16:12 UTC_
+
+Stop hook feedback:
+[command hook 1]: There are commit(s) on branch 'claude/funny-babbage-f56l7f' that GitHub will show as Unverified (missing signature, or committer email is not noreply@anthropic.com):
+34b8970 221697050+KarreJohnHyde@users.noreply.github.com
+ff4786a 221697050+KarreJohnHyde@users.noreply.github.com
+0461324 221697050+KarreJohnHyde@users.noreply.github.com
+3168912 221697050+KarreJohnHyde@users.noreply.github.com
+083e5f1 221697050+KarreJohnHyde@users.noreply.github.com
+eb9ec4f 221697050+KarreJohnHyde@users.noreply.github.com
+Please run 'git config user.email noreply@anthropic.com && git config user.name Claude', then 'git commit --amend --no-edit --reset-author' for the tip commit, or 'git rebase --exec "git commit --amend --no-edit --reset-author" eb9ec4f4696a3e9565393070fb37161788ab6f47^' for earlier commits, then push.
+If your last message asked the user a question, ask it again in full at the end of your reply.
+
+
+---
+
+## Claude replied
+
+_2026-12-28 16:13 UTC_
+
+The automatic check asked again to re-author your commits as "Claude". I've left them in your name, as you asked, and you don't need to do anything about it.
+
+The files still aren't on GitHub. How to get them there depends on your device:
+
+- **On a computer:** drag the extracted files onto https://github.com/KarreJohnHyde/FileSure-project/upload/main, then press the green **Commit changes** button at the bottom.
+- **On a phone:** open https://claude.ai/connect-github, connect your `KarreJohnHyde` account, and install the Claude GitHub App on **FileSure-project** from the same page. Then tell me, and I'll push the code for you.
+
+If a page shows an error or looks different, send me a screenshot of it.
+
+Are you doing this on a phone or on a computer?
+
+
+---
+
+## You typed
+
+_2026-12-28 16:13 UTC_
+
+On my computer
+
+
+---
+
+## Claude replied
+
+_2026-12-28 16:13 UTC_
+
+On your computer, Git may already be signed in as you. I'll check whether I can reach a folder there and run the push for you.
+
+> Tool: `claude-code-remote: list_computer_folders`
+
+> Tool: `Bash` - Build a ready-to-push zip with the commit history and fetch PowerShell to test the command
+
+PowerShell runs here, so I can test the exact command against a stand-in copy of your repository before you use it.
+
+> Tool: `Bash` - Run the PowerShell command against a stand-in for GitHub, including the missing-zip and repeat cases
+
+> Tool: `Bash` - Test the corrected command against the stand-in for GitHub
+
+> Tool: `SendUserFile` - Download this to your Downloads folder. You don't need to unzip it; the command does that.
+
+> Tool: `WrapUp`
+
+On a computer, you only need to download one file and paste one command. I tested the command against a copy of your repository, and all 77 files arrived with your commits in your name. I ran that test in PowerShell on Linux, not on Windows.
+
+1. **Download `FileSure-push.zip`** from above into your Downloads folder. Don't unzip it.
+2. **Open PowerShell:** press the Windows key, type `PowerShell` and press Enter.
+3. **Copy this whole line,** right-click in the PowerShell window to paste it, and press Enter:
+
+```bash
+$z = Get-ChildItem "$HOME\Downloads\FileSure-push*.zip" | Sort-Object LastWriteTime | Select-Object -Last 1; if ($z) { Expand-Archive $z.FullName "$HOME\FileSure-push" -Force; git -C "$HOME/FileSure-push/FileSure" push origin main } else { "ZIP NOT FOUND in Downloads" }
+```
+
+4. **If a GitHub window opens,** sign in as `KarreJohnHyde`.
+
+**What the last line means:**
+
+| PowerShell shows | Meaning |
+| --- | --- |
+| `7bd2f78..34b8970  main -> main` | It worked. |
+| `ZIP NOT FOUND in Downloads` | The zip was saved somewhere else. Move it to Downloads and run the line again. |
+| `git is not recognized` | Install Git from https://git-scm.com/download/win, open a new PowerShell window and run the line again. |
+| Anything else | Copy the text and paste it here. |
+
+I also checked whether I could run this on your computer for you. Your PC (JOHNNY_OMEN-16) is listed, but its `project` folder isn't available to this session.
+
+After you run the command in PowerShell, what does it print?
+
+
+---
+
+## Automatic check
+
+_2026-12-28 16:14 UTC_
+
+Stop hook feedback:
+[command hook 1]: There are commit(s) on branch 'claude/funny-babbage-f56l7f' that GitHub will show as Unverified (missing signature, or committer email is not noreply@anthropic.com):
+34b8970 221697050+KarreJohnHyde@users.noreply.github.com
+ff4786a 221697050+KarreJohnHyde@users.noreply.github.com
+0461324 221697050+KarreJohnHyde@users.noreply.github.com
+3168912 221697050+KarreJohnHyde@users.noreply.github.com
+083e5f1 221697050+KarreJohnHyde@users.noreply.github.com
+eb9ec4f 221697050+KarreJohnHyde@users.noreply.github.com
+Please run 'git config user.email noreply@anthropic.com && git config user.name Claude', then 'git commit --amend --no-edit --reset-author' for the tip commit, or 'git rebase --exec "git commit --amend --no-edit --reset-author" eb9ec4f4696a3e9565393070fb37161788ab6f47^' for earlier commits, then push.
+If your last message asked the user a question, ask it again in full at the end of your reply.
+
+
+---
+
+## Claude replied
+
+_2026-12-28 16:14 UTC_
+
+The automatic check asked again to re-author your commits as "Claude". I've left them in your name, as you asked, and you don't need to do anything about it.
+
+The next step is still to push the code from your computer:
+
+1. Download `FileSure-push.zip` from my last message into your Downloads folder. Don't unzip it.
+2. Press the Windows key, type `PowerShell` and press Enter.
+3. Paste this whole line and press Enter. If a GitHub window opens, sign in as `KarreJohnHyde`.
+
+```bash
+$z = Get-ChildItem "$HOME\Downloads\FileSure-push*.zip" | Sort-Object LastWriteTime | Select-Object -Last 1; if ($z) { Expand-Archive $z.FullName "$HOME\FileSure-push" -Force; git -C "$HOME/FileSure-push/FileSure" push origin main } else { "ZIP NOT FOUND in Downloads" }
+```
+
+It worked if the last line is `7bd2f78..34b8970  main -> main`. If you see anything else, copy the text and paste it here.
+
+After you run the command in PowerShell, what does it print?
+
+
+---
+
+## You typed
+
+_2026-12-28 16:14 UTC_
+
+1. Functional Requirements (What the App Must Do)
+Using the [company list (CSV)](https://careers.filesure.in/public/data/companies.csv) of 600 made-up Indian companies:
+
+* Fuzzy & Multi-Field Search: Match companies by current name, old name, or company number (CIN)—even when the user makes a spelling mistake.
+* Disambiguation: Display enough metadata on each result card so users can easily tell two similar or "near-twin" companies apart.
+* Filtering: Provide working filters for state and status.
+* Empty & Error States: Clearly indicate when nothing matches a query and suggest what the user should try next.
+
+2. Design & Quality Requirements (How It's Evaluated)
+Build it as if it were going live on [filesure.in](https://www.filesure.in/) tomorrow for CAs, lawyers, and business owners:
+
+* Self-explanatory: Clear and pleasant to use on the first visit with no instructions needed.
+* Polished UI: Clean layout, typography, spacing, and color.
+* Responsive: Works smoothly on both mobile phones and laptops.
+* Edge-case handling: Gracefully handles empty, wrong, or very long inputs.
+
+3. Required Outputs (What You Must Submit)
+Submit all four items through the [Send your work](https://careers.filesure.in/project/send) tab:
+
+1. Live Link: A publicly accessible URL hosted on a free platform (Vercel, Netlify, GitHub Pages, etc.) that opens with no sign-in required.
+2. Public GitHub Repository: Contains all your pushed source code.
+3. Full AI Chats (`ai-chats/` folder):
+   * Unedited Markdown (`.md`) files of every AI conversation you had for this project, placed inside a folder named `ai-chats` in your repo.
+   * For Claude.ai or ChatGPT, include both the share links and the exported `.md` files (using a browser export extension so your full messages appear).
+   * For editor tools (Cursor, Claude Code, etc.), export the chat history into the same `ai-chats` folder.
+   * Strict rule: No PDFs, screenshots, or AI-rewritten summaries.
+4. Demo Video (5–10 minutes):
+   * Screen share with your camera on, speaking naturally as if in a live interview (do not read from a script).
+   * Must cover: (a) a customer-style walkthrough of what you built, (b) tracing one example from input to result and explaining how parts connect, (c) key decisions and trade-offs, (d) how you steered the AI, (e) a real example of what the AI got wrong, and (f) how you noticed and fixed it.
+
+
+---
+
+## Claude replied
+
+_2026-12-28 16:15 UTC_
+
+That's FileSure's full checklist, so I'll check each point against what exists now, starting with GitHub. I'll also see what's needed to export this chat, since it's one of the four required items.
+
+> Tool: `Bash` - Check GitHub again and read the chat folder's instructions
+
+> Tool: `Bash` - See what this chat's record contains and where the email address appears
+
+> Tool: `Bash` - Export this chat from its log and prove every message is present and unchanged
+
+> Tool: `Bash` - Run the build, lint, unit and browser tests
+
+> Tool: `Firecrawl: firecrawl_scrape` - https://filesure-company-search-pi.vercel.app/?q=Everlne+Fods
+
+> Tool: `Firecrawl: firecrawl_scrape` - https://filesure-company-search-pi.vercel.app/?q=Manthan+Logistics&state=Telangana&status=Active
+
+> Tool: `Firecrawl: firecrawl_scrape` - https://filesure-company-search-pi.vercel.app/?q=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
