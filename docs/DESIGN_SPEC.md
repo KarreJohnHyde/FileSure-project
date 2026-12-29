@@ -3,33 +3,75 @@
 For accountants, lawyers and business owners who need one specific company and cannot afford the wrong one.
 
 **The main idea: the number does the telling apart.** Companies here often share a name, and
-sometimes a state and status too. The company number is shown in its real parts, with state and year
-in bold, for example U 16488 **TG 1997** PTC 100685. Opening a company explains each part and lists
-its look-alikes in the same columns. Copying gives the plain 21 characters.
+sometimes a state and status too. The full number is on every entry with a copy button beside it. Opening a
+company explains each part of the number and lists its look-alikes in the same columns, with state and year
+in bold: U 16488 **TG 1997** PTC 100685. Copying gives the plain 21 characters.
 
 ## Look
 
-| Item | Value | Used for |
+Calm and exact, like a register rather than a dashboard. One accent colour marks what can be pressed.
+
+| Token | Light | Dark | Used for |
+| --- | --- | --- | --- |
+| `--navy` | `#192044` | `#f1f1ff` | Names, headings |
+| `--text` | `#515973` | `#c4c9e4` | Everything secondary |
+| `--purple-ink` | `#5540c4` | `#c7bcff` | Links, selected text, the focus ring |
+| `--purple` | `#6956dc` | `#a99afe` | Active borders |
+| `--purple-wash` | `#f2f0ff` | `#2e2a52` | Selected, and the open company |
+| `--accent` | `#5846d9` | `#5846d9` | The main button, with white text |
+| `--paper`, `--panel`, `--hero` | `#ffffff`, `#f6f7fc`, `#f5f4ff` | `#141629`, `#20233e`, `#1c1e3b` | Page, table headings, header |
+| `--line` | `#e3e5f0` | `#343955` | Borders |
+| `--bar` | `#695bdb` | `#8d7ff0` | Every chart bar |
+
+| Status | Light, text on fill | Dark, text on fill |
 | --- | --- | --- |
-| Navy | `#192839` | Names, headings |
-| Purple | `#a860b9`, `#80468f` for text | Anything you can act on, and the search box in use |
-| Pale purple | `#f8f2fa` | The open company |
-| Grey text | `#4b5563` | Everything secondary |
-| Status | Green, amber, red, slate, always with the word | Never colour alone |
-| Type | Geist | Digits all the same width, zero with a slash |
-| Corners | 7 px controls, 14 px search box | As on filesure.in |
+| Active | `#1b6e3c` on `#e9f6ee` | `#96ebbf` on `#123d37` |
+| Strike Off | `#a3262a` on `#fcecec` | `#ffb3b7` on `#512739` |
+| Under Liquidation | `#8a4b06` on `#fdf1df` | `#ffd798` on `#4f371e` |
+| Amalgamated | `#3f5068` on `#edf1f6` | `#cdd3ec` on `#373852` |
+
+| Item | Value |
+| --- | --- |
+| Type | Geist. Title 34 to 56 px at 660, headings 21.6 px at 650, names 16 px at 630, body 16 px, labels 12.8 px |
+| Spacing | Steps of 4 px. Page margin 32 px on a laptop, 26 on a tablet, 18 on a phone |
+| Corners | Controls 9 px, panels and cards 14 px, chips fully round |
+| Depth | A soft shadow on grid cards, the search box and dialogs. Nothing else |
+| Movement | 135, 180, 240 and 320 ms. See [motion](MOTION_SYSTEM.md) |
+| Focus | A 3 px outline, 3 px away from the control |
+
+**Drawings.** The skyline in the header and the two small drawings for empty and offline pages are part of this
+project. Companies get their initials, never a drawn logo, which could be taken for an official one.
+
+## Parts
+
+| Part | Kinds and states |
+| --- | --- |
+| Button | Main, secondary, text and icon, each with hover, pressed, focus, disabled and loading |
+| Switch, two-part switch, tabs | Off and on, by position and colour |
+| Search box | Empty, in use, filled, stuck to the top |
+| Menus, filter chips, phone drawer | Native menus. Chips remove one filter each |
+| Company | Row, stacked entry and card. Closed and open |
+| Status | The four above, always with the word |
+| Paging | Previous, Next and Show more. Loading and failed |
+| Dialog, tooltip, copy message | See [every control](INTERACTION_AUDIT.md) |
+| Loading, empty and failed | Grey rows, or a drawing with one next step |
 
 ## Layout
 
-- **Laptop:** one row per company in fixed columns, so state, date, capital and status can be compared straight down.
-- **Phone:** the same facts stacked under the name. The three menus fit one row at 390 px and two at 320 px.
-- The search box stays at the top while scrolling.
+| Width | What changes |
+| --- | --- |
+| 1200 px and up | One row per company in fixed columns, so facts compare straight down. The page is at most 1248 px wide |
+| 897 to 1199 px | The same columns, closer together |
+| 705 to 896 px | Each company becomes a stacked entry with its four facts in one line |
+| 704 px and less | A phone header with a menu. The three menus move into a drawer. Facts go two by two |
+
+The search box stays at the top while scrolling. Search comes before everything else at every size.
 
 ## Every state has its own words
 
 | State | What the page says or does |
 | --- | --- |
-| Nothing typed | All 600 companies, with four examples to try |
+| Nothing typed | All 600 companies, with examples to try, and states and statuses to browse |
 | Spelling corrected | How it was read, and what was typed |
 | Shared name | "5 companies have this name. Compare the state, date and number to pick yours." |
 | Shared name, both Limited and Private Limited | Two headings: "5 Private Limited companies have this name" and "1 Limited company has this name" |
@@ -38,7 +80,8 @@ its look-alikes in the same columns. Copying gives the plain 21 characters.
 | Filters hide everything | Which states or statuses do have a match, and a button to clear |
 | No match | The part of the search that does match, and what to try |
 | Too long, too general, only symbols | What is wrong and what to type instead |
-| List did not load | What happened, and Try again |
+| List did not load | What happened, and Try again. It also tries by itself when the connection returns |
+| Unknown filter in the address | "This list has no such filter", and Reset |
 
 ## Access
 
@@ -47,34 +90,9 @@ opens, Esc clears. Results are announced to screen readers. Motion is off for pe
 
 ## Figma file
 
-[FileSure company search](https://www.figma.com/design/EnEFu1Itgl8NyLLk9dwcqi) was made on 29 December 2026, after the page, by copying the page. It
-did not guide the build. It is private, so the link opens only for people the owner has invited.
+[FileSure company search](https://www.figma.com/design/EnEFu1Itgl8NyLLk9dwcqi) holds 22 editable screens and a component page, drawn
+from the page on 29 December 2026. **It shows the design before the redesign.** An update was prepared the same day, but
+the account's free Figma plan had used its monthly allowance of connector calls, so nothing was changed there.
 
-| Page | What is in it |
-| --- | --- |
-| Screens | 11 laptop screens at 1440 px and 6 phone screens at 390 px |
-| Components | Colours, text styles, 7 icons and 16 other parts, such as the search box, a company and the status labels |
-
-- Laptop: start, misspelt name, old name, near number, company open, filters only, hidden by filters, no match, too long, loading, list did not load.
-- Phone: start, shared name, near number, company open, hidden by filters, no match.
-- Everything is editable text and components. There are no pasted screenshots.
-- The 41 company rows on those screens were read back from the file and compared with the CSV. All match.
-
-Two differences from the page: titles use weight 600, because Figma lists Geist only in fixed weights,
-where the page uses 650. Digits are not all the same width there, as they are on the page.
-
-## Full-stack review
-
-The original 17 screens and component library remain in the private design file. Five additional
-editable frames cover exact company number, tablet filtering, shared names at 320 px, service
-failure and offline recovery. They use real rows from the supplied fictional register.
-[Open the responsive frames](https://www.figma.com/design/EnEFu1Itgl8NyLLk9dwcqi?node-id=9-3117). The frames illustrate states, while the
-[actual browser captures](BROWSER_VERIFICATION.md) show the implemented layout.
-
-The CSS variables in src/index.css define the ink, accent, background, border, status and radius
-tokens. Keep the local variable font, an 8 px spacing rhythm with 4 px half steps and a 1072 px
-desktop content area. At 56 rem switch from a column grid to labelled facts. At 40 rem examples
-become two columns. At 22.5 rem sort gets a full row. The exact number stays selectable, the
-copy action has its own target, and status is written in full alongside colour.
-Use a visible outline for keyboard focus and reserve sticky-header space when navigating.
-Keep live counts, loading feedback, retry, the long-query limit and the name comparison hints.
+The page and the tables above are the current design. The [screenshots](BROWSER_VERIFICATION.md) show every state.
+The file is private, so the link opens only for people the owner has invited.

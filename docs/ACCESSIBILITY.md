@@ -11,7 +11,7 @@ real screen reader, and automatic tools find only some problems.
 | Lighthouse accessibility, start page and Insights, phone and laptop | 100 each |
 | Contrast of text over the header drawing, measured from the painted pixels at seven widths | At least 4.5 to 1 |
 | 200% zoom of a 1280 px window | No sideways scrolling, nothing cut off |
-| Keyboard only | Every control reachable and usable, with a visible outline |
+| Keyboard only | Every kind of control reachable and usable, with a visible outline |
 | Controls | None under 24 px. Main controls 44 px |
 | Reduced motion | All movement off |
 | Windows high contrast | Styles are in place. Checked in emulation only |

@@ -151,6 +151,6 @@ docs/                       why things are the way they are
 4. Compare with the Figma screenshot at 390 and 1280 px, in light and dark.
 5. Run the checks listed in `AGENTS.md`.
 
-The file is [FileSure company search](https://www.figma.com/design/EnEFu1Itgl8NyLLk9dwcqi). It was drawn from the finished page, so when the two
-differ, the page is right. Its variables carry the CSS names above and its components carry the class
+The file is [FileSure company search](https://www.figma.com/design/EnEFu1Itgl8NyLLk9dwcqi). It still shows the page before the redesign
+of 29 December 2026, so when the two differ, the page is right. Its variables carry the CSS names above and its components carry the class
 names, which is how to get from a frame to the code. It is private to the owner's Figma account.

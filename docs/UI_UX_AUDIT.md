@@ -13,7 +13,7 @@ awkward behaviour: failed requests, double clicks, Back, rotation and losing the
 | | Before | After |
 | --- | --- | --- |
 | Layout and accessibility findings | 160 | 0 |
-| Controls on the laptop start page with a visible focus ring | not counted | 91 of 91 |
+| Kinds of control on the laptop start page with a visible focus ring | not counted | 18 of 18 |
 
 A script cannot say whether a page looks right, so the screens were also read by eye at each size.
 
