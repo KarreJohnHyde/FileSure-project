@@ -19,13 +19,15 @@ page first counted them together. Karre John Hyde chose to separate them. They a
 company, so each form has its own heading, Private Limited first since it is 506 of the 600.
 
 **A near number is not a match.** Company numbers are legal identifiers. One wrong digit gets "No exact
-match", then the closest number with the difference marked.
+match", then the closest number with the difference marked. Up to two typos are allowed, not one as
+planned: no two numbers here are fewer than five edits apart, so two cannot lead to the wrong company.
 
 **Former names count almost as much as current ones.** 53 former names now belong to a different
 company. The present holder comes first, the former one follows, and the page says which is which.
 
-**No preference for active companies.** Status only settles ties. Someone looking for a struck-off
-company should not have to dig for it.
+**No preference for active companies.** Companies that match equally well run oldest first, whatever
+their status. The first version put active ones first in a tie without saying so. Karre John Hyde's
+written rules ruled that out, and it was removed. Someone who wants only active companies has the status filter.
 
 **The search lives in the web address.** It can be shared and bookmarked, and Back works.
 

@@ -46,6 +46,10 @@ assessment to design for.
 10. **The same heading twice.** While fixing item 9, a search with a state, such as "Manthan Logistics
    Rajasthan", turned out to show "6 companies have this name" two times. All 123 unit and 47 browser
    tests had passed with it. Both now have tests, written before the fix.
+11. **A preference nobody was told about.** When companies matched equally well, active ones came first.
+    Karre John Hyde's written rules said "no hidden preference for Active status". Checking the code
+    against those rules, line by line, found it. It had changed the order for 55 of the 132 shared names.
+    Those now run oldest first.
 
 ## What this showed
 

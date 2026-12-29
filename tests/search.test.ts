@@ -154,6 +154,22 @@ describe('registered names', () => {
     expect(numbers('Kaveriya Trading Private Limited 1985')[0]).toBe('U50182KA1985PTC129592')
   })
 
+  it('does not favour active companies: namesakes run oldest first, whatever their status', () => {
+    // Worked out from the CSV, for every name shared by companies of different status.
+    const names = [...new Set(rows.map((r) => r.name))].filter((name) => {
+      const same = rows.filter((r) => r.name === name)
+      return same.length > 1 && new Set(same.map((r) => r.status)).size > 1
+    })
+    expect(names.length).toBeGreaterThan(50)
+    for (const name of names) {
+      const oldestFirst = rows
+        .filter((r) => r.name === name)
+        .sort((a, b) => (a.incorporated + a.company_number < b.incorporated + b.company_number ? -1 : 1))
+        .map((r) => r.company_number)
+      expect(numbers(name).slice(0, oldestFirst.length), name).toEqual(oldestFirst)
+    }
+  })
+
   it('returns the same order every time', () => {
     expect(numbers('manthan')).toEqual(numbers('manthan'))
   })

@@ -124,11 +124,13 @@ function matchCompany(query: NameQuery, entry: IndexedCompany, vocabulary: Vocab
     : current
 }
 
-/** Same score: alphabetical, then live companies first, then oldest first. The number settles the rest. */
+/**
+ * Same score: alphabetical, then oldest first. The number settles the rest.
+ * Status plays no part, so nobody is steered to an active company without being told.
+ */
 export function compareNeutrally(a: Company, b: Company): number {
   return (
     a.name.localeCompare(b.name, 'en') ||
-    Number(b.status === 'Active') - Number(a.status === 'Active') ||
     a.incorporated.localeCompare(b.incorporated) ||
     a.companyNumber.localeCompare(b.companyNumber)
   )
