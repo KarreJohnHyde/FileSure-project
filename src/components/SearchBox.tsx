@@ -1,6 +1,6 @@
 import { Search, X } from 'lucide-react'
 import { useEffect, useRef, type FormEvent, type KeyboardEvent } from 'react'
-import { focusFirstRow } from './rowFocus'
+import { focusRow } from './rowFocus'
 
 interface SearchBoxProps {
   value: string
@@ -43,7 +43,7 @@ export function SearchBox({ value, onChange }: SearchBoxProps) {
       event.preventDefault()
       clear()
     }
-    if (event.key === 'ArrowDown' && focusFirstRow()) event.preventDefault()
+    if (event.key === 'ArrowDown' && focusRow(0)) event.preventDefault()
   }
 
   return (

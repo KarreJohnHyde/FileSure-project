@@ -252,3 +252,30 @@ for (const [width, height] of SIZES) {
     })
   }
 }
+
+test('clearing an alphabetical search returns to default browsing and restores ranking', async ({ page }) => {
+  await page.goto('/?q=Manthan&sort=name')
+  await expect(page.locator('#sort')).toHaveValue('name')
+  await box(page).fill('')
+  await expect(page.locator('#sort')).toHaveValue('relevance')
+  await box(page).fill('Manthan')
+  await expect(page.locator('#sort')).toHaveValue('relevance')
+})
+
+test('show more moves keyboard focus to the first added company', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Show 25 more' }).press('Enter')
+  await expect(page.locator('[data-row]').nth(25)).toBeFocused()
+})
+
+test('arrow navigation keeps the focused name below sticky search', async ({ page }) => {
+  await page.goto('/')
+  const companies = page.locator('[data-row]')
+  await companies.nth(14).focus()
+  for (let index = 13; index >= 0; index--) {
+    await page.keyboard.press('ArrowUp')
+    const search = await page.locator('.search').boundingBox()
+    const company = await companies.nth(index).boundingBox()
+    expect(company!.y).toBeGreaterThanOrEqual(search!.y + search!.height)
+  }
+})

@@ -12,14 +12,21 @@ export interface SearchParams {
 const EMPTY: SearchParams = { query: '', state: '', status: '', sort: 'relevance' }
 const SORTS: readonly string[] = ['relevance', 'name', 'newest', 'oldest']
 
+// Browsing is already alphabetical. Keep the default so the next query ranks matches.
+function normalizeSort(query: string, sort: string): SortOrder {
+  if (!SORTS.includes(sort) || (sort === 'name' && !query.trim())) return 'relevance'
+  return sort as SortOrder
+}
+
 function read(): SearchParams {
   const url = new URLSearchParams(window.location.search)
+  const query = url.get('q') ?? ''
   const sort = url.get('sort') ?? ''
   return {
-    query: url.get('q') ?? '',
+    query,
     state: url.get('state') ?? '',
     status: url.get('status') ?? '',
-    sort: SORTS.includes(sort) ? (sort as SortOrder) : 'relevance',
+    sort: normalizeSort(query, sort),
   }
 }
 
@@ -48,7 +55,10 @@ export function useSearchParams() {
   }, [])
 
   const update = useCallback((change: Partial<SearchParams>) => {
-    setParams((current) => ({ ...current, ...change }))
+    setParams((current) => {
+      const next = { ...current, ...change }
+      return { ...next, sort: normalizeSort(next.query, next.sort) }
+    })
   }, [])
 
   const goTo = useCallback((target: Partial<SearchParams>) => {

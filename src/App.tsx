@@ -1,3 +1,4 @@
+import { FileCheck2 } from 'lucide-react'
 import { useMemo } from 'react'
 import { Examples } from './components/Examples'
 import { FailedToLoad, Loading } from './components/LoadStates'
@@ -21,15 +22,18 @@ export function App() {
       </a>
       <header className="top">
         <div className="wrap top__inner">
-          <span className="top__brand">FileSure</span>
-          <span className="top__note">Demo list of made-up companies</span>
+          <span className="top__brand">
+            <FileCheck2 aria-hidden="true" />
+            FileSure
+          </span>
+          <span className="top__note">Fictional companies for this demo</span>
         </div>
       </header>
 
       <main className="wrap">
         <div className="intro">
           <h1>Find the right company</h1>
-          <p>Search by name, old name or company number. Close spelling is fine.</p>
+          <p>Search by current or former name, or enter a company number.</p>
         </div>
         <SearchBox value={params.query} onChange={(query) => update({ query })} />
         {params.query === '' && !params.state && !params.status && (

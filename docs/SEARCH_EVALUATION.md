@@ -54,5 +54,5 @@ Missed by this project: `qllon agro india`, `gianr infra`, `udyna textiles india
 
 ## Speed
 
-1694 misspelt searches over 600 companies, in Node 22.24.0 on the build machine:
-median 1.45 ms, 95th percentile 2.00 ms.
+1694 misspelt searches over 600 companies, in Node 24.22.1 on the build machine:
+median 0.75 ms, 95th percentile 1.12 ms.

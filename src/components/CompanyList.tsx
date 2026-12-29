@@ -1,11 +1,11 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { SearchParams } from '../hooks/useSearchParams'
 import type { RelatedCompanies } from '../search/related'
 import { groupHits, type HitSection } from '../search/groupHits'
 import type { Company, SearchHit } from '../search/types'
 import { formatCount, plural } from '../utils/format'
 import { CompanyRow } from './CompanyRow'
-import { moveBetweenRows } from './rowFocus'
+import { focusRow, moveBetweenRows } from './rowFocus'
 
 const PAGE = 25
 
@@ -67,6 +67,10 @@ export function CompanyList({ hits, grouped, filtered, findRelated, onGoTo }: Co
   const sections: HitSection[] = grouped ? groupHits(hits) : [{ group: 'listed', legalForm: null, hits }]
   const firstToCompare = sections.find((s) => s.group === 'name' && s.hits.length > 1)
   const remaining = hits.length - limit
+
+  useEffect(() => {
+    if (limit > PAGE) focusRow(limit - PAGE)
+  }, [limit])
 
   return (
     <div onKeyDown={moveBetweenRows}>

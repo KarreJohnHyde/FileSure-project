@@ -2,10 +2,15 @@ import type { KeyboardEvent } from 'react'
 
 const rows = () => [...document.querySelectorAll<HTMLElement>('[data-row]')]
 
-export function focusFirstRow(): boolean {
-  const [first] = rows()
-  first?.focus()
-  return first !== undefined
+function focusVisible(element: HTMLElement | null | undefined): boolean {
+  if (!element) return false
+  element.focus({ preventScroll: true })
+  element.scrollIntoView({ block: 'nearest' })
+  return true
+}
+
+export function focusRow(index: number): boolean {
+  return focusVisible(rows()[index])
 }
 
 /** Up and Down move between companies; Up from the first returns to the search box. */
@@ -16,5 +21,5 @@ export function moveBetweenRows(event: KeyboardEvent) {
   if (at < 0) return
   event.preventDefault()
   const next = event.key === 'ArrowDown' ? all[at + 1] : (all[at - 1] ?? document.getElementById('search'))
-  next?.focus()
+  focusVisible(next)
 }

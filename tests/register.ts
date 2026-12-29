@@ -10,7 +10,7 @@ export const csvText = readFileSync(new URL('../public/data/companies.csv', impo
 
 if (csvText.includes('"')) throw new Error('The oracle parser does not support quoted fields')
 
-const [header, ...lines] = csvText.trim().split('\n')
+const [header, ...lines] = csvText.trim().split(/\r?\n/)
 export const columns = header!.split(',')
 
 export interface Row {
