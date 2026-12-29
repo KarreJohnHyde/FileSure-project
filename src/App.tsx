@@ -1,3 +1,7 @@
+import './explorer.css'
+import { hasBounds, rangeError, clearBounds } from './search/ranges'
+import { PinnedCompanies, SelectionProvider } from './components/Selection'
+import { RangeChips } from './components/RangeFields'
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { Building2, History, MapPin } from 'lucide-react'
 import { ApiDirectory } from './components/ApiDirectory'
@@ -75,103 +79,124 @@ export function App() {
   }
 
   function home() {
-    if (insights || params.query || params.state || params.status || params.sort !== 'relevance') browse({})
+    if (
+      insights ||
+      hasBounds(params) ||
+      params.query ||
+      params.state ||
+      params.status ||
+      params.sort !== 'relevance'
+    )
+      browse({})
     else window.scrollTo(0, 0)
     requestAnimationFrame(() => document.getElementById('search')?.focus({ preventScroll: true }))
   }
 
   const typedLength = params.query.trim().length
-  const initial = !params.query && !params.state && !params.status
+  const initial = !hasBounds(params) && !params.query && !params.state && !params.status
 
   return (
     <LayoutContext.Provider value={preferences}>
-      <a className="skip-link" href={insights ? '#insights' : '#results'}>
-        Skip to {insights ? 'insights' : 'results'}
-      </a>
-      <TopBar insights={insights} home={home} about={about} />
+      <SelectionProvider>
+        <a className="skip-link" href={insights ? '#insights' : '#results'}>
+          Skip to {insights ? 'insights' : 'results'}
+        </a>
+        <TopBar insights={insights} home={home} about={about} />
 
-      {insights ? (
-        <main className="wrap" id="insights" tabIndex={-1}>
-          <Suspense fallback={<Loading label="Loading insights" />}>
-            <InsightsPage browse={browse} chart={chart} onChart={setChart} />
-          </Suspense>
-        </main>
-      ) : (
-        <main className="wrap">
-          <div className="hero" data-initial={initial}>
-            <div className="art" aria-hidden="true" />
-            <div className="intro">
-              <h1>
-                Find the right company<span>.</span>
-              </h1>
-              <p>Search by company name, former name or identification number (CIN).</p>
-            </div>
-            <SearchBox value={params.query} onChange={(query) => update({ query })} />
-            {initial && (
-              <div className="samples">
-                <Examples onPick={(query) => goTo({ query })} />
+        {insights ? (
+          <main className="wrap" id="insights" tabIndex={-1}>
+            <Suspense fallback={<Loading label="Loading insights" />}>
+              <InsightsPage search={search} browse={browse} chart={chart} onChart={setChart} />
+            </Suspense>
+          </main>
+        ) : (
+          <main className="wrap">
+            <div className="hero" data-initial={initial}>
+              <div className="art" aria-hidden="true" />
+              <div className="intro">
+                <h1>
+                  Find the right company<span>.</span>
+                </h1>
+                <p>Search by company name, former name or identification number (CIN).</p>
               </div>
-            )}
-            <div className="register-meta">
-              <span>
-                <Building2 aria-hidden="true" />
-                600 made-up companies
-              </span>
-              <span>
-                <MapPin aria-hidden="true" />
-                10 states
-              </span>
-              <span>
-                <History aria-hidden="true" />
-                90 former names
-              </span>
+              <SearchBox value={params.query} onChange={(query) => update({ query })} />
               {initial && (
-                <button type="button" className="link-button" onClick={goToBrowse}>
-                  Browse by state or status
-                </button>
+                <div className="samples">
+                  <Examples onPick={(query) => goTo({ query })} />
+                </div>
               )}
-            </div>
-          </div>
-          <section id="results" className="results" aria-label="Companies" tabIndex={-1}>
-            {typedLength > MAX_QUERY_LENGTH ? (
-              <div role="alert" className="message">
-                <h2>That is too long to be a company name</h2>
-                <p>You entered {typedLength.toLocaleString('en-US')} characters.</p>
-                <p>Keep your search within {MAX_QUERY_LENGTH} characters.</p>
-                <button
-                  type="button"
-                  className="link-button"
-                  onClick={() => {
-                    update({ query: '' })
-                    document.getElementById('search')?.focus()
-                  }}
-                >
-                  Clear search
-                </button>
+              <div className="register-meta">
+                <span>
+                  <Building2 aria-hidden="true" />
+                  600 fictional companies
+                </span>
+                <span>
+                  <MapPin aria-hidden="true" />
+                  10 states
+                </span>
+                <span>
+                  <History aria-hidden="true" />
+                  90 former names
+                </span>
+                {initial && (
+                  <button type="button" className="link-button" onClick={goToBrowse}>
+                    Browse by state or status
+                  </button>
+                )}
               </div>
-            ) : apiEnabled ? (
-              <ApiDirectory search={search} />
-            ) : (
-              <StaticDirectory search={search} />
-            )}
-          </section>
-        </main>
-      )}
+            </div>
+            <section id="results" className="results" aria-label="Companies" tabIndex={-1}>
+              <PinnedCompanies />
+              <RangeChips value={params} change={update} />
+              {rangeError(params) ? (
+                <div role="alert" className="message">
+                  <h2>Check the range</h2>
+                  <p>{rangeError(params)}</p>
+                  <button type="button" className="link-button" onClick={() => update(clearBounds)}>
+                    Clear ranges
+                  </button>
+                </div>
+              ) : typedLength > MAX_QUERY_LENGTH ? (
+                <div role="alert" className="message">
+                  <h2>That is too long to be a company name</h2>
+                  <p>You entered {typedLength.toLocaleString('en-US')} characters.</p>
+                  <p>Keep your search within {MAX_QUERY_LENGTH} characters.</p>
+                  <button
+                    type="button"
+                    className="link-button"
+                    onClick={() => {
+                      update({ query: '' })
+                      document.getElementById('search')?.focus()
+                    }}
+                  >
+                    Clear search
+                  </button>
+                </div>
+              ) : apiEnabled ? (
+                <ApiDirectory search={search} />
+              ) : (
+                <StaticDirectory search={search} />
+              )}
+            </section>
+          </main>
+        )}
 
-      <footer className="foot">
-        <div className="wrap">
-          <p>
-            <strong>Take-home project for FileSure, not an official register.</strong> Every company here is made up.
-          </p>
-          <nav aria-label="Footer">
-            <button type="button" onClick={() => about.current?.showModal()}>
-              About this project
-            </button>
-            <a href={`${REPOSITORY}/blob/main/docs/ACCESSIBILITY.md`}>Accessibility</a>
-            <a href={REPOSITORY}>Source code</a>
-          </nav>
-        </div>
-      </footer>
+        <footer className="foot">
+          <div className="wrap">
+            <p>
+              <strong>Take-home project for FileSure, not an official register.</strong> Every company here is
+              made up.
+            </p>
+            <nav aria-label="Footer">
+              <button type="button" onClick={() => about.current?.showModal()}>
+                About this project
+              </button>
+              <a href={`${REPOSITORY}/blob/main/docs/ACCESSIBILITY.md`}>Accessibility</a>
+              <a href={REPOSITORY}>Source code</a>
+            </nav>
+          </div>
+        </footer>
+      </SelectionProvider>
     </LayoutContext.Provider>
   )
 }

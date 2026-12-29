@@ -1,3 +1,5 @@
+import { hasBounds } from '../search/ranges'
+import { SummaryStrip } from './SummaryStrip'
 import { Loading } from './LoadStates'
 import type { RelatedCompanies } from '../search/related'
 import type { Company, SearchResponse } from '../search/types'
@@ -27,7 +29,7 @@ export function SearchResults(props: SearchResultsProps) {
   const { params, response, pending = false, findRelated, unreadableRows, onChange, onGoTo } = props
   const hasHits = response.hits.length > 0
   const filtersUseful = hasHits || response.outcome === 'hidden_by_filters'
-  const browsing = response.outcome === 'browse' && !params.state && !params.status
+  const browsing = response.outcome === 'browse' && !params.state && !params.status && !hasBounds(params)
 
   return (
     <>
@@ -45,6 +47,8 @@ export function SearchResults(props: SearchResultsProps) {
           <Filters params={params} facets={response.facets} showClear={hasHits} onChange={onChange} />
         )}
       </div>
+      {!pending && hasHits && <SummaryStrip response={response} params={params} />}
+
       {pending ? (
         <Loading />
       ) : (
@@ -52,8 +56,7 @@ export function SearchResults(props: SearchResultsProps) {
           {hasHits && <ReadingNotes response={response} typed={params.query.trim()} />}
           {unreadableRows > 0 && (
             <p className="note note--warn">
-              {formatCount(unreadableRows)} of the rows in the company list could not be read and are not
-              shown.
+              {formatCount(unreadableRows)} of the rows in the company list could not be read and are not shown.
             </p>
           )}
 
@@ -66,7 +69,7 @@ export function SearchResults(props: SearchResultsProps) {
               onMore={props.onMore}
               moreFailed={props.moreFailed}
               grouped={params.sort === 'relevance'}
-              filtered={params.state !== '' || params.status !== ''}
+              filtered={!!params.state || !!params.status || hasBounds(params)}
               findRelated={findRelated}
               onGoTo={onGoTo}
             />

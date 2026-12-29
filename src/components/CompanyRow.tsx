@@ -1,3 +1,4 @@
+import { CompareToggle } from './Selection'
 import { ChevronDown } from 'lucide-react'
 import { useId, useMemo, useState } from 'react'
 import type { SearchParams } from '../hooks/useSearchParams'
@@ -40,14 +41,30 @@ export function CompanyRow({ hit, findRelated, onGoTo }: CompanyRowProps) {
   const namesakes = group === 'name' ? 0 : (hit.namesakes ?? related?.sameName.length ?? 0)
 
   return (
-    <li className="company" data-open={open} onKeyDown={event=>{
-        if(open && event.key==='Escape'){
+    <li
+      className="company"
+      data-open={open}
+      data-cin={company.companyNumber}
+      onKeyDown={(event) => {
+        if (open && event.key === 'Escape') {
           event.preventDefault()
           setOpen(false)
           event.currentTarget.querySelector<HTMLButtonElement>('[data-row]')?.focus()
         }
-      }}>
-      <span className="monogram" data-colour={(company.name.codePointAt(0)! + company.name.length) % 6} aria-hidden="true">{company.name.split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase()}</span>
+      }}
+    >
+      <span
+        className="monogram"
+        data-colour={(company.name.codePointAt(0)! + company.name.length) % 6}
+        aria-hidden="true"
+      >
+        {company.name
+          .split(/\s+/)
+          .slice(0, 2)
+          .map((w) => w[0])
+          .join('')
+          .toUpperCase()}
+      </span>
       <div className="company__identity">
         <h3 className="company__name">
           <button
@@ -56,7 +73,7 @@ export function CompanyRow({ hit, findRelated, onGoTo }: CompanyRowProps) {
             aria-expanded={open}
             aria-controls={`${id}-details`}
             aria-describedby={`${id}-number ${id}-facts`}
-            onClick={() => setOpen(current => !current)}
+            onClick={() => setOpen((current) => !current)}
           >
             <NameText name={company.name} matched={matchedOn === 'name' ? matchedWords : null} />
           </button>
@@ -68,10 +85,13 @@ export function CompanyRow({ hit, findRelated, onGoTo }: CompanyRowProps) {
         )}
         <p className="company__number">
           <CompanyNumber id={`${id}-number`} company={company} differences={numberDifferences} />
-          <CopyButton text={company.companyNumber} label={`Copy number ${company.companyNumber}`} />
+          <CopyButton text={company.companyNumber} label={`Copy number ${company.companyNumber}`} />{' '}
+          <CompareToggle company={company} />
         </p>
         {namesakes > 0 && (
-          <p className="company__namesakes">{plural(namesakes, 'other company has', 'other companies have')} this name</p>
+          <p className="company__namesakes">
+            {plural(namesakes, 'other company has', 'other companies have')} this name
+          </p>
         )}
       </div>
       <dl className="facts" id={`${id}-facts`}>
@@ -98,10 +118,24 @@ export function CompanyRow({ hit, findRelated, onGoTo }: CompanyRowProps) {
       </dl>
       <ChevronDown className="company__chevron" aria-hidden="true" />
       <div id={`${id}-details`} className="company__details" hidden={!open}>
-        {open && <button type="button" className="back-row" onClick={e=>{setOpen(false);e.currentTarget.closest('li')?.querySelector<HTMLButtonElement>('[data-row]')?.focus()}}>Back to results</button>}
-        {open && (related
-          ? <CompanyDetails company={company} related={related} onGoTo={onGoTo} />
-          : <RemoteDetails cin={company.companyNumber} onGoTo={onGoTo} />)}
+        {open && (
+          <button
+            type="button"
+            className="back-row"
+            onClick={(e) => {
+              setOpen(false)
+              e.currentTarget.closest('li')?.querySelector<HTMLButtonElement>('[data-row]')?.focus()
+            }}
+          >
+            Back to results
+          </button>
+        )}
+        {open &&
+          (related ? (
+            <CompanyDetails company={company} related={related} onGoTo={onGoTo} />
+          ) : (
+            <RemoteDetails cin={company.companyNumber} onGoTo={onGoTo} />
+          ))}
       </div>
     </li>
   )

@@ -1,3 +1,9 @@
+import { LinkedCharts, Distributions } from './LinkedCharts'
+import { RangeFields, RangeChips } from './RangeFields'
+import { Comparison } from './Selection'
+import type { Analysis } from '../data/explore'
+import { rangeError, clearBounds, rupees } from '../search/ranges'
+import type { useSearchParams } from '../hooks/useSearchParams'
 import { useCallback, useEffect, useState, type CSSProperties, type KeyboardEvent } from 'react'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { loadInsights } from '../data/client'
@@ -33,77 +39,183 @@ const BREAKS: Partial<Record<string, string>> = {
   'Under Liquidation': 'Under Liqui\u00ADdation',
 }
 
-const percent = (part: number, whole: number) => `${((100 * part) / whole).toFixed(1)}%`
+const percent = (part: number, whole: number) => `${(whole ? (100 * part) / whole : 0).toFixed(1)}%`
 
-export default function InsightsPage({ browse, chart, onChart }: InsightsPageProps) {
-  const [data, setData] = useState<Insights>()
+export default function InsightsPage({
+  search: { params, select },
+  browse,
+  chart,
+  onChart,
+}: InsightsPageProps & { search: ReturnType<typeof useSearchParams> }) {
+  const [snapshot, setSnapshot] = useState<{ data: Analysis; filters: SearchParams }>()
+  const data = snapshot?.data
+  const waiting = snapshot?.filters !== params
+  const error = rangeError(params)
+  const change = (patch: Partial<SearchParams>) => select({ ...params, ...patch })
+  const reset = (
+    <button
+      className="link-button"
+      onClick={() => change({ ...clearBounds, state: '', status: '', query: '', sort: 'relevance' })}
+    >
+      Reset all
+    </button>
+  )
   const [attempt, setAttempt] = useState(0)
   const [failed, setFailed] = useState(false)
 
   useEffect(() => {
     const request = new AbortController()
-    loadInsights(request.signal).then(
+    if (error) return
+    loadInsights(request.signal, params).then(
       (insights) => {
-        if (!request.signal.aborted) setData(insights)
+        if (!request.signal.aborted) {
+          setFailed(false)
+          setSnapshot({ data: insights, filters: params })
+        }
       },
       () => {
         if (!request.signal.aborted) setFailed(true)
       },
     )
     return () => request.abort()
-  }, [attempt])
+  }, [attempt, params, error])
 
   const retry = useCallback(() => {
     setFailed(false)
     setAttempt((n) => n + 1)
   }, [])
 
-  if (failed) return <FailedToLoad title="The insights did not load" onRetry={retry} />
+  if (error)
+    return (
+      <div role="alert">
+        {error} {reset}
+      </div>
+    )
+  if (failed)
+    return (
+      <>
+        <FailedToLoad title="The insights did not load" onRetry={retry} />
+        {reset}
+      </>
+    )
   if (!data) return <Loading label="Loading insights" />
 
   const metrics = [
     ['Companies', data.total],
     ['States', data.states.length],
     ['Former names', data.former],
+    ['Active', data.statuses.find(([s]) => s === 'Active')?.[1] ?? 0],
+    ['Median capital', rupees(data.median)],
+    ['Years', data.firstYear === data.lastYear ? String(data.firstYear) : data.firstYear + '–' + data.lastYear],
+    ['Shared names', data.groups],
     ['Registered names', data.distinct],
   ] as const
 
   return (
-    <div className="insights enter">
+    <div className="insights enter" aria-busy={waiting}>
       <div className="insight-heading">
         <div>
           <h1>Dataset insights</h1>
-          <p>What is in the list of {formatCount(data.total)} made-up companies.</p>
+          <p>Explore fictional companies by registration, status and capital.</p>
         </div>
-        <button type="button" className="primary" onClick={() => browse({})}>
-          Browse companies <ArrowRight size={17} aria-hidden="true" />
+        <button
+          className="link-button"
+          onClick={() => {
+            const target = document.getElementById('compare-title')
+            if (target?.getAttribute('aria-expanded') === 'false') target.click()
+            target?.focus()
+          }}
+        >
+          Compare by CIN <ArrowRight size={17} aria-hidden="true" />
         </button>
       </div>
-      <dl className="metrics">
-        {metrics.map(([title, value]) => (
-          <div key={title}>
-            <dt>{title}</dt>
-            <dd>{formatCount(value)}</dd>
-          </div>
-        ))}
-      </dl>
-
-      <div className="report">
-        <ChartTabs chart={chart} onChart={onChart} />
-        <div key={chart} className="chart enter" role="tabpanel" id="chart" aria-labelledby={`chart-${chart}`}>
-          <ChartPanel chart={chart} data={data} browse={browse} />
+      <section className="report scope">
+        <div className="pills">
+          <strong className="scope-count" role="status">
+            {waiting ? 'Updating…' : plural(data.total, 'company', 'companies')}
+          </strong>
+          {reset}
+          {params.query && <button onClick={() => change({ query: '' })}>{params.query} ×</button>}
+          {params.state && <button onClick={() => change({ state: '' })}>{params.state} ×</button>}
+          {params.status && <button onClick={() => change({ status: '' })}>{params.status} ×</button>}
+          {data.total > 0 && (
+            <button className="primary" disabled={waiting} onClick={() => browse(params)}>
+              View matching companies
+            </button>
+          )}
         </div>
+        <RangeFields
+          key={JSON.stringify([params.yearFrom, params.yearTo, params.capitalMin, params.capitalMax])}
+          value={params}
+          change={change}
+        />
+        <RangeChips value={params} change={change} />
+        {!data.total && <h2>No matching companies</h2>}
+      </section>
+      <div className="pills">
+        <label>
+          State{' '}
+          <select id="state" value={params.state} onChange={(e) => change({ state: e.target.value })}>
+            <option value="">All states</option>
+            {data.scope.counts.map((r) => (
+              <option key={r.name}>{r.name}</option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Status{' '}
+          <select id="status" value={params.status} onChange={(e) => change({ status: e.target.value })}>
+            <option value="">All statuses</option>
+            {STATUSES.map((v) => (
+              <option key={v}>{v}</option>
+            ))}
+          </select>
+        </label>
       </div>
+      {data.total > 0 && (
+        <>
+          <dl className="metrics">
+            {metrics.map(([title, value]) => (
+              <div key={title}>
+                <dt>{title}</dt>
+                <dd key={value} className="metric-value">
+                  {typeof value === 'string' ? value : formatCount(value)}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </>
+      )}
+      {data.scope.size > 0 && <LinkedCharts data={data} p={params} change={change} />}
+      {data.total > 0 && (
+        <>
+          <div className="report">
+            <ChartTabs chart={chart} onChart={onChart} />
+            <div
+              key={chart}
+              className="chart enter"
+              role="tabpanel"
+              id="chart"
+              aria-labelledby={`chart-${chart}`}
+            >
+              <ChartPanel chart={chart} data={data} browse={(v) => browse({ ...params, ...v })} />
+            </div>
+          </div>
+        </>
+      )}
+      {data.scope.size > 0 && <StatesByStatus data={data} params={params} change={change} />}
+      {data.total > 0 && <Distributions data={data} p={params} change={change} />}
+      <Comparison records={data.records} />
 
-      <StatesByStatus data={data} browse={browse} />
-
-      <aside className="report compare-note">
-        <h2>Why a name can return several results</h2>
-        <p>
-          {formatCount(data.shared)} companies share one of {formatCount(data.groups)} registered names. Compare their
-          company numbers, state and incorporation dates before choosing one.
-        </p>
-      </aside>
+      {data.total > 0 && (
+        <aside className="report compare-note">
+          <h2>Why a name can return several results</h2>
+          <p>
+            {formatCount(data.shared)} companies share one of {formatCount(data.groups)} registered names.
+            Compare their company numbers, state and incorporation dates before choosing one.
+          </p>
+        </aside>
+      )}
     </div>
   )
 }
@@ -182,10 +294,16 @@ function ChartPanel({ chart, data, browse }: { chart: Chart; data: Insights; bro
         <>
           <h2>Companies by paid-up capital</h2>
           <p>
-            Half of the companies have less than {formatCapital(data.median)}. Paid-up capital is what the owners put
-            in. It is not a market value.
+            Half of the companies have less than {formatCapital(data.median)}. Paid-up capital is what the
+            owners put in. It is not a market value.
           </p>
-          <Columns series={data.capital} total={data.total} first="Capital in rupees" one="company" many="companies" />
+          <Columns
+            series={data.capital}
+            total={data.total}
+            first="Capital in rupees"
+            one="company"
+            many="companies"
+          />
           <h3>Middle value for each status</h3>
           <dl className="medians">
             {data.medians.map(([status, value]) => (
@@ -202,8 +320,8 @@ function ChartPanel({ chart, data, browse }: { chart: Chart; data: Insights; bro
         <>
           <h2>How many companies use the same name</h2>
           <p>
-            {formatCount(data.distinct - data.groups)} of {formatCount(data.distinct)} registered names belong to one
-            company. The rest need the company number to tell them apart.
+            {formatCount(data.distinct - data.groups)} of {formatCount(data.distinct)} registered names belong
+            to one company. The rest need the company number to tell them apart.
           </p>
           <Columns
             series={data.sharing.map(([n, names]) => [plural(Number(n), 'company', 'companies'), names])}
@@ -298,13 +416,18 @@ function Columns({ series, total, first, one, many }: ColumnsProps) {
   )
 }
 
-function StatesByStatus({ data, browse }: { data: Insights; browse: Browse }) {
-  const most = Math.max(...data.cross.map(([, , count]) => count))
+function StatesByStatus({ data, params, change }: { data: Analysis; params: SearchParams; change: Browse }) {
+  const most = Math.max(1, ...data.scope.counts.flatMap((c) => c.values))
   return (
     <section className="report" aria-labelledby="cross-title">
       <h2 id="cross-title">State and status together</h2>
-      <p>A stronger colour means more companies. Select a number to see them.</p>
-      <table className="cross">
+      <p>A stronger colour means more companies. Select a number to filter the register.</p>
+      {params.state && params.status && (
+        <button className="summary" onClick={() => change({ status: '', state: '' })}>
+          {data.total} {params.status.toLowerCase()} companies in {params.state}
+        </button>
+      )}
+      <table className="cross heat">
         <thead>
           <tr>
             <th scope="col">State</th>
@@ -316,24 +439,28 @@ function StatesByStatus({ data, browse }: { data: Insights; browse: Browse }) {
           </tr>
         </thead>
         <tbody>
-          {data.states.map(([state]) => (
+          {data.scope.counts.map(({ name: state, values }) => (
             <tr key={state}>
               <th scope="row">{state}</th>
-              {data.cross
-                .filter(([name]) => name === state)
-                .map(([, status, count]) => (
+              {values.map((count, i) => {
+                const status = STATUSES[i]!
+                const pressed = state === params.state && status === params.status
+                return (
                   <td key={status}>
                     <button
                       type="button"
-                      disabled={count === 0}
+                      disabled={count === 0 && !pressed}
+                      title={state + ' · ' + status + ' · ' + count + ' · ' + percent(count, data.scope.size)}
+                      aria-pressed={pressed}
                       aria-label={`${plural(count, 'company', 'companies')} in ${state}, ${status}`}
                       style={{ '--heat': `${Math.round((45 * count) / most)}%` } as CSSProperties}
-                      onClick={() => browse({ state, status })}
+                      onClick={() => change(pressed ? { state: '', status: '' } : { state, status })}
                     >
                       {formatCount(count)}
                     </button>
                   </td>
-                ))}
+                )
+              })}
             </tr>
           ))}
         </tbody>

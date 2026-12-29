@@ -1,8 +1,9 @@
+import { addBounds, readBounds, type Bounds } from '../search/ranges'
 import { useCallback, useEffect, useState } from 'react'
 import { MAX_QUERY_LENGTH } from '../search/parseQuery'
 import type { SortOrder } from '../search/types'
 
-export interface SearchParams {
+export interface SearchParams extends Bounds {
   query: string
   state: string
   status: string
@@ -23,6 +24,7 @@ function read(): SearchParams {
   const query = url.get('q') ?? ''
   const sort = url.get('sort') ?? ''
   return {
+    ...readBounds(url),
     query,
     state: url.get('state') ?? '',
     status: url.get('status') ?? '',
@@ -30,13 +32,14 @@ function read(): SearchParams {
   }
 }
 
-export function toUrl({ query, state, status, sort }: Partial<SearchParams>): string {
+export function toUrl({ query, state, status, sort, ...ranges }: Partial<SearchParams>): string {
   const url = new URLSearchParams()
   // An oversized paste stays in the box but would make a broken link.
-  if (query?.trim() && query.length <= MAX_QUERY_LENGTH) url.set('q', query.trim())
+  if (query?.trim() && query.trim().length <= MAX_QUERY_LENGTH) url.set('q', query.trim())
   if (state) url.set('state', state)
   if (status) url.set('status', status)
   if (sort && sort !== 'relevance') url.set('sort', sort)
+  addBounds(url, ranges)
   const text = url.toString()
   return text ? `?${text}` : window.location.pathname
 }
@@ -54,17 +57,33 @@ export function useSearchParams() {
     return () => window.removeEventListener('popstate', onBack)
   }, [])
 
+  const select = useCallback((next: SearchParams) => {
+    const path = toUrl(next) + '#insights'
+    if (
+      path !== location.search + location.hash &&
+      path !== location.pathname + location.search + location.hash
+    ) {
+      window.history.pushState(null, '', path)
+      setParams(next)
+    }
+  }, [])
+
   const update = useCallback((change: Partial<SearchParams>) => {
     setParams((current) => {
-      if (Object.entries(change).every(([key,value])=>current[key as keyof SearchParams]===value))return current
+      if (Object.entries(change).every(([key, value]) => current[key as keyof SearchParams] === value))
+        return current
       const next = { ...current, ...change }
       return { ...next, sort: normalizeSort(next.query, next.sort) }
     })
   }, [])
 
   const goTo = useCallback((target: Partial<SearchParams>) => {
-    const path=toUrl(target)
-    if(path!==location.search+location.hash && !(path===location.pathname && !location.search && !location.hash)) window.history.pushState(null, '', path)
+    const path = toUrl(target)
+    if (
+      path !== location.search + location.hash &&
+      !(path === location.pathname && !location.search && !location.hash)
+    )
+      window.history.pushState(null, '', path)
     setParams({ ...EMPTY, ...target })
   }, [])
 
@@ -72,5 +91,5 @@ export function useSearchParams() {
     window.history.replaceState(null, '', toUrl(params) + window.location.hash)
   }, [params])
 
-  return { params, update, goTo }
+  return { params, update, goTo, select }
 }

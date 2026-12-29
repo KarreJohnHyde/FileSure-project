@@ -1,3 +1,4 @@
+import { clearBounds } from '../search/ranges'
 import type { SearchParams } from '../hooks/useSearchParams'
 import type { SearchResponse } from '../search/types'
 import { formatCount, plural } from '../utils/format'
@@ -43,7 +44,10 @@ export function NoResults({ params, response, onChange, onGoTo }: NoResultsProps
     case 'too_generic':
       return (
         <Message title="Add a word from the company’s own name">
-          <p>“{shorten(typed)}” is part of nearly every name. The first word works best, such as Manthan or Kaveriya.</p>
+          <p>
+            “{shorten(typed)}” is part of nearly every name. The first word works best, such as Manthan or
+            Kaveriya.
+          </p>
           <div className="message__actions">{browseAll}</div>
         </Message>
       )
@@ -51,7 +55,9 @@ export function NoResults({ params, response, onChange, onGoTo }: NoResultsProps
     case 'unsearchable':
       return (
         <Message title="Use English letters or numbers">
-          <p>Company names on this list are written in English letters, so “{shorten(typed)}” cannot be matched.</p>
+          <p>
+            Company names on this list are written in English letters, so “{shorten(typed)}” cannot be matched.
+          </p>
           <div className="message__actions">{browseAll}</div>
         </Message>
       )
@@ -62,7 +68,8 @@ export function NoResults({ params, response, onChange, onGoTo }: NoResultsProps
           <ul>
             {response.readAsNumber.length !== COMPANY_NUMBER_LENGTH && (
               <li>
-                A full number has {COMPANY_NUMBER_LENGTH} characters. You entered {response.readAsNumber.length}.
+                A full number has {COMPANY_NUMBER_LENGTH} characters. You entered {response.readAsNumber.length}
+                .
               </li>
             )}
             <li>Check for swapped digits, or the letter O typed for a zero.</li>
@@ -101,7 +108,11 @@ function HiddenByFilters({ params, response, onChange }: Omit<NoResultsProps, 'o
   const statuses = params.status ? [...response.facets.statuses].sort() : []
 
   return (
-    <Message title={typed ? `No ${status}company${place} matches “${shorten(typed)}”` : `No ${status}companies${place}`}>
+    <Message
+      title={
+        typed ? `No ${status}company${place} matches “${shorten(typed)}”` : `No ${status}companies${place}`
+      }
+    >
       <p>{plural(response.unfilteredTotal, 'company matches', 'companies match')} without the filters.</p>
       {states.length + statuses.length > 0 && (
         <div className="message__suggestions">
@@ -119,7 +130,11 @@ function HiddenByFilters({ params, response, onChange }: Omit<NoResultsProps, 'o
         </div>
       )}
       <div className="message__actions">
-        <button type="button" className="button" onClick={() => onChange({ state: '', status: '' })}>
+        <button
+          type="button"
+          className="button"
+          onClick={() => onChange({ state: '', status: '', ...clearBounds })}
+        >
           Clear filters
         </button>
       </div>
