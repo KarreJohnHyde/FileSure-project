@@ -51,6 +51,8 @@ See the [API](docs/API.md), [database setup](docs/DATABASE.md),
 Needs Node 22.12 or newer.
 
 ```bash
+git clone https://github.com/KarreJohnHyde/FileSure-project.git
+cd FileSure-project
 npm ci
 npm run dev:api
 ```
