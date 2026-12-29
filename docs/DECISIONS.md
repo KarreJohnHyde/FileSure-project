@@ -1,6 +1,15 @@
 # Decisions
 
-**Search in the browser, no server.** The whole list is 61 kB and a search takes about 2 ms. A server
+**Run the same ranker in two places.** Production uses Node HTTP functions. The original static build
+still works on a plain file host. Both use the same rules for former names, duplicate companies and
+approximate numbers. Sharing the engine prevents inconsistent ranking across releases.
+
+**Read-only PostgreSQL for the fictional list.** PGlite runs PostgreSQL locally on disk and in memory
+in the deployed functions. The fixed CSV is small enough to load in one transaction. This adds cold
+start time. An external database is appropriate when records must change between deployments.
+The server returns an error if that configured connection fails.
+
+** The whole list is 61 kB and a search takes about 2 ms. A server
 or database would add cost, delay and something to break. It would be the wrong choice for the real
 register of millions of companies. There, the same word-by-word idea belongs in a search index on a server.
 

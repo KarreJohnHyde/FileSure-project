@@ -1,0 +1,55 @@
+# Build and release
+
+Use Node 22.12 or later. Start from the repository root. Install Playwright's Chromium once.
+The two builds share dist, so run one build at a time.
+
+```sh
+npm ci
+npx playwright install chromium
+npm run audit:data
+npm run lint
+npm run typecheck
+npm test
+npm run build
+npm run test:e2e
+npm run test:api
+npm run build:api
+npm run check:release
+```
+
+The static suite serves a CSV-only page. The API suite starts Vite with server middleware.
+The release check serves the API build and HTTP adapter on separate loopback ports. Run
+`npm run smoke -- https://your-public-site.example` to repeat the hosted checks.
+
+## Vercel
+
+Use the existing filesure-project, Vite, npm ci, npm run build:api, and dist. The Vercel
+configuration includes the schema, dataset and PostgreSQL runtime files. Its embedded mode
+serves the fixed assessment register. For a provider-hosted database, first follow
+[database setup](DATABASE.md) and set the server-side DATABASE_URL. An invalid connection
+produces a 503. The provisioned URL must stay outside the browser build and the repository.
+
+Prepare a candidate with `vercel deploy --prod --skip-domain`. Verify the candidate's health,
+search, details and filters through the authenticated Vercel CLI. Promote the verified deployment
+with `vercel promote <candidate-url>` and run the public smoke test without authentication.
+Record the deployment ID for rollback. The connected main branch can trigger another automatic
+build. The CI workflow checks both modes on push and pull request.
+
+## Fallback
+
+Use npm run build with VITE_DIRECTORY unset and serve dist on a static host. To use that build
+on Vercel select npm run build instead of build:api. Check the fallback by running
+`npm run smoke -- https://your-host.example --static`. The fallback downloads the CSV and
+runs search in the browser. It has no server dependency. Do not treat an API outage as an empty
+register. The API client displays retry until a working directory is available.
+
+## Submission
+
+Check the site and source in a signed-out browser. The design may require an invitation. Review
+original chat exports for credentials and unrelated private information before sharing. Export
+any remaining original conversations yourself. Record the personal demonstration and submit the
+assessment once. There is no automatic form submission.
+
+## Verified release
+
+The release at https://filesure-project-kappa.vercel.app passed anonymous checks of the API and browser. The health and search functions were queried without Vercel authentication. See [release measurements](TEST_RESULTS.md).

@@ -6,6 +6,12 @@
 - **Spelling only, not sound or meaning.** `Kaveri Traders` works because the letters are close.
   A Hindi spelling or a translated name does not.
 - **City names are not in the list**, so `Hyderabad` is ignored and the page says so.
-- **Built for this list.** With millions of companies the search would have to move to a server.
+- **Scale.** The API ranks all 600 records in memory. Larger registers need database candidate retrieval.
 - **The list is a snapshot** of made-up companies and has no directors, addresses or filings.
 - Browsers and devices that were not tested are listed in [test results](TEST_RESULTS.md).
+
+- Each hosted instance rebuilds a read-only embedded PostgreSQL database from the immutable CSV. No
+  hosted external database or write interface was configured. Cold starts can take seconds.
+- Search text appears in shareable URLs and request logs. The demo contains fictional business data.
+- Results page by offset. A reload restores search and filters, then opens the first page.
+- Keyboard and axe checks ran in Chromium. Real phones and screen readers require manual testing.

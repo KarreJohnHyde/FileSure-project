@@ -1,6 +1,30 @@
 # Architecture
 
-One static page. The browser downloads the CSV (61 kB) and does everything else itself.
+## Request path
+
+React reads the URL and sends a typed GET request. A change of query, status, state or sort cancels
+earlier work. A 100 ms delay on the first page avoids a network round trip for each keystroke.
+Each later page appends at most 25 rows and focuses its first new name. Opening a row requests the
+exact company number and its related companies separately. React converts wire arrays back to sets
+and maps for the same highlighting and facet controls as the browser-only build.
+
+The Vercel entry points share one HTTP adapter, database reader and directory service. A server
+instance coalesces concurrent loads, keeps an index for 60 seconds and retries after failures.
+Every instance reads a complete, verified snapshot. The hosted embedded database is seeded once
+per cold instance. A pooled PostgreSQL URL takes precedence. Neither connection information nor
+database code is needed by the browser. The snapshot is deliberately public, fictional data.
+
+Ranking uses the existing browser-independent engine. Facets count matches under the other filter.
+All filters and sorting precede slicing. With N companies, input length L and V vocabulary terms,
+a number scan touches O(N) identifiers of fixed length. A general word search can compare each typed
+word to V terms using edit distance, then score all records. A full sort costs O(N log N).
+The register and name maps use linear space in the source text. For a large register, use indexed
+candidate selection before ranking and a versioned cache shared between functions.
+
+## Static fallback
+
+The following original data path applies to the CSV-only build. The production search function
+reuses the same ranking code after the PostgreSQL read.
 
 ```text
 companies.csv
@@ -62,4 +86,4 @@ Someone types `Manthn Logstics` and picks Telangana.
 | A wrong company looks right | Near numbers are labelled and marked; spelling corrections are stated |
 | A company is hidden by its namesake | Tests look up all 600 companies by number and by name |
 | Ranking gets worse after a change | `npm run evaluate` compares it with fixed misspelt searches |
-| Very long input freezes the page | Searches stop at 200 characters, unless a company number is inside the text |
+| Very long input freezes the page | Searches stop at 200 characters, in API mode |

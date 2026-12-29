@@ -22,19 +22,31 @@ name or company number, even when the spelling is off.
 
 Every search has its own web address, so it can be shared, bookmarked and reached with Back.
 
+## Start here
+
+The [live site](https://filesure-project-kappa.vercel.app) uses a read-only PostgreSQL snapshot inside the Vercel functions.
+The [source repository](https://github.com/KarreJohnHyde/FileSure-project) also supports an external PostgreSQL connection.
+See the [API](docs/API.md), [database setup](docs/DATABASE.md),
+[release instructions](docs/DEPLOYMENT.md) and [browser checks](docs/BROWSER_VERIFICATION.md).
+
 ## Run it
 
 Needs Node 22.12 or newer.
 
 ```bash
-npm install
-npm run dev
+npm ci
+npm run dev:api
 ```
 
 | Command | What it does |
 | --- | --- |
 | `npm run build` | Type-checks and builds the page into `dist` |
-| `npm test` | 128 unit tests of the search and the data checks |
+| `npm test` | Unit, database, search and HTTP regression checks |
+| `npm run db:seed` | Create or update the register and compare every field to the supplied CSV |
+| `npm run dev:api` | Run React and the API together with embedded PostgreSQL |
+| `npm run build:api` | Build the API-connected website for Vercel |
+| `npm run test:api` | Test the connected application at five viewport sizes |
+| `npm run check:release` | After build:api, test the production client against the HTTP functions |
 | `npm run test:e2e` | 52 browser tests at five screen sizes, with accessibility checks |
 | `npm run lint` | Code rules, including "the search engine may not use React" |
 | `npm run audit:data` | Checks the CSV and rewrites [docs/DATASET_ANALYSIS.md](docs/DATASET_ANALYSIS.md) |
@@ -42,10 +54,13 @@ npm run dev
 
 The browser tests need Chromium once: `npx playwright install chromium`.
 
+For the static fallback run `npm run dev` or `npm run build` and `npm run preview`.
+Keep VITE_DIRECTORY unset for these commands. An API error always offers retry.
+
 ## How it works
 
-The page loads the CSV, checks every row, and builds the search in the browser. There is no server,
-database, API key or sign-in.
+The hosted page requests ranked results from four Node endpoints. Each reads a validated
+PostgreSQL snapshot. The static build runs the shared search code directly in the browser.
 
 The 600 names are built from about 40 different words. So each typed word is first corrected against
 those words, and only then are companies ranked. That finds misspelt names without returning

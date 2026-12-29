@@ -56,3 +56,17 @@ assessment to design for.
 - Passing tests did not mean a good page. Items 3 and 6 were only visible by looking.
 - Expected answers have to come from the data. An answer taken from the code proves nothing.
 - A second, independent tool finds what the first was not set up to see, as in item 8.
+
+
+## Full-stack continuation
+
+The follow-up required an HTTP API, a PostgreSQL register, a working CSV fallback and a public
+release. The first client-only pass left those service tasks open. The user approved the
+existing project for publication. The coding agent preserved local edits and the upstream history,
+tested against an independent CSV reader, and extended the existing engine and components.
+A hosted candidate revealed a real router failure. See [regression evidence](TEST_RESULTS.md)
+and [browser review](BROWSER_VERIFICATION.md).
+
+The repository's existing chat exports are unchanged. This entry records implementation choices.
+The owner still needs to export this session and any other outstanding original AI conversations,
+check them for personal data and credentials, and record the demonstration in their own words.

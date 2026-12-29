@@ -62,3 +62,19 @@ did not guide the build. It is private, so the link opens only for people the ow
 
 Two differences from the page: titles use weight 600, because Figma lists Geist only in fixed weights,
 where the page uses 650. Digits are not all the same width there, as they are on the page.
+
+## Full-stack review
+
+The original 17 screens and component library remain in the private design file. Five additional
+editable frames cover exact company number, tablet filtering, shared names at 320 px, service
+failure and offline recovery. They use real rows from the supplied fictional register.
+[Open the responsive frames](https://www.figma.com/design/EnEFu1Itgl8NyLLk9dwcqi?node-id=9-3117). The frames illustrate states, while the
+[actual browser captures](BROWSER_VERIFICATION.md) show the implemented layout.
+
+The CSS variables in src/index.css define the ink, accent, background, border, status and radius
+tokens. Keep the local variable font, an 8 px spacing rhythm with 4 px half steps and a 1072 px
+desktop content area. At 56 rem switch from a column grid to labelled facts. At 40 rem examples
+become two columns. At 22.5 rem sort gets a full row. The exact number stays selectable, the
+copy action has its own target, and status is written in full alongside colour.
+Use a visible outline for keyboard focus and reserve sticky-header space when navigating.
+Keep live counts, loading feedback, retry, the long-query limit and the name comparison hints.
