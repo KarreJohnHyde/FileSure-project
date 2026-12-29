@@ -14,5 +14,4 @@
 - Search text appears in shareable URLs and request logs. The demo contains fictional business data.
 - A reload or shared link restores the search, filters and sort, then opens the first page.
 - Without JavaScript the page only says that it needs it.
-- The API speed change in [performance](PERFORMANCE.md) has not been measured yet.
 - Keyboard and axe checks ran in Chromium. Real phones and screen readers require manual testing.

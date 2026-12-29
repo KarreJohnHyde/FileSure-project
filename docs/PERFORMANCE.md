@@ -43,19 +43,19 @@ Median 0.84 ms and 95th percentile 1.33 ms over 1,694 misspelt searches in Node.
 
 ## The public API
 
-Twenty calls each from India to the version live before this work.
+Twenty calls each from India, to the version before (`fe500a5`) and after this work (`2a05278`).
 
-| Request | Median | 95th percentile |
-| --- | ---: | ---: |
-| Health | 270 ms | 396 ms |
-| Filters | 248 ms | 285 ms |
-| Insights | 263 ms | 349 ms |
-| Search | 260 ms | 455 ms |
-| Browse | 256 ms | 273 ms |
-| One company | 253 ms | 303 ms |
+| Request | Before, median | After, median | Before, 95th percentile | After, 95th percentile |
+| --- | ---: | ---: | ---: | ---: |
+| Health | 270 ms | 39 ms | 396 ms | 69 ms |
+| Filters | 248 ms | 40 ms | 285 ms | 57 ms |
+| Insights | 263 ms | 42 ms | 349 ms | 100 ms |
+| Search | 260 ms | 46 ms | 455 ms | 74 ms |
+| Browse | 256 ms | 45 ms | 273 ms | 98 ms |
+| One company | 253 ms | 42 ms | 303 ms | 60 ms |
 
-Search itself takes about 1 ms, so almost all of this is distance. The functions ran in Washington DC.
-`vercel.json` now asks for Mumbai (`bom1`). **That change has not been measured**: it takes effect with the next release.
+Search itself takes about 1 ms, so almost all of the rest was distance. The functions ran in Washington DC.
+They now run in Mumbai (`bom1` in `vercel.json`).
 
 A server that has been idle starts first, which took 1 to 3 seconds locally.
 

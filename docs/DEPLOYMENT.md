@@ -54,4 +54,4 @@ assessment once. There is no automatic form submission.
 
 ## Verified release
 
-The release at https://filesure-project-kappa.vercel.app passed anonymous checks of the API and browser. The health and search functions were queried without Vercel authentication. See [release measurements](TEST_RESULTS.md).
+The release at https://filesure-project-kappa.vercel.app (commit `2a05278`, deployment `dpl_LhhNBQgdPhqG4yEzFn9jzfqSevQ7`, 29 December 2026) passed anonymous checks of the API and browser at 1280 and 390 px, as did https://filesure-company-search-pi.vercel.app. To go back, promote `dpl_HNtNCYqNHd9Ar8TJah3iGyvFfDad`. The health and search functions were queried without Vercel authentication. See [release measurements](TEST_RESULTS.md).
