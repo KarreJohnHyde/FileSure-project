@@ -2,6 +2,13 @@ node_modules
 dist
 playwright-report
 test-results
+api-test-results
 *.local
+.env
+.env.*
+!.env.example
+!.env.api
+.filesure-pg/
+.lighthouse/
 .vercel
 .DS_Store

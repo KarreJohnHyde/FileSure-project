@@ -15,12 +15,21 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "audit:data": "tsx scripts/audit-dataset.ts",
-    "evaluate": "tsx scripts/evaluate-search.ts"
+    "evaluate": "tsx scripts/evaluate-search.ts",
+    "db:seed": "tsx scripts/seed.ts",
+    "dev:api": "vite --mode api",
+    "build:api": "tsc -b && vite build --mode api",
+    "test:api": "playwright test -c playwright.api.config.ts",
+    "smoke": "tsx scripts/smoke.ts",
+    "check:release": "tsx scripts/check-release.ts",
+    "test:integration": "vitest run tests/api.test.ts"
   },
   "dependencies": {
+    "@electric-sql/pglite": "^0.6.4",
     "@fontsource-variable/geist": "^6.0.1",
     "lucide-react": "^1.96.0",
     "papaparse": "^5.7.2",
+    "postgres": "^4.4.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

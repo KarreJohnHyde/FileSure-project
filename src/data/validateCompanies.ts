@@ -1,6 +1,6 @@
 import Papa from 'papaparse'
-import { isCompanyNumber } from '../search/companyNumber'
-import { STATUSES, type Company, type Status } from '../search/types'
+import { isCompanyNumber } from '../search/companyNumber.js'
+import { STATUSES, type Company, type Status } from '../search/types.js'
 
 const COLUMNS = [
   'company_number',
