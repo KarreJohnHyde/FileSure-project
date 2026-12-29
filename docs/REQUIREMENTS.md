@@ -27,4 +27,4 @@ From FileSure's brief. "Unit" is `tests/`, "browser" is `e2e/search.spec.ts`.
 | At most one typo in a company number | Up to two, and letters typed for digits, such as O for 0 | No two numbers on the list are fewer than five edits apart, so two cannot point to the wrong one. It is still labelled "No exact match". |
 | Navy and blue, Inter | FileSure's purple and Geist | To fit filesure.in |
 | Pages of results | A "Show more" button | Nobody has to guess which page a company is on |
-| Figma frames first | Designed in the browser | [CLAUDE.md](../CLAUDE.md) says how a Figma design would be brought in |
+| Figma frames first | Designed in the browser, then drawn in Figma from the finished page | [What the file holds](DESIGN_SPEC.md#figma-file). [CLAUDE.md](../CLAUDE.md) says how a change made there comes back to the code |

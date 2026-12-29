@@ -17,7 +17,7 @@ assessment to design for.
 | --- | --- | --- |
 | Fuse.js for fuzzy search | Word-by-word correction | Measured side by side. Fuse.js returned results for 43 of 50 absent businesses in default settings; this returned none. |
 | Blue, Inter | Purple, navy, Geist | That is what filesure.in uses |
-| Figma file first | Designed in the browser, checked with screenshots | The deliverable is a page, and time went to testing it |
+| Figma file first | Designed in the browser, checked with screenshots. A Figma file was drawn from the finished page afterwards | The deliverable is a page, and time went to testing it |
 
 ## What the AI got wrong, how it showed, and the fix
 
