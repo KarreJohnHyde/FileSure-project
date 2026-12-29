@@ -87,3 +87,18 @@ for (const [width, height] of [
     await page.screenshot({ path: 'docs/screenshots/api-' + width + '.png' })
   })
 }
+
+test('changing a filter preserves keyboard position while loading and after results arrive', async ({
+  page,
+}) => {
+  await page.goto('/')
+  const state = page.locator('#state')
+  await state.focus()
+  await page.keyboard.press('ArrowDown')
+  await expect(state).toBeFocused()
+  await expect(page.locator('.summary')).toContainText(await state.inputValue())
+  await expect(page.locator('.company').first()).toBeVisible()
+  await expect(state).toBeFocused()
+  await page.keyboard.press('Tab')
+  await expect(page.locator('#status')).toBeFocused()
+})

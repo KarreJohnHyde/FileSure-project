@@ -32,7 +32,7 @@ the forwarded parameter, a conflicting value and duplicates.
 
 ## Local checks
 
-The API suite simulates a 503 and a slow earlier request. It checks recovery, result ordering,
+The API suite checks that keyboard focus survives a filter change. It simulates a 503 and a slow earlier request. It checks recovery, result ordering,
 details, filters, more results, former names, a misspelling, a near CIN and a 201-character query.
 The static keyboard checks cover focus restoration after paging, returning to search and the
 sticky search field. Copy permission denial shows a usable answer. The offline and server

@@ -51,7 +51,7 @@ export function App() {
               </button>
             </div>
           ) : apiEnabled ? (
-            <ApiDirectory key={JSON.stringify(params)} search={search} />
+            <ApiDirectory key={params.query} search={search} />
           ) : (
             <StaticDirectory search={search} />
           )}

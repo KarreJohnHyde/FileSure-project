@@ -4,6 +4,7 @@
 
 React reads the URL and sends a typed GET request. A change of query, status, state or sort cancels
 earlier work. A 100 ms delay on the first page avoids a network round trip for each keystroke.
+When filters change, the controls keep their focus as the old list is replaced by a loading state.
 Each later page appends at most 25 rows and focuses its first new name. Opening a row requests the
 exact company number and its related companies separately. React converts wire arrays back to sets
 and maps for the same highlighting and facet controls as the browser-only build.

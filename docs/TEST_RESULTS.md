@@ -8,11 +8,11 @@ Verified on Windows with Node 24.22.1 and Chromium. Local and public timings use
 | Import | Two imports, exact comparison of all seven fields and rejection of an invalid import |
 | Lint, types and builds | Passed. CSV fallback, API build and Vercel production build |
 | Vitest | 135 passed, including seven database and service tests |
-| Playwright | 52 static and 8 API checks passed |
+| Playwright | 52 static and 9 API checks passed |
 | Search | Median 0.76 ms, p95 1.12 ms across 1,694 misspelt inputs in Node |
 | Local HTTP | First request 1,120 ms, p95 5.03 ms for the next 24 browsing pages |
 | Public HTTP | First observed request 607 ms. Across 24 subsequent page requests p95 was 469 ms, including network time |
-| Public Lighthouse | Performance, accessibility, best practices and SEO each 100 on phone and desktop. Largest contentful paint 0.9 s and 0.3 s respectively. One lab run per profile. |
+| Public Lighthouse | Performance, accessibility, best practices and SEO each 100 on phone and desktop. Largest contentful paint 0.9 s and 0.3 s respectively. One lab run per profile before the final keyboard fix. |
 | Production dependencies | npm audit --omit=dev reported zero known vulnerabilities |
 
 See [browser verification](BROWSER_VERIFICATION.md), [the audit](DATASET_ANALYSIS.md), and
@@ -26,6 +26,13 @@ The hosted router repeated the CIN from the path as a query parameter. A valid d
 returned 400 on the first candidate. The new regression failed with 400 locally. The handler now
 accepts exactly one matching routing field and rejects conflicts and duplicates. The replacement
 candidate returned the expected record. The public browser check expanded details successfully.
+
+## Keyboard filtering
+
+On the first API release, changing State with Arrow Down replaced the select. Focus moved
+to the document body and Tab returned to State. A browser regression reproduced this.
+Keeping the filter controls mounted while replacing only the pending result content fixed
+the issue. The regression now checks focus during the request and after it, then Tab to Status.
 
 ## Search and keyboard regressions
 

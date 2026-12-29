@@ -10,10 +10,20 @@ type Search = ReturnType<typeof useSearchParams>
 
 export function ApiDirectory({ search }: { search: Search }) {
   const { params, update, goTo } = search
-  const [response, setResponse] = useState<SearchResponse>()
+  // Keep filter controls mounted while a new selection loads. Only the option
+  // counts may come from the previous response. Never show its companies.
+  const [loaded, setLoaded] = useState<{ params: Search['params']; response: SearchResponse }>()
+  const response = loaded?.response
+  const [current, setCurrent] = useState(params)
   const [page, setPage] = useState(1)
   const [failed, setFailed] = useState(false)
   const [attempt, setAttempt] = useState(0)
+
+  if (current !== params) {
+    setCurrent(params)
+    setPage(1)
+    setFailed(false)
+  }
 
   useEffect(() => {
     const request = new AbortController()
@@ -22,9 +32,13 @@ export function ApiDirectory({ search }: { search: Search }) {
         try {
           const next = await searchPage(params, page, request.signal)
           if (!request.signal.aborted) {
-            setResponse((previous) =>
-              previous && page > 1 ? { ...next, hits: [...previous.hits, ...next.hits] } : next,
-            )
+            setLoaded((previous) => ({
+              params,
+              response:
+                previous?.params === params && page > 1
+                  ? { ...next, hits: [...previous.response.hits, ...next.hits] }
+                  : next,
+            }))
           }
         } catch {
           if (!request.signal.aborted) setFailed(true)
@@ -43,7 +57,7 @@ export function ApiDirectory({ search }: { search: Search }) {
     setAttempt((n) => n + 1)
   }
 
-  if (!response && failed)
+  if (loaded?.params !== params && failed)
     return (
       <div role="alert">
         <FailedToLoad onRetry={retry} />
@@ -58,6 +72,7 @@ export function ApiDirectory({ search }: { search: Search }) {
       <SearchResults
         params={params}
         response={response}
+        pending={loaded?.params !== params}
         unreadableRows={0}
         onChange={update}
         onGoTo={goTo}
