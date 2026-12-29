@@ -60,8 +60,13 @@ try {
     }
     await page.locator('[data-row]').first().click()
     await page.locator('.anatomy').waitFor()
+    // On a phone the filters are in a drawer and take effect on Apply.
+    const drawer = page.getByRole('button', { name: /^Filters/ })
+    const phone = await drawer.isVisible()
+    if (phone) await drawer.click()
     await page.locator('#state').selectOption(first.state)
     await page.locator('#status').selectOption(first.status)
+    if (phone) await page.getByRole('button', { name: 'Apply filters' }).click()
     await page.reload()
     await page.locator('.company').filter({ hasText: first.name }).first().waitFor()
     assert.equal(await page.locator('#state').inputValue(), first.state)

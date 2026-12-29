@@ -1,3 +1,4 @@
+import { summarize } from '../src/data/insights.js'
 import { createSearchEngine } from '../src/search/searchEngine.js'
 import { createRelatedLookup } from '../src/search/related.js'
 import { isCompanyNumber } from '../src/search/companyNumber.js'
@@ -20,6 +21,7 @@ export function directory(companies: Company[]) {
   const statuses: string[] = [...new Set(companies.map((c) => c.status))].sort()
   const sorts = ['relevance', 'name', 'newest', 'oldest']
   return {
+    insights: summarize(companies),
     states,
     statuses,
     detail(cin: string) {

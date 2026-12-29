@@ -39,6 +39,7 @@ export function createHandler(getDatabase: () => Promise<Database>) {
       }
       if (searchParams.size) throw new InvalidInput()
       if (pathname === '/api/health') return send(200, { ok: true })
+      if (pathname === '/api/insights') return send(200, register.insights)
       if (pathname === '/api/filters')
         return send(200, { states: register.states, statuses: register.statuses })
       if (pathname.startsWith('/api/companies/')) {

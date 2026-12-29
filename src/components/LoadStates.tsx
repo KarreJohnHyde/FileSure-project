@@ -2,7 +2,7 @@ import { Message } from './Message'
 
 export function Loading() {
   return (
-    <div className="loading" role="status">
+    <div className="loading" role="status" aria-live="polite" aria-busy="true">
       <span className="visually-hidden">Loading companies</span>
       {Array.from({ length: 6 }, (_, i) => (
         <div key={i} className="loading__row" aria-hidden="true">

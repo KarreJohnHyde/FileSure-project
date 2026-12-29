@@ -1,3 +1,4 @@
+import { FilterControls } from './FilterControls'
 import type { SearchParams } from '../hooks/useSearchParams'
 import { STATUSES, type Facets } from '../search/types'
 import { formatCount } from '../utils/format'
@@ -26,7 +27,7 @@ function Filter({ id, label, anyLabel, value, options, counts, onChange }: Filte
   return (
     <div className="filter">
       <label htmlFor={id}>{label}</label>
-      <select id={id} value={value} data-active={value !== ''} onChange={(e) => onChange(e.target.value)}>
+      <select id={id} title={value || anyLabel} value={value} data-active={value !== ''} onChange={(e) => onChange(e.target.value)}>
         <option value="">{anyLabel}</option>
         {shown.map((option) => (
           <option key={option} value={option}>
@@ -41,11 +42,12 @@ function Filter({ id, label, anyLabel, value, options, counts, onChange }: Filte
 export function Filters({ params, facets, showClear, onChange }: FiltersProps) {
   const hasFilter = params.state !== '' || params.status !== ''
   return (
-    <div className="filters">
+    <FilterControls params={params} apply={onChange} canClear={showClear}>
+      {(params,onChange,mobile)=><>
       <Filter
         id="state"
         label="State"
-        anyLabel="Any state"
+        anyLabel="All states"
         value={params.state}
         options={[...facets.states.keys()].sort()}
         counts={facets.states}
@@ -54,7 +56,7 @@ export function Filters({ params, facets, showClear, onChange }: FiltersProps) {
       <Filter
         id="status"
         label="Status"
-        anyLabel="Any status"
+        anyLabel="All statuses"
         value={params.status}
         options={STATUSES.filter((s) => facets.statuses.has(s))}
         counts={facets.statuses}
@@ -73,11 +75,12 @@ export function Filters({ params, facets, showClear, onChange }: FiltersProps) {
           <option value="oldest">Oldest</option>
         </select>
       </div>
-      {hasFilter && showClear && (
+      {hasFilter && !mobile && showClear && (
         <button type="button" className="link-button" onClick={() => onChange({ state: '', status: '' })}>
           Clear filters
         </button>
       )}
-    </div>
+      </>}
+    </FilterControls>
   )
 }

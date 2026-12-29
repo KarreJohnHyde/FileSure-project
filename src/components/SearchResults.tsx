@@ -28,14 +28,7 @@ export function SearchResults(props: SearchResultsProps) {
 
   return (
     <>
-      {filtersUseful && (
-        <Filters params={params} facets={response.facets} showClear={hasHits} onChange={onChange} />
-      )}
-
-      {props.pending ? (
-        <Loading />
-      ) : (
-        <>
+      <div className="result-bar">
           <div role="status" className={hasHits ? undefined : 'visually-hidden'}>
             {hasHits ? (
               <h2 className="summary">{describeResults(response, params)}</h2>
@@ -43,6 +36,16 @@ export function SearchResults(props: SearchResultsProps) {
               describeResults(response, params)
             )}
           </div>
+      {filtersUseful && (
+        <Filters params={params} facets={response.facets} showClear={hasHits} onChange={onChange} />
+      )}
+
+      </div>
+      {props.pending ? (
+        <Loading />
+      ) : (
+        <>
+
           {hasHits && <ReadingNotes response={response} typed={params.query.trim()} />}
           {unreadableRows > 0 && (
             <p className="note note--warn">

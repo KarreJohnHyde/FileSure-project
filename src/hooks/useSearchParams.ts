@@ -56,18 +56,20 @@ export function useSearchParams() {
 
   const update = useCallback((change: Partial<SearchParams>) => {
     setParams((current) => {
+      if (Object.entries(change).every(([key,value])=>current[key as keyof SearchParams]===value))return current
       const next = { ...current, ...change }
       return { ...next, sort: normalizeSort(next.query, next.sort) }
     })
   }, [])
 
   const goTo = useCallback((target: Partial<SearchParams>) => {
-    window.history.pushState(null, '', toUrl(target))
+    const path=toUrl(target)
+    if(path!==location.search+location.hash && !(path===location.pathname && !location.search && !location.hash)) window.history.pushState(null, '', path)
     setParams({ ...EMPTY, ...target })
   }, [])
 
   useEffect(() => {
-    window.history.replaceState(null, '', toUrl(params))
+    window.history.replaceState(null, '', toUrl(params) + window.location.hash)
   }, [params])
 
   return { params, update, goTo }

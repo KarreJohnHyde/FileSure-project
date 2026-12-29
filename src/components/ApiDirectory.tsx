@@ -77,7 +77,7 @@ export function ApiDirectory({ search }: { search: Search }) {
         onChange={update}
         onGoTo={goTo}
         onMore={() => setPage(page + 1)}
-        fetching={response.hits.length < page * PAGE_SIZE && response.hits.length < (response.total ?? 0)}
+        fetching={failed || response.hits.length < page * PAGE_SIZE && response.hits.length < (response.total ?? 0)}
       />
       {failed && <FailedToLoad onRetry={retry} />}
     </>
