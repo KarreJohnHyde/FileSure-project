@@ -42,6 +42,7 @@ sent to any of the tools in the last table.
 ## Linked insights update
 
 - Figma returned the Starter tool limit when reading the design for this pass. The existing design link is historical. No new Figma frames were saved.
+- For the architecture diagram, Figma created one FigJam file and then refused the drawing because of the same monthly limit, so that file is empty. The diagram was drawn as [an SVG](diagrams/system-architecture.svg) and a Mermaid flowchart in [the architecture document](ARCHITECTURE.md) instead.
 - Spreadsheets extended the three existing template workbooks outside Git. A separate CSV read compared company identifiers, capital, dates, category totals and annual counts with the actual aggregation output.
 - GitHub Actions runs the existing npm gates, including the new tests. The CLI uses the linked Vercel project. No new schedule, external data feed or paid service is required.
 - Paid-up capital, dates and company identities use the supplied register. The financial views use no security quotes, projections or live account information.

@@ -1,5 +1,6 @@
 import { useEffect, useRef, type RefObject } from 'react'
 import { ChartColumn, CircleHelp, Menu, Search, X } from 'lucide-react'
+import { HowItWorks } from './HowItWorks'
 import { REPOSITORY } from './links'
 import { ThemeSwitch } from './Preferences'
 
@@ -141,6 +142,7 @@ export function TopBar({ insights, home, about }: TopBarProps) {
             A company search built as a take-home project for FileSure. All 600 companies are made up. Nothing here
             comes from the MCA or any other official register.
           </p>
+          <HowItWorks />
           <h3>Make sure it is the right company</h3>
           <p>
             Several companies can share a name. Compare the full 21-character company number (CIN). A number that is

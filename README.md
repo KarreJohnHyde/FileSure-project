@@ -62,9 +62,9 @@ npm run dev:api
 | `npm run db:seed` | Create or update the register and compare every field to the supplied CSV |
 | `npm run dev:api` | Run React and the API together with embedded PostgreSQL |
 | `npm run build:api` | Build the API-connected website for Vercel |
-| `npm run test:api` | 26 browser tests of the page and API together |
+| `npm run test:api` | 32 browser tests of the page and API together |
 | `npm run check:release` | After build:api, test the production client against the HTTP functions |
-| `npm run test:e2e` | 87 browser tests from 320 to 2560 px, light and dark, with accessibility checks |
+| `npm run test:e2e` | 93 browser tests from 320 to 2560 px, light and dark, with accessibility checks |
 | `npm run lint` | Code rules, including "the search engine may not use React" |
 | `npm run audit:data` | Checks the CSV and rewrites [docs/DATASET_ANALYSIS.md](docs/DATASET_ANALYSIS.md) |
 | `npm run evaluate` | Measures search quality and rewrites [docs/SEARCH_EVALUATION.md](docs/SEARCH_EVALUATION.md), about a minute |
@@ -76,6 +76,8 @@ Keep VITE_DIRECTORY unset for these commands. An API error always offers retry.
 
 ## How it works
 
+![How the browser, Vercel, the search service and the register connect](docs/diagrams/system-architecture.svg)
+
 The hosted page requests ranked results from [five Node endpoints](docs/API.md). Each reads a validated
 PostgreSQL snapshot. The static build runs the shared search code directly in the browser.
 
@@ -84,7 +86,7 @@ those words, and only then are companies ranked. That finds misspelt names witho
 companies that merely look similar.
 
 - [Requirements](docs/REQUIREMENTS.md): what FileSure asked for, and how each point is checked
-- [Architecture](docs/ARCHITECTURE.md): the parts, and one search traced from input to result
+- [Architecture](docs/ARCHITECTURE.md): the parts, a flowchart of one search, and a real example traced from input to result
 - [Decisions](docs/DECISIONS.md): what was chosen, and what was turned down
 - [Search quality](docs/SEARCH_EVALUATION.md) and [test results](docs/TEST_RESULTS.md)
 - [Known limits](docs/KNOWN_LIMITATIONS.md)

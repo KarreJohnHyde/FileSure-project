@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1470 650" width="1470" height="650" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="t">FileSure company search: how the parts connect</title>
+<desc id="d">The page in the browser loads its files from Vercel and sends each search to read-only API routes. They pass it to the search service, which reads 600 companies from a PostgreSQL register. The register is filled from companies.csv by an import that checks every row. GitHub tests every push and Vercel publishes the main branch.</desc>
+<defs><marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5540c4"/></marker></defs>
+<rect width="1470" height="650" rx="18" fill="#ffffff"/>
+<text x="40" y="48" font-size="26" font-weight="650" fill="#192044" text-anchor="start">FileSure company search: how the parts connect</text>
+<text x="40" y="74" font-size="15" font-weight="400" fill="#515973" text-anchor="start">Follow the arrows from the browser to the list of 600 made-up companies, and back.</text>
+<rect x="40" y="92" width="250" height="528" rx="14" fill="#f6f7fc" stroke="#d5d8e8"/>
+<text x="165" y="122" font-size="16" font-weight="600" fill="#5540c4" text-anchor="middle">Visitor</text>
+<rect x="390" y="92" width="270" height="528" rx="14" fill="#f6f7fc" stroke="#d5d8e8"/>
+<text x="525" y="122" font-size="16" font-weight="600" fill="#5540c4" text-anchor="middle">Vercel</text>
+<rect x="760" y="92" width="300" height="528" rx="14" fill="#f6f7fc" stroke="#d5d8e8"/>
+<text x="910" y="122" font-size="16" font-weight="600" fill="#5540c4" text-anchor="middle">Server functions, Mumbai</text>
+<rect x="1160" y="92" width="270" height="528" rx="14" fill="#f6f7fc" stroke="#d5d8e8"/>
+<text x="1295" y="122" font-size="16" font-weight="600" fill="#5540c4" text-anchor="middle">Data</text>
+<rect x="56" y="290" width="218" height="140" rx="10" fill="#f2f0ff" stroke="#5540c4" stroke-width="2"/>
+<text x="72" y="319" font-size="17" font-weight="600" fill="#192044" text-anchor="start">Page in the browser</text>
+<text x="72" y="344" font-size="15" font-weight="400" fill="#515973" text-anchor="start">React and TypeScript</text>
+<text x="72" y="365" font-size="15" font-weight="400" fill="#515973" text-anchor="start">Search kept in the web</text>
+<text x="72" y="386" font-size="15" font-weight="400" fill="#515973" text-anchor="start">address, so it can be shared</text>
+<text x="72" y="407" font-size="15" font-weight="400" fill="#515973" text-anchor="start">Cancels outdated requests</text>
+<rect x="406" y="142" width="238" height="92" rx="10" fill="#ffffff" stroke="#d5d8e8" stroke-width="1.5"/>
+<text x="422" y="171" font-size="17" font-weight="600" fill="#192044" text-anchor="start">Web page files</text>
+<text x="422" y="196" font-size="15" font-weight="400" fill="#515973" text-anchor="start">HTML, CSS and JavaScript,</text>
+<text x="422" y="217" font-size="15" font-weight="400" fill="#515973" text-anchor="start">built by Vite</text>
+<rect x="406" y="290" width="238" height="140" rx="10" fill="#ffffff" stroke="#d5d8e8" stroke-width="1.5"/>
+<text x="422" y="319" font-size="17" font-weight="600" fill="#192044" text-anchor="start">API routes</text>
+<text x="422" y="344" font-size="15" font-weight="400" fill="#515973" text-anchor="start">Search, one company,</text>
+<text x="422" y="365" font-size="15" font-weight="400" fill="#515973" text-anchor="start">filters, insights, health</text>
+<text x="422" y="386" font-size="15" font-weight="400" fill="#515973" text-anchor="start">They only read. Nothing</text>
+<text x="422" y="407" font-size="15" font-weight="400" fill="#515973" text-anchor="start">can be changed.</text>
+<rect x="406" y="500" width="238" height="98" rx="10" fill="#ffffff" stroke="#d5d8e8" stroke-width="1.5"/>
+<text x="422" y="529" font-size="17" font-weight="600" fill="#192044" text-anchor="start">GitHub repository</text>
+<text x="422" y="554" font-size="15" font-weight="400" fill="#515973" text-anchor="start">Tests run on every push.</text>
+<text x="422" y="575" font-size="15" font-weight="400" fill="#515973" text-anchor="start">main is published.</text>
+<rect x="776" y="142" width="268" height="282" rx="10" fill="#f2f0ff" stroke="#5540c4" stroke-width="2"/>
+<text x="792" y="171" font-size="17" font-weight="600" fill="#192044" text-anchor="start">Search service</text>
+<text x="792" y="196" font-size="15" font-weight="600" fill="#5540c4" text-anchor="start">1</text>
+<text x="810" y="196" font-size="15" font-weight="400" fill="#515973" text-anchor="start">Checks the input</text>
+<text x="792" y="217" font-size="15" font-weight="600" fill="#5540c4" text-anchor="start">2</text>
+<text x="810" y="217" font-size="15" font-weight="400" fill="#515973" text-anchor="start">Reads it as a number or a name</text>
+<text x="792" y="238" font-size="15" font-weight="600" fill="#5540c4" text-anchor="start">3</text>
+<text x="810" y="238" font-size="15" font-weight="400" fill="#515973" text-anchor="start">Corrects spelling against the</text>
+<text x="810" y="259" font-size="15" font-weight="400" fill="#515973" text-anchor="start">words used in the register</text>
+<text x="792" y="280" font-size="15" font-weight="600" fill="#5540c4" text-anchor="start">4</text>
+<text x="810" y="280" font-size="15" font-weight="400" fill="#515973" text-anchor="start">Scores all 600 companies</text>
+<text x="792" y="301" font-size="15" font-weight="600" fill="#5540c4" text-anchor="start">5</text>
+<text x="810" y="301" font-size="15" font-weight="400" fill="#515973" text-anchor="start">Applies the filters</text>
+<text x="792" y="322" font-size="15" font-weight="600" fill="#5540c4" text-anchor="start">6</text>
+<text x="810" y="322" font-size="15" font-weight="400" fill="#515973" text-anchor="start">Sorts, and sends 25 at a time</text>
+<text x="792" y="343" font-size="15" font-weight="400" fill="#515973" text-anchor="start"></text>
+<text x="792" y="364" font-size="15" font-weight="400" fill="#515973" text-anchor="start">Keeps the register in memory for</text>
+<text x="792" y="385" font-size="15" font-weight="400" fill="#515973" text-anchor="start">60 seconds, then reads it again.</text>
+<rect x="776" y="500" width="268" height="98" rx="10" fill="#ffffff" stroke="#d5d8e8" stroke-width="1.5"/>
+<text x="792" y="529" font-size="17" font-weight="600" fill="#192044" text-anchor="start">CSV import</text>
+<text x="792" y="554" font-size="15" font-weight="400" fill="#515973" text-anchor="start">Checks every row and stops</text>
+<text x="792" y="575" font-size="15" font-weight="400" fill="#515973" text-anchor="start">if one is wrong</text>
+<rect x="1176" y="290" width="238" height="140" rx="10" fill="#ffffff" stroke="#d5d8e8" stroke-width="1.5"/>
+<text x="1192" y="319" font-size="17" font-weight="600" fill="#192044" text-anchor="start">Company register</text>
+<text x="1192" y="344" font-size="15" font-weight="400" fill="#515973" text-anchor="start">PostgreSQL, 600 companies</text>
+<text x="1192" y="365" font-size="15" font-weight="400" fill="#515973" text-anchor="start">The company number is</text>
+<text x="1192" y="386" font-size="15" font-weight="400" fill="#515973" text-anchor="start">the key, never the name</text>
+<text x="1192" y="407" font-size="15" font-weight="400" fill="#515973" text-anchor="start">Runs inside the functions</text>
+<rect x="1176" y="500" width="238" height="98" rx="10" fill="#ffffff" stroke="#d5d8e8" stroke-width="1.5"/>
+<text x="1192" y="529" font-size="17" font-weight="600" fill="#192044" text-anchor="start">companies.csv</text>
+<text x="1192" y="554" font-size="15" font-weight="400" fill="#515973" text-anchor="start">FileSure’s list,</text>
+<text x="1192" y="575" font-size="15" font-weight="400" fill="#515973" text-anchor="start">never edited</text>
+<path d="M165 290 V188 H398" fill="none" stroke="#5540c4" stroke-width="2" marker-end="url(#tip)"/>
+<text x="227" y="178" font-size="14" font-weight="500" fill="#5540c4" text-anchor="middle">loads the page</text>
+<path d="M274 340 H398" fill="none" stroke="#5540c4" stroke-width="2" marker-end="url(#tip)"/>
+<text x="340" y="330" font-size="14" font-weight="500" fill="#5540c4" text-anchor="middle">search</text>
+<path d="M406 380 H282" fill="none" stroke="#5540c4" stroke-width="2" marker-end="url(#tip)"/>
+<text x="340" y="400" font-size="14" font-weight="500" fill="#5540c4" text-anchor="middle">results</text>
+<path d="M644 340 H768" fill="none" stroke="#5540c4" stroke-width="2" marker-end="url(#tip)"/>
+<text x="710" y="330" font-size="14" font-weight="500" fill="#5540c4" text-anchor="middle">passes on</text>
+<path d="M776 380 H652" fill="none" stroke="#5540c4" stroke-width="2" marker-end="url(#tip)"/>
+<text x="710" y="400" font-size="14" font-weight="500" fill="#5540c4" text-anchor="middle">answers</text>
+<path d="M1044 340 H1168" fill="none" stroke="#5540c4" stroke-width="2" marker-end="url(#tip)"/>
+<text x="1110" y="330" font-size="14" font-weight="500" fill="#5540c4" text-anchor="middle">asks for all</text>
+<path d="M1176 380 H1052" fill="none" stroke="#5540c4" stroke-width="2" marker-end="url(#tip)"/>
+<text x="1110" y="400" font-size="14" font-weight="500" fill="#5540c4" text-anchor="middle">600 rows</text>
+<path d="M525 500 V438" fill="none" stroke="#5540c4" stroke-width="2" marker-end="url(#tip)"/>
+<text x="537" y="474" font-size="14" font-weight="500" fill="#5540c4" text-anchor="start">publishes</text>
+<path d="M910 424 V492" fill="none" stroke="#5540c4" stroke-width="2" marker-end="url(#tip)"/>
+<text x="922" y="464" font-size="14" font-weight="500" fill="#5540c4" text-anchor="start">on first start</text>
+<path d="M1176 576 H1052" fill="none" stroke="#5540c4" stroke-width="2" marker-end="url(#tip)"/>
+<text x="1110" y="596" font-size="14" font-weight="500" fill="#5540c4" text-anchor="middle">every row</text>
+<path d="M1044 536 H1110 V462 H1295 V438" fill="none" stroke="#5540c4" stroke-width="2" marker-end="url(#tip)"/>
+<text x="1122" y="482" font-size="14" font-weight="500" fill="#5540c4" text-anchor="start">checked rows</text>
+</svg>

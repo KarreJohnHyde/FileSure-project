@@ -1,5 +1,32 @@
 # Architecture
 
+![The page in the browser sends a search to read-only API routes on Vercel. The search service in Mumbai reads 600 companies from a PostgreSQL register, which an import fills from companies.csv after checking every row.](diagrams/system-architecture.svg)
+
+The live page shows a shorter version under **About**. The drawing is an [SVG file](diagrams/system-architecture.svg), so it can be
+dropped into Figma or FigJam and edited there.
+
+## How one search is decided
+
+```mermaid
+flowchart TD
+    typed(["Someone types a search"]) --> kind{"What was typed?"}
+    kind -->|"Nothing"| all["List all 600 companies"]
+    kind -->|"Too long or too general"| explain["Say why, and what to type instead"]
+    kind -->|"A company number"| number["Look for the exact number, part of one, or one up to 2 characters off"]
+    kind -->|"A name"| words["Compare each word with the words in the register"]
+    words --> score["Score all 600 on current and former names"]
+    number --> found{"Any match?"}
+    score --> found
+    found -->|"No"| none["Say so, and suggest what to try"]
+    found -->|"Yes"| filters["Apply state, status, year and capital filters"]
+    all --> filters
+    filters --> left{"Any left?"}
+    left -->|"No"| hidden["Say the filters hide them, and which states have one"]
+    left -->|"Yes"| show(["Show them, how the search was read, and namesakes side by side"])
+```
+
+The section [One search, from input to result](#one-search-from-input-to-result) follows a real example through these steps.
+
 ## Request path
 
 React reads the URL and sends a typed GET request. A change of query, status, state or sort cancels

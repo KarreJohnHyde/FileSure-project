@@ -48,7 +48,7 @@ file. There is no Storybook; the page and `e2e/search.spec.ts` show every state.
 | --- | --- |
 | Search field | `SearchBox.tsx` |
 | Example chips | `Examples.tsx` (class `example`, reused for suggestions) |
-| Header, phone menu, About | `TopBar.tsx` |
+| Header, phone menu, About | `TopBar.tsx`, with `HowItWorks.tsx` for the diagram |
 | Dark switch, list and grid | `Preferences.tsx` |
 | State, Status, Sort, phone drawer | `FilterControls.tsx` and `Filters.tsx`, native `<select>` |
 | Cards for browsing | `Discover.tsx` |

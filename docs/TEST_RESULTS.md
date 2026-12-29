@@ -1,5 +1,10 @@
 # Test results
 
+## How it works, in About
+
+With the diagram added: lint and both builds passed, and so did 149 Vitest tests, 93 static Chromium tests, 32 HTTP browser tests and the
+embedded database release check. The numbers in the traced search are compared with the CSV and with the page.
+
 ## Coordinated insights
 
 The final working tree passed lint, typecheck, 149 Vitest tests, 87 static Chromium tests, 31 HTTP browser tests, both production builds and the embedded database release check. A chart focus issue, undersized actions and an off-by-one oversized paste count and competing focus and hover tooltips were found during development and fixed. Production-style checks at 1280 and 390 passed. The first HTTP search took 1,030 ms and the next 24 pages had a p95 of 7.07 ms in this local run. [Validation](ANALYTICS_VALIDATION.md)
