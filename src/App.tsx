@@ -1,4 +1,7 @@
 import { FileCheck2 } from 'lucide-react'
+import { ApiDirectory } from './components/ApiDirectory'
+import { apiEnabled } from './data/client'
+import { MAX_QUERY_LENGTH } from './search/parseQuery'
 import { useMemo } from 'react'
 import { Examples } from './components/Examples'
 import { FailedToLoad, Loading } from './components/LoadStates'
@@ -11,7 +14,6 @@ import { createRelatedLookup } from './search/related'
 import { createSearchEngine } from './search/searchEngine'
 
 export function App() {
-  const { state, retry } = useCompanies()
   const search = useSearchParams()
   const { params, update, goTo } = search
 
@@ -40,9 +42,19 @@ export function App() {
           <Examples onPick={(query) => goTo({ query })} />
         )}
         <section id="results" className="results" aria-label="Companies" tabIndex={-1}>
-          {state.status === 'loading' && <Loading />}
-          {state.status === 'failed' && <FailedToLoad onRetry={retry} />}
-          {state.status === 'ready' && <Directory data={state.data} search={search} />}
+          {apiEnabled && params.query.length > MAX_QUERY_LENGTH ? (
+            <div role="alert" className="message">
+              <h2>Shorten your search</h2>
+              <p>Enter up to {MAX_QUERY_LENGTH} characters.</p>
+              <button type="button" className="link-button" onClick={() => update({ query: '' })}>
+                Clear search
+              </button>
+            </div>
+          ) : apiEnabled ? (
+            <ApiDirectory key={JSON.stringify(params)} search={search} />
+          ) : (
+            <StaticDirectory search={search} />
+          )}
         </section>
       </main>
 
@@ -54,6 +66,13 @@ export function App() {
       </footer>
     </>
   )
+}
+
+function StaticDirectory({ search }: { search: ReturnType<typeof useSearchParams> }) {
+  const { state, retry } = useCompanies()
+  if (state.status === 'loading') return <Loading />
+  if (state.status === 'failed') return <FailedToLoad onRetry={retry} />
+  return <Directory data={state.data} search={search} />
 }
 
 interface DirectoryProps {

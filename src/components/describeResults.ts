@@ -4,7 +4,7 @@ import { formatCount } from '../utils/format'
 
 /** "2 active companies in Telangana match “Manthan Logistics”" */
 export function describeResults(response: SearchResponse, params: SearchParams): string {
-  const total = response.hits.length
+  const total = response.total ?? response.hits.length
   if (total === 0) return 'No companies to show'
 
   const typed = params.query.trim()

@@ -11,7 +11,9 @@ import { describeResults } from './describeResults'
 export interface SearchResultsProps {
   params: SearchParams
   response: SearchResponse
-  findRelated: (company: Company) => RelatedCompanies
+  onMore?: (() => void) | undefined
+  fetching?: boolean | undefined
+  findRelated?: ((company: Company) => RelatedCompanies) | undefined
   unreadableRows: number
   onChange: (change: Partial<SearchParams>) => void
   onGoTo: (target: Partial<SearchParams>) => void
@@ -45,6 +47,9 @@ export function SearchResults(props: SearchResultsProps) {
           // A new search starts from the top with everything closed.
           key={JSON.stringify(params)}
           hits={response.hits}
+          total={response.total ?? response.hits.length}
+          onMore={props.onMore}
+          fetching={props.fetching}
           grouped={params.sort === 'relevance'}
           filtered={params.state !== '' || params.status !== ''}
           findRelated={findRelated}

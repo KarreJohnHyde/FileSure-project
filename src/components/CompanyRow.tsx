@@ -5,13 +5,14 @@ import { toWords } from '../search/normalize'
 import type { RelatedCompanies } from '../search/related'
 import type { Company, SearchHit } from '../search/types'
 import { formatCapital, formatDate, plural } from '../utils/format'
+import { RemoteDetails } from './RemoteDetails'
 import { CompanyDetails } from './CompanyDetails'
 import { CompanyNumber } from './CompanyNumber'
 import { CopyButton } from './CopyButton'
 
 interface CompanyRowProps {
   hit: SearchHit
-  findRelated: (company: Company) => RelatedCompanies
+  findRelated?: ((company: Company) => RelatedCompanies) | undefined
   onGoTo: (target: Partial<SearchParams>) => void
 }
 
@@ -33,10 +34,10 @@ export function CompanyRow({ hit, findRelated, onGoTo }: CompanyRowProps) {
   const { company, matchedOn, matchedWords, group, numberDifferences } = hit
   const [open, setOpen] = useState(false)
   const id = useId()
-  const related = useMemo(() => findRelated(company), [findRelated, company])
+  const related = useMemo(() => findRelated?.(company), [findRelated, company])
 
   // Under "5 companies have this name" the reader already knows.
-  const namesakes = group === 'name' ? 0 : related.sameName.length
+  const namesakes = group === 'name' ? 0 : (hit.namesakes ?? related?.sameName.length ?? 0)
 
   return (
     <li className="company" data-open={open}>
@@ -90,7 +91,9 @@ export function CompanyRow({ hit, findRelated, onGoTo }: CompanyRowProps) {
       </dl>
       <ChevronDown className="company__chevron" aria-hidden="true" />
       <div id={`${id}-details`} className="company__details" hidden={!open}>
-        {open && <CompanyDetails company={company} related={related} onGoTo={onGoTo} />}
+        {open && (related
+          ? <CompanyDetails company={company} related={related} onGoTo={onGoTo} />
+          : <RemoteDetails cin={company.companyNumber} onGoTo={onGoTo} />)}
       </div>
     </li>
   )

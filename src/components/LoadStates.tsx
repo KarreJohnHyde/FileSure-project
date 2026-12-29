@@ -17,7 +17,11 @@ export function Loading() {
 export function FailedToLoad({ onRetry }: { onRetry: () => void }) {
   return (
     <Message title="The company list did not load">
-      <p>Check your internet connection, then try again.</p>
+      <p>
+        {navigator.onLine
+          ? 'The directory may be temporarily unavailable. Try again in a moment.'
+          : 'You are offline. Reconnect to the internet, then try again.'}
+      </p>
       <div className="message__actions">
         <button type="button" className="button" onClick={onRetry}>
           Try again

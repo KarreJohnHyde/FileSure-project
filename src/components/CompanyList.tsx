@@ -1,3 +1,4 @@
+import { PAGE_SIZE as PAGE } from '../data/contracts'
 import { useEffect, useState } from 'react'
 import type { SearchParams } from '../hooks/useSearchParams'
 import type { RelatedCompanies } from '../search/related'
@@ -7,13 +8,14 @@ import { formatCount, plural } from '../utils/format'
 import { CompanyRow } from './CompanyRow'
 import { focusRow, moveBetweenRows } from './rowFocus'
 
-const PAGE = 25
-
 interface CompanyListProps {
+  total: number
   hits: SearchHit[]
   grouped: boolean
   filtered: boolean
-  findRelated: (company: Company) => RelatedCompanies
+  onMore?: (() => void) | undefined
+  fetching?: boolean | undefined
+  findRelated?: ((company: Company) => RelatedCompanies) | undefined
   onGoTo: (target: Partial<SearchParams>) => void
 }
 
@@ -62,14 +64,25 @@ function takeFirst(sections: HitSection[], limit: number) {
   })
 }
 
-export function CompanyList({ hits, grouped, filtered, findRelated, onGoTo }: CompanyListProps) {
-  const [limit, setLimit] = useState(PAGE)
+export function CompanyList({
+  hits,
+  total,
+  onMore,
+  fetching,
+  grouped,
+  filtered,
+  findRelated,
+  onGoTo,
+}: CompanyListProps) {
+  const [localLimit, setLimit] = useState(PAGE)
+  const limit = onMore ? hits.length : localLimit
   const sections: HitSection[] = grouped ? groupHits(hits) : [{ group: 'listed', legalForm: null, hits }]
   const firstToCompare = sections.find((s) => s.group === 'name' && s.hits.length > 1)
-  const remaining = hits.length - limit
+  const remaining = total - limit
+  const partialPage = total > hits.length
 
   useEffect(() => {
-    if (limit > PAGE) focusRow(limit - PAGE)
+    if (limit > PAGE) focusRow(Math.floor((limit - 1) / PAGE) * PAGE)
   }, [limit])
 
   return (
@@ -82,7 +95,11 @@ export function CompanyList({ hits, grouped, filtered, findRelated, onGoTo }: Co
         <span>Status</span>
       </div>
       {takeFirst(sections, limit).map(({ section, rows }, i) => {
-        const heading = sectionHeading(section, { isFirst: i === 0, isOnly: sections.length === 1, filtered })
+        const heading = sectionHeading(section, {
+          isFirst: i === 0,
+          isOnly: sections.length === 1,
+          filtered: filtered || partialPage,
+        })
         return (
           <section key={`${section.group} ${section.legalForm}`} className="group">
             {heading && (
@@ -95,7 +112,12 @@ export function CompanyList({ hits, grouped, filtered, findRelated, onGoTo }: Co
             )}
             <ul className="companies">
               {rows.map((hit) => (
-                <CompanyRow key={hit.company.companyNumber} hit={hit} findRelated={findRelated} onGoTo={onGoTo} />
+                <CompanyRow
+                  key={hit.company.companyNumber}
+                  hit={hit}
+                  findRelated={findRelated}
+                  onGoTo={onGoTo}
+                />
               ))}
             </ul>
           </section>
@@ -104,10 +126,15 @@ export function CompanyList({ hits, grouped, filtered, findRelated, onGoTo }: Co
       {remaining > 0 && (
         <div className="more">
           <p>
-            Showing {formatCount(limit)} of {formatCount(hits.length)}
+            Showing {formatCount(limit)} of {formatCount(total)}
           </p>
-          <button type="button" className="button button--quiet" onClick={() => setLimit(limit + PAGE)}>
-            Show {Math.min(PAGE, remaining)} more
+          <button
+            type="button"
+            className="button button--quiet"
+            aria-disabled={fetching}
+            onClick={fetching ? undefined : (onMore ?? (() => setLimit(limit + PAGE)))}
+          >
+            {fetching ? 'Loading...' : `Show ${Math.min(PAGE, remaining)} more`}
           </button>
         </div>
       )}
