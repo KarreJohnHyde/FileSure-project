@@ -34,7 +34,7 @@ npm run dev
 | Command | What it does |
 | --- | --- |
 | `npm run build` | Type-checks and builds the page into `dist` |
-| `npm test` | 127 unit tests of the search and the data checks |
+| `npm test` | 128 unit tests of the search and the data checks |
 | `npm run test:e2e` | 49 browser tests at five screen sizes, with accessibility checks |
 | `npm run lint` | Code rules, including "the search engine may not use React" |
 | `npm run audit:data` | Checks the CSV and rewrites [docs/DATASET_ANALYSIS.md](docs/DATASET_ANALYSIS.md) |
@@ -51,6 +51,7 @@ The 600 names are built from about 40 different words. So each typed word is fir
 those words, and only then are companies ranked. That finds misspelt names without returning
 companies that merely look similar.
 
+- [Requirements](docs/REQUIREMENTS.md): what FileSure asked for, and how each point is checked
 - [Architecture](docs/ARCHITECTURE.md): the parts, and one search traced from input to result
 - [Decisions](docs/DECISIONS.md): what was chosen, and what was turned down
 - [Search quality](docs/SEARCH_EVALUATION.md) and [test results](docs/TEST_RESULTS.md)
