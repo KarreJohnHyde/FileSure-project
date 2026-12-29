@@ -17,7 +17,7 @@ assessment to design for.
 | --- | --- | --- |
 | Fuse.js for fuzzy search | Word-by-word correction | Measured side by side. Fuse.js returned results for 43 of 50 absent businesses in default settings; this returned none. |
 | Blue, Inter | Purple, navy, Geist | That is what filesure.in uses |
-| Figma file first | Designed in the browser, checked with screenshots | The deliverable is a page, and time went to testing it |
+| Figma file first | Designed in the browser, checked with screenshots. A Figma file was drawn from the finished page afterwards | The deliverable is a page, and time went to testing it |
 
 ## What the AI got wrong, how it showed, and the fix
 
@@ -46,6 +46,10 @@ assessment to design for.
 10. **The same heading twice.** While fixing item 9, a search with a state, such as "Manthan Logistics
    Rajasthan", turned out to show "6 companies have this name" two times. All 123 unit and 47 browser
    tests had passed with it. Both now have tests, written before the fix.
+11. **A preference nobody was told about.** When companies matched equally well, active ones came first.
+    Karre John Hyde's written rules said "no hidden preference for Active status". Checking the code
+    against those rules, line by line, found it. It had changed the order for 55 of the 132 shared names.
+    Those now run oldest first.
 
 ## What this showed
 

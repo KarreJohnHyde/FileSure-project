@@ -6,10 +6,10 @@ Run on 29 December 2026 on Windows with Node 24.22.1 and Chromium. The Lighthous
 | --- | --- |
 | Company list | 600 rows accepted, 0 rejected |
 | Types and code rules | No errors |
-| Unit tests | 127 of 127 passed |
+| Unit tests | 128 of 128 passed |
 | Browser tests | 52 of 52 passed, at 1440, 1280, 768, 390 and 320 px wide |
 | Accessibility (axe), six states at each of the five sizes | No violations |
-| Lighthouse, phone and laptop | 100 in performance, accessibility, best practices and SEO, on the local production build, before the last two changes to the search |
+| Lighthouse, phone and laptop | 100 in performance, accessibility, best practices and SEO, on the local production build, before the last three changes to the search |
 | Page weight | JavaScript 88 kB and CSS 5 kB, compressed; the list is 61 kB before compression |
 | Search time | Median 0.75 ms, 95th percentile 1.12 ms |
 

@@ -44,3 +44,21 @@ its look-alikes in the same columns. Copying gives the plain 21 characters.
 
 Works from the keyboard alone: `/` jumps to the search box, arrow keys move through results, Enter
 opens, Esc clears. Results are announced to screen readers. Motion is off for people who ask for that.
+
+## Figma file
+
+[FileSure company search](https://www.figma.com/design/EnEFu1Itgl8NyLLk9dwcqi) was made on 29 December 2026, after the page, by copying the page. It
+did not guide the build. It is private, so the link opens only for people the owner has invited.
+
+| Page | What is in it |
+| --- | --- |
+| Screens | 11 laptop screens at 1440 px and 6 phone screens at 390 px |
+| Components | Colours, text styles, 7 icons and 16 other parts, such as the search box, a company and the status labels |
+
+- Laptop: start, misspelt name, old name, near number, company open, filters only, hidden by filters, no match, too long, loading, list did not load.
+- Phone: start, shared name, near number, company open, hidden by filters, no match.
+- Everything is editable text and components. There are no pasted screenshots.
+- The 41 company rows on those screens were read back from the file and compared with the CSV. All match.
+
+Two differences from the page: titles use weight 600, because Figma lists Geist only in fixed weights,
+where the page uses 650. Digits are not all the same width there, as they are on the page.
