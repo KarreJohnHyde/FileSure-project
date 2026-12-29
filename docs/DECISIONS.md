@@ -9,7 +9,7 @@ in the deployed functions. The fixed CSV is small enough to load in one transact
 start time. An external database is appropriate when records must change between deployments.
 The server returns an error if that configured connection fails.
 
-** The whole list is 61 kB and a search takes about 2 ms. A server
+**Why the static build has no server.** The whole list is 61 kB and a search takes about 2 ms. A server
 or database would add cost, delay and something to break. It would be the wrong choice for the real
 register of millions of companies. There, the same word-by-word idea belongs in a search index on a server.
 
@@ -43,5 +43,14 @@ written rules ruled that out, and it was removed. Someone who wants only active 
 **FileSure's own look.** The first plan suggested blue and Inter. filesure.in uses purple, navy and
 Geist, and the task is to build something that could go live there tomorrow.
 
-**Left out on purpose:** sign-in, an AI model behind the search, charts, saved searches, and any
-company detail that is not in the CSV.
+**Charts live on their own page.** The first version had none. The redesign added Insights for people who
+want to see what the list holds. Search does not load it or depend on it, and every number is counted
+from the list.
+
+**Pages and Show more, both.** Next used to do the same as Show more. Previous and Next now turn pages, so
+a long list can be crossed quickly. Show more keeps what is already on screen, for comparing.
+
+**The theme follows the device** until the visitor chooses. That choice is kept in the browser only.
+
+**Left out on purpose:** sign-in, an AI model behind the search, saved searches, and any company detail
+that is not in the CSV.

@@ -209,6 +209,8 @@ main.wrap::before{display:none}
 .link-button{color:var(--purple-ink)}
 /* A quick answer never flashes these. */
 .loading,.summary--pending{animation:late var(--control) 160ms both}
+/* Holds the space the charts will fill, so the footer does not jump. */
+#insights>.loading{min-height:100vh}
 .loading__row span{background:var(--panel);animation:shimmer 1.4s ease-in-out infinite}
 .filter select{cursor:pointer}
 .filter select:active{box-shadow:0 0 0 3px var(--soft)}
@@ -393,10 +395,11 @@ button.chart-row:hover,button.chart-row:focus-visible{background:var(--panel)}
  .wordmark svg{width:31px;height:31px}
  .wrap{padding-inline:1.1rem}
  .art{height:26rem}
- .art:before{inset:0 -8vw auto 42%;height:10.9rem;opacity:.42;background-size:cover;background-position:center bottom;mask-image:linear-gradient(90deg,transparent,black 58%,transparent),linear-gradient(black 75%,transparent);mask-composite:intersect}
+ /* The drawing ends beside the heading: the line of text below it must stay readable. */
+ .art:before{inset:0 -8vw auto 42%;height:6.7rem;opacity:.5;background-size:cover;background-position:center 82%;mask-image:linear-gradient(90deg,transparent,black 58%,transparent),linear-gradient(black 62%,transparent);mask-composite:intersect}
  .intro{padding-block:1.75rem 1.3rem;max-width:100%}
  .intro h1{font-size:2.05rem;max-width:12ch}
- .intro p{font-size:.925rem;max-width:22rem;text-shadow:0 0 4px var(--hero);margin-top:.65rem}
+ .intro p{font-size:.925rem;max-width:22rem;margin-top:.65rem}
  .search__box{width:100%;padding:.33rem .375rem .33rem .85rem;gap:.38rem;border-radius:11px}
  .search input{font-size:1rem;min-height:44px;height:44px}
  .search input::placeholder{font-size:.93rem}

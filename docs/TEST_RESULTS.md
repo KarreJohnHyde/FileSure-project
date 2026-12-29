@@ -1,19 +1,23 @@
 # Test results
 
-Verified on Windows with Node 24.22.1 and Chromium. Local and public timings use different paths.
+Measured on 29 December 2026 on Windows with Node 24.22.1 and Chromium, on clean copies of this code.
+Local and public timings use different paths.
 
 | Check | Result |
 | --- | --- |
 | Dataset | 600 accepted, 0 rejected. SHA-256 `fad7d590ec092e0fd3c67a2cd499b39f7e7a84906cfc5357fde6277b1a572e09` |
 | Import | Two imports, exact comparison of all seven fields and rejection of an invalid import |
 | Lint, types and builds | Passed. CSV fallback, API build and Vercel production build |
-| Vitest | 135 passed, including seven database and service tests |
-| Playwright | 52 static and 9 API checks passed |
-| Search | Median 0.76 ms, p95 1.12 ms across 1,694 misspelt inputs in Node |
-| Local HTTP | First request 1,120 ms, p95 5.03 ms for the next 24 browsing pages |
-| Public HTTP | First observed request 607 ms. Across 24 subsequent page requests p95 was 469 ms, including network time |
-| Public Lighthouse | Performance, accessibility, best practices and SEO each 100 on phone and desktop. Largest contentful paint 0.9 s and 0.3 s respectively. One lab run per profile before the final keyboard fix. |
-| Production dependencies | npm audit --omit=dev reported zero known vulnerabilities |
+| Vitest | 141 passed, including the database and service tests |
+| Playwright | 86 without the API and 26 with it passed |
+| Release check | The Vercel build with the real HTTP functions passed at 1280 and 390 px |
+| Layout audit | No findings at ten sizes, light and dark, list and grid. [Details](UI_UX_AUDIT.md) |
+| Search | Median 0.84 ms, p95 1.33 ms across 1,694 misspelt inputs in Node |
+| Lighthouse, local production build | Accessibility, best practices and SEO 100 each, for the start page and Insights on phone and laptop |
+| Local HTTP | First request 2,630 ms, p95 12 ms for the next 24 browsing pages |
+| Page and public API speed | [Performance](PERFORMANCE.md) |
+| Public Lighthouse, first release | Performance, accessibility, best practices and SEO each 100. **This was before the redesign and has not been repeated on the public site** |
+| Production dependencies, first release | npm audit --omit=dev reported zero known vulnerabilities |
 
 See [browser verification](BROWSER_VERIFICATION.md), [the audit](DATASET_ANALYSIS.md), and
 [the evaluation](SEARCH_EVALUATION.md). Current and former names each reached 100% Hit@5

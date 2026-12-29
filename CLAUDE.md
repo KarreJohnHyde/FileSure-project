@@ -9,30 +9,35 @@ Why it looks the way it does: [docs/DESIGN_SPEC.md](docs/DESIGN_SPEC.md).
 
 ## 1. Tokens
 
-All tokens are CSS custom properties in `:root` at the top of `src/index.css`. There is no token
-file, no build step for tokens and no dark theme.
+All tokens are CSS custom properties. `src/index.css` sets the base. `src/experience.css` loads after it, wins
+where both set a token, and holds the dark theme in `:root[data-theme=dark]`. There is no token file and no
+build step for tokens. A new colour needs a light and a dark value.
 
 ```css
 :root {
-  --navy: #192839;        /* names, headings */
-  --text: #4b5563;        /* everything secondary */
-  --purple: #a860b9;      /* focus ring, active borders: never for text */
-  --purple-ink: #80468f;  /* the same purple, dark enough for text and buttons */
-  --purple-wash: #f8f2fa; /* the open company, hover */
-  --line: #dfe3e8;
+  /* The light values in use, from src/experience.css */
+  --navy: #192044;        /* names, headings */
+  --text: #515973;        /* everything secondary */
+  --purple: #6956dc;      /* active borders: never for small text */
+  --purple-ink: #5540c4;  /* links, selected text, the focus ring */
+  --purple-wash: #f2f0ff; /* the open company, hover, selected */
+  --accent: #5846d9;      /* the main button, with white text */
+  --paper: #fff;  --panel: #f6f7fc;  --hero: #f5f4ff;  --line: #e3e5f0;
+  --bar: #695bdb;         /* every chart bar */
   --active: #1b6e3c;      --active-wash: #e9f6ee; /* same pair for liquidation, strike, amalgamated */
-  --radius: 7px;          --radius-large: 14px;   /* controls; search box */
-  --columns: minmax(0, 1fr) 7.5rem 7rem 7.5rem 9.5rem 1.25rem;
+  --radius: 9px;          --radius-large: 14px;   /* controls; panels and cards */
+  --fast: 135ms;  --control: 180ms;  --reveal: 240ms;  --enter: 320ms;  /* docs/MOTION_SYSTEM.md */
 }
 ```
 
 | In Figma | Here |
 | --- | --- |
-| A colour | The nearest token above. Some shades are written in place, such as the input border `#b9c1cc` and the difference mark `#f6c667`. Search `src/index.css` for one before adding another. |
+| A colour | The nearest token above. A few shades are written in place, such as the difference mark. Search both stylesheets for one before adding another. |
 | Spacing | `rem`, in steps of 0.25rem where possible. There are no spacing tokens. 16 px in Figma is `1rem`. |
-| Type size | `rem`. Body 1rem, small 0.875rem, company name 1.0625rem, page title `clamp(2rem, 1.4rem + 2.6vw, 3rem)` |
-| Type weight | 400, 500, 600, 650 (titles), 700. Geist is a variable font, so 650 is real. |
-| Shadow | One, on the search box. Do not add others. |
+| Type size | `rem`. Body 1rem, small 0.875rem, page title `clamp(2.12rem, 3.8vw, 3.5rem)`, 2.05rem on a phone |
+| Type weight | 400, 500, 600, 660 (titles), 700. Geist is a variable font, so 660 is real. |
+| Shadow | `--elevation` on grid cards, plus the search box and dialogs. Do not add others. |
+| Movement | The four times above and `--ease`. Only `opacity` and `transform`. |
 
 ## 2. Components
 
@@ -43,13 +48,17 @@ file. There is no Storybook; the page and `e2e/search.spec.ts` show every state.
 | --- | --- |
 | Search field | `SearchBox.tsx` |
 | Example chips | `Examples.tsx` (class `example`, reused for suggestions) |
-| State, Status, Sort | `Filters.tsx`, native `<select>` |
+| Header, phone menu, About | `TopBar.tsx` |
+| Dark switch, list and grid | `Preferences.tsx` |
+| State, Status, Sort, phone drawer | `FilterControls.tsx` and `Filters.tsx`, native `<select>` |
+| Cards for browsing | `Discover.tsx` |
+| Insights, tabs and charts | `Insights.tsx`, loaded only when opened |
 | Result list and headings | `CompanyList.tsx` |
 | One company | `CompanyRow.tsx`, with `CompanyNumber.tsx` and `CopyButton.tsx` |
 | Opened company | `CompanyDetails.tsx` |
 | "Read as..." and "No exact match" notes | `ReadingNotes.tsx` |
 | No match, hidden by filters, too long | `NoResults.tsx` |
-| Any full message | `Message.tsx` |
+| Any full message, with its drawing | `Message.tsx`, `EmptyArt.tsx` |
 | Loading, failed to load | `LoadStates.tsx` |
 
 Components show what they are given. Matching and ranking belong in `src/search`, never here.
@@ -72,7 +81,9 @@ library. If Figma returns React with Tailwind classes, translate it to the class
 
 ## 4. Assets
 
-- `public/` holds only the CSV, `favicon.svg` and `robots.txt`. The page has no photos or videos.
+- `public/` holds the CSV, `favicon.svg`, `robots.txt`, `appearance.js` (sets the theme before the first paint) and
+  `skyline.webp`, the drawing in the header. Text over the drawing must keep its
+  contrast: `e2e/appearance.spec.ts` measures it.
 - Geist comes from `@fontsource-variable/geist`, imported in `src/main.tsx` and served from our own site.
 - Small decorative shapes are inline SVG in the CSS (the cross grid, the select arrow).
 - Vite adds a hash to built file names. Vercel serves them; there is no other CDN setting.
@@ -88,21 +99,21 @@ import { Search, X } from 'lucide-react'
 <Search className="search__icon" aria-hidden="true" />
 ```
 
-In use: `Search`, `X`, `Copy`, `Check`, `Link`, `ChevronDown`. Find the matching Lucide icon before
+In use, among others: `Search`, `X`, `Copy`, `Check`, `Link`, `ChevronDown`, `Sun`, `Moon`. Find the matching Lucide icon before
 exporting one from Figma. A button with only an icon also needs a `visually-hidden` label.
 
 ## 6. Styling
 
-- One global stylesheet, `src/index.css`, in page order with section comments.
+- Two global stylesheets: `src/index.css`, then `src/experience.css` for surfaces, movement, dark and small screens.
 - Class names are `block__part` and `block--variant`: `company__name`, `button--quiet`.
-- States are attributes, not extra classes: `data-open`, `data-active`, `data-status`.
-- Laptop first, then three breakpoints:
+- States are attributes, not extra classes: `data-open`, `data-active`, `data-status`, `aria-pressed`.
+- Laptop first, then these breakpoints:
 
 | Width | What changes |
 | --- | --- |
 | up to `56rem` | Columns become a stacked entry per company |
-| up to `40rem` | Phone spacing; the three menus share one row |
-| up to `22.5rem` | Menus go two to a row |
+| up to `44rem` | Phone header with a menu. The three menus move into a drawer |
+| up to `24rem` | Tighter spacing |
 
 ```css
 .status[data-status='Active'] { color: var(--active); background: var(--active-wash); }
@@ -117,7 +128,8 @@ src/search/                 the search engine: no React, no browser
 src/hooks/                  loading, and the search kept in the web address
 src/components/             what is on screen
 src/utils/format.ts         dates, rupees, counts
-tests/, e2e/                unit tests, browser tests
+server/, api/, db/          the register, the HTTP functions, the schema
+tests/, e2e/, integration/  unit tests, browser tests without and with the API
 scripts/                    data audit, search evaluation
 docs/                       why things are the way they are
 ```
@@ -129,14 +141,14 @@ docs/                       why things are the way they are
 - Search, menus and main buttons are at least 44 px tall, example chips 40. Nothing goes below 24 px, which
   the browser tests check. The focus ring stays visible.
 - Example companies in a design must be real rows from the CSV.
-- The "Demo list of made-up companies" label stays.
+- The page says the companies are made up: "600 made-up companies" and "Demo dataset" stay.
 
 ## Steps
 
 1. Read the frame's design context and its screenshot. Note which component each part maps to.
 2. Map colours and sizes to the tokens above. Ask before adding a token.
-3. Edit the component and its section of `src/index.css`.
-4. Compare with the Figma screenshot at 390 and 1280 px.
+3. Edit the component and its rules in `src/experience.css`, or `src/index.css` if they are only there.
+4. Compare with the Figma screenshot at 390 and 1280 px, in light and dark.
 5. Run the checks listed in `AGENTS.md`.
 
 The file is [FileSure company search](https://www.figma.com/design/EnEFu1Itgl8NyLLk9dwcqi). It was drawn from the finished page, so when the two

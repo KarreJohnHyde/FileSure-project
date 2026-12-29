@@ -12,7 +12,7 @@ From FileSure's brief. "Unit" is `tests/`, "browser" is `e2e/search.spec.ts`.
 | Filter by state and status | `src/search/filters.ts` | Unit: every state and status pair |
 | Clear when nothing matches, and what to try | `NoResults` | Browser: no match, and hidden by filters |
 | Clear on a first visit | `App`, `Examples` | Browser: 600 companies and working examples. No first-time user has been observed. |
-| Phone and laptop | `src/index.css` | Browser: six states at five widths, 320 to 1440 px, with accessibility checks |
+| Phone and laptop | `src/index.css`, `src/experience.css` | Browser: six states at five widths, 320 to 1440 px, with accessibility checks. [Audit](UI_UX_AUDIT.md) at ten sizes |
 | Empty, wrong or very long input | `src/search/parseQuery.ts`, `NoResults` | Browser: spaces, symbols, "Private Limited" alone, 9,999 characters, HTML |
 | Online, no sign-in | https://filesure-project-kappa.vercel.app | Opened from outside without an account |
 | Public code | This repository | Opened from outside without an account |
@@ -25,6 +25,6 @@ From FileSure's brief. "Unit" is `tests/`, "browser" is `e2e/search.spec.ts`.
 | --- | --- | --- |
 | Fuse.js finds candidates | Own word matching | Measured: fewer false matches. See [decisions](DECISIONS.md). |
 | At most one typo in a company number | Up to two, and letters typed for digits, such as O for 0 | No two numbers on the list are fewer than five edits apart, so two cannot point to the wrong one. It is still labelled "No exact match". |
-| Navy and blue, Inter | FileSure's purple and Geist | To fit filesure.in |
-| Pages of results | A "Show more" button | Nobody has to guess which page a company is on |
+| Navy and blue, Inter | Purple and Geist | To fit filesure.in |
+| Pages of results | Previous and Next, and a "Show more" button | Cross the list quickly, or keep companies on screen to compare |
 | Figma frames first | Designed in the browser, then drawn in Figma from the finished page | [What the file holds](DESIGN_SPEC.md#figma-file). [CLAUDE.md](../CLAUDE.md) says how a change made there comes back to the code |

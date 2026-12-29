@@ -141,3 +141,49 @@ test('dialogs fade out instead of vanishing', async ({ page }) => {
   expect(leaving.moving).toBeGreaterThan(0)
   await expect(dialog).toBeHidden()
 })
+
+/** The lowest contrast between a text colour and the pixels actually painted behind it. axe cannot see artwork. */
+async function contrastOverArt(page: Page, selector: string) {
+  const target = page.locator(selector)
+  const color = await target.evaluate((el) => getComputedStyle(el).color)
+  await target.evaluate((el) => el.setAttribute('style', 'color: transparent; width: fit-content'))
+  const png = (await target.screenshot({ animations: 'disabled' })).toString('base64')
+  await target.evaluate((el) => el.removeAttribute('style'))
+  return page.evaluate(
+    async ([data, ink]) => {
+      const image = new Image()
+      image.src = `data:image/png;base64,${data}`
+      await image.decode()
+      const canvas = document.createElement('canvas')
+      canvas.width = image.width
+      canvas.height = image.height
+      const context = canvas.getContext('2d')!
+      context.drawImage(image, 0, 0)
+      const light = (rgb: number[]) =>
+        rgb
+          .map((v) => (v / 255 <= 0.03928 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4))
+          .reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i]!, 0)
+      const text = light(ink!.match(/[\d.]+/g)!.slice(0, 3).map(Number))
+      const pixels = context.getImageData(0, 0, image.width, image.height).data
+      let lowest = 21
+      for (let i = 0; i < pixels.length; i += 4) {
+        const behind = light([pixels[i]!, pixels[i + 1]!, pixels[i + 2]!])
+        lowest = Math.min(lowest, (Math.max(text, behind) + 0.05) / (Math.min(text, behind) + 0.05))
+      }
+      return lowest
+    },
+    [png, color],
+  )
+}
+
+test.describe('text over the skyline', () => {
+  test.use({ contextOptions: { reducedMotion: 'reduce' } })
+  for (const theme of ['light', 'dark'])
+    test(`stays readable in the ${theme} theme at every width`, async ({ page }) => {
+      await open(page, '/', 'list', theme)
+      for (const width of [320, 390, 430, 600, 768, 1024, 1440]) {
+        await page.setViewportSize({ width, height: 900 })
+        expect(await contrastOverArt(page, '.intro p'), `${width} px`).toBeGreaterThanOrEqual(4.5)
+      }
+    })
+})

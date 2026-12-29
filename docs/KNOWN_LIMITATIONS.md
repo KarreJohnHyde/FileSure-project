@@ -9,9 +9,10 @@
 - **Scale.** The API ranks all 600 records in memory. Larger registers need database candidate retrieval.
 - **The list is a snapshot** of made-up companies and has no directors, addresses or filings.
 - Browsers and devices that were not tested are listed in [test results](TEST_RESULTS.md).
-
 - Each hosted instance rebuilds a read-only embedded PostgreSQL database from the immutable CSV. No
   hosted external database or write interface was configured. Cold starts can take seconds.
 - Search text appears in shareable URLs and request logs. The demo contains fictional business data.
-- Results page by offset. A reload restores search and filters, then opens the first page.
+- A reload or shared link restores the search, filters and sort, then opens the first page.
+- Without JavaScript the page only says that it needs it.
+- The API speed change in [performance](PERFORMANCE.md) has not been measured yet.
 - Keyboard and axe checks ran in Chromium. Real phones and screen readers require manual testing.

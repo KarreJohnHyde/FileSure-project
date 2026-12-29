@@ -5,7 +5,7 @@
 React reads the URL and sends a typed GET request. A change of query, status, state or sort cancels
 earlier work. A 100 ms delay on the first page avoids a network round trip for each keystroke.
 When filters change, the controls keep their focus as the old list is replaced by a loading state.
-Each later page appends at most 25 rows and focuses its first new name. Opening a row requests the
+Previous and Next replace the page. Show more appends at most 25 rows and focuses the first new name. Opening a row requests the
 exact company number and its related companies separately. React converts wire arrays back to sets
 and maps for the same highlighting and facet controls as the browser-only build.
 
@@ -58,6 +58,7 @@ React components    show the sections; make no search decisions
 | `src/search` | Everything about finding companies | No, enforced by the linter |
 | `src/hooks` | Loading state, and the search kept in the web address | Yes |
 | `src/components` | What people see | Yes |
+| `server`, `api` | The register, the directory service and the HTTP functions | No |
 | `scripts` | The dataset report and the search measurements | No |
 
 Because the engine is a plain function, the unit tests, the evaluation script and the page all use

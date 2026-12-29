@@ -9,6 +9,7 @@ The handler sets Cache-Control to no-store. A server index can be reused for 60 
 | /api/filters | states and statuses from the complete register |
 | /api/companies/search | A SearchPage as defined in [contracts](../src/data/contracts.ts) |
 | /api/companies/{cin} | An exact company and related companies, including namesakes and former-name links |
+| /api/insights | Counts for the charts, worked out from the complete register |
 
 ## Search
 
@@ -29,6 +30,23 @@ The total is the filtered count. Page and pageSize start at one. Pages equals th
 total divided by pageSize. An empty page has no hits. Ranking, filters and ordering apply
 before slicing. The response also carries spelling notes, suggestions and facet pairs.
 Changing one filter keeps the other filter active when counts are calculated.
+
+## Insights
+
+Every number is counted from the register when it is asked for. Pairs are `[label, count]`.
+
+| Field | Contents |
+| --- | --- |
+| total, states, statuses | Companies in all, and by state and status |
+| distinct, groups, shared | Different names, names used more than once, and the companies using them |
+| former | Companies with a former name |
+| years | Five-year periods of incorporation |
+| capital | Paid-up capital in equal steps of 1 crore |
+| median, medians | Median paid-up capital, overall and by status, in rupees |
+| sharing | How many names belong to one, two, three, four and five companies |
+| cross | `[state, status, count]` for every pair |
+
+Paid-up capital is not a market value.
 
 ## Failure responses
 

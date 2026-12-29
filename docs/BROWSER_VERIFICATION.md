@@ -1,19 +1,32 @@
 # Browser verification
 
-Chromium ran the connected UI against the local Node API and a seeded PGlite register.
-The screenshots below come from Playwright. The five initial states passed axe and
-horizontal overflow checks. The static suite additionally covers hidden filters, long input,
-similar names, no match and a mistyped number at each width.
+Captured in Chromium by Playwright on 29 December 2026 from this code, connected to the local API with the
+supplied 600 companies. Nothing in the pictures was edited.
 
-| Viewport | Review |
-| --- | --- |
-| [1440 x 900](screenshots/api-1440.png) | The header and result columns align. Filters remain beside sort. |
-| [1280 x 800](screenshots/api-1280.png) | Names and copy buttons remain separate keyboard targets. |
-| [768 x 1024](screenshots/api-768.png) | Results switch to cards with labels next to each value. |
-| [390 x 844](screenshots/api-390.png) | Two example buttons per row. Register numbers fit beside copy. |
-| [320 x 568](screenshots/api-320.png) | Sort takes a full row. The first result requires scrolling past the examples. |
+## Every state
 
-## Public production build
+| State | Laptop | Phone or tablet |
+| --- | --- | --- |
+| Start | [1440 px](screenshots/desktop-start.png) | [390 px](screenshots/phone-start.png), [768 px](screenshots/tablet-start.png) |
+| Misspelt name | [1440 px](screenshots/desktop-misspelt.png) | |
+| Former name | [1440 px](screenshots/desktop-former-name.png) | |
+| Shared name | [1440 px](screenshots/desktop-same-name.png) | [390 px](screenshots/phone-same-name.png) |
+| Near number | [1440 px](screenshots/desktop-near-number.png) | |
+| No match | [1440 px](screenshots/desktop-no-match.png) | [Hidden by a filter](screenshots/phone-hidden-by-filters.png) |
+| Company open | [1440 px](screenshots/desktop-open.png) | |
+| Filters | | [Phone drawer](screenshots/phone-filters.png) |
+| Dark | [1440 px](screenshots/desktop-dark.png) | |
+| Grid | [1440 px](screenshots/desktop-grid.png) | |
+| Insights | [Years](screenshots/desktop-insights-years.png), [states in dark](screenshots/desktop-insights-states.png) | [Shared names in dark](screenshots/phone-insights.png) |
+| List did not load | [1440 px](screenshots/desktop-error.png) | |
+
+The API suite also takes the start page each time it runs, at [1440](screenshots/api-1440.png),
+[1280](screenshots/api-1280.png), [768](screenshots/api-768.png), [390](screenshots/api-390.png) and
+[320 px](screenshots/api-320.png), after axe and overflow checks pass.
+
+## The first public release
+
+This section records the release before the redesign.
 
 The [desktop](screenshots/public-1280.png) and [phone](screenshots/public-390.png) captures
 show the same exact result, including the expanded CIN and alternative identities. Both were

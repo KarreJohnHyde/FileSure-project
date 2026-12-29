@@ -22,6 +22,13 @@ name or company number, even when the spelling is off.
 
 Every search has its own web address, so it can be shared, bookmarked and reached with Back.
 
+There is also a list and a grid, a dark theme that follows your device, and an
+[Insights page](https://filesure-project-kappa.vercel.app/#insights) that counts the list by status, state, year, capital and shared names.
+
+| Dark | Insights | Phone |
+| --- | --- | --- |
+| ![Start page in the dark theme](docs/screenshots/desktop-dark.png) | ![Companies by year of incorporation](docs/screenshots/desktop-insights-years.png) | ![Start page on a phone](docs/screenshots/phone-start.png) |
+
 ## Start here
 
 The [live site](https://filesure-project-kappa.vercel.app) uses a read-only PostgreSQL snapshot inside the Vercel functions.
@@ -45,9 +52,9 @@ npm run dev:api
 | `npm run db:seed` | Create or update the register and compare every field to the supplied CSV |
 | `npm run dev:api` | Run React and the API together with embedded PostgreSQL |
 | `npm run build:api` | Build the API-connected website for Vercel |
-| `npm run test:api` | Test the connected application at five viewport sizes |
+| `npm run test:api` | 26 browser tests of the page and API together |
 | `npm run check:release` | After build:api, test the production client against the HTTP functions |
-| `npm run test:e2e` | 52 browser tests at five screen sizes, with accessibility checks |
+| `npm run test:e2e` | 86 browser tests from 320 to 1440 px, light and dark, with accessibility checks |
 | `npm run lint` | Code rules, including "the search engine may not use React" |
 | `npm run audit:data` | Checks the CSV and rewrites [docs/DATASET_ANALYSIS.md](docs/DATASET_ANALYSIS.md) |
 | `npm run evaluate` | Measures search quality and rewrites [docs/SEARCH_EVALUATION.md](docs/SEARCH_EVALUATION.md), about a minute |
@@ -59,7 +66,7 @@ Keep VITE_DIRECTORY unset for these commands. An API error always offers retry.
 
 ## How it works
 
-The hosted page requests ranked results from four Node endpoints. Each reads a validated
+The hosted page requests ranked results from [five Node endpoints](docs/API.md). Each reads a validated
 PostgreSQL snapshot. The static build runs the shared search code directly in the browser.
 
 The 600 names are built from about 40 different words. So each typed word is first corrected against
@@ -71,5 +78,8 @@ companies that merely look similar.
 - [Decisions](docs/DECISIONS.md): what was chosen, and what was turned down
 - [Search quality](docs/SEARCH_EVALUATION.md) and [test results](docs/TEST_RESULTS.md)
 - [Known limits](docs/KNOWN_LIMITATIONS.md)
-- [Design](docs/DESIGN_SPEC.md)
+- [Design](docs/DESIGN_SPEC.md) and [motion](docs/MOTION_SYSTEM.md)
+- [Interface audit](docs/UI_UX_AUDIT.md), [every control](docs/INTERACTION_AUDIT.md) and [edge cases](docs/EDGE_CASES.md)
+- [Accessibility](docs/ACCESSIBILITY.md) and [performance](docs/PERFORMANCE.md)
+- [Tools and plugins used](docs/PLUGIN_INTEGRATION.md)
 - [Working with AI on this](docs/AI_STEERING.md), with the full chats in [ai-chats](ai-chats)

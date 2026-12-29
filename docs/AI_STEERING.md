@@ -67,6 +67,25 @@ tested against an independent CSV reader, and extended the existing engine and c
 A hosted candidate revealed a real router failure. See [regression evidence](TEST_RESULTS.md)
 and [browser review](BROWSER_VERIFICATION.md).
 
+## The interface audit
+
+After the redesign was live, Karre John Hyde asked for every control, state and animation to be checked.
+All of these are the assistant's own mistakes, or faults that earlier passing tests had missed.
+
+1. **All tests passed on a page with 160 layout findings.** The tests covered five sizes, in light mode, as a
+   list. Adding dark mode, the grid and five more sizes showed the rest. Those checks are now tests.
+2. **Text over the drawing was hard to read on phones.** axe and Lighthouse both passed it, since neither
+   judges text on a picture. Contrast measured from the painted pixels was as low as 1.6 to 1.
+3. **A link with a bad filter blamed the server.** The page treated "your request is wrong" and "the server
+   is down" as one failure. They are separate now.
+4. **The wrong half of a duplicate was kept.** While merging two dark-mode blocks the assistant kept the
+   second, but the first had been winning. Comparing 24 screenshots pixel by pixel showed 12 had changed.
+   With the first block's values, none did.
+5. **A new test measured the wrong area.** The contrast check failed on laptops because it included the empty
+   half of the paragraph's box. The test was corrected, then run against the old styles to prove it still fails there.
+
+Each fault, its fix and its test are in [the interface audit](UI_UX_AUDIT.md).
+
 The repository's existing chat exports are unchanged. This entry records implementation choices.
 The owner still needs to export this session and any other outstanding original AI conversations,
 check them for personal data and credentials, and record the demonstration in their own words.

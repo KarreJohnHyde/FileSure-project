@@ -23,7 +23,8 @@ The release check serves the API build and HTTP adapter on separate loopback por
 
 ## Vercel
 
-Use the existing filesure-project, Vite, npm ci, npm run build:api, and dist. The Vercel
+Use the existing filesure-project, Vite, npm ci, npm run build:api, and dist. The functions run in Mumbai
+(`regions` in `vercel.json`), close to the people the page is for. The Vercel
 configuration includes the schema, dataset and PostgreSQL runtime files. Its embedded mode
 serves the fixed assessment register. For a provider-hosted database, first follow
 [database setup](DATABASE.md) and set the server-side DATABASE_URL. An invalid connection
@@ -33,7 +34,8 @@ Prepare a candidate with `vercel deploy --prod --skip-domain`. Verify the candid
 search, details and filters through the authenticated Vercel CLI. Promote the verified deployment
 with `vercel promote <candidate-url>` and run the public smoke test without authentication.
 Record the deployment ID for rollback. The connected main branch can trigger another automatic
-build. The CI workflow checks both modes on push and pull request.
+build. Two Vercel projects, filesure-project and filesure-company-search, both publish from main, so a push
+updates both sites, before the CI workflow has finished. Check a candidate first. CI checks both modes on push and pull request.
 
 ## Fallback
 

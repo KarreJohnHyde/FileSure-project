@@ -47,3 +47,26 @@ test('capital is never called a market value', async ({ page }) => {
   await page.getByRole('tab', { name: 'Capital' }).click()
   await expect(page.getByRole('tabpanel')).toContainText('It is not a market value')
 })
+
+for (const width of [390, 1440])
+  test(`opening Insights directly does not make the page jump at ${width} px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 })
+    await page.addInitScript(() => {
+      Object.assign(window, { shift: 0 })
+      new PerformanceObserver((list) => {
+        for (const entry of list.getEntries() as (PerformanceEntry & { value: number })[])
+          Object.assign(window, { shift: (window as unknown as { shift: number }).shift + entry.value })
+      }).observe({ type: 'layout-shift', buffered: true })
+    })
+    // Slow the list down, so the loading state is what the reader sees first.
+    await page.route('**/companies.csv', async (route) => {
+      await new Promise((done) => setTimeout(done, 400))
+      await route.continue()
+    })
+    await page.goto('about:blank')
+    await page.goto('/#insights')
+    await expect(page.getByRole('tablist')).toBeVisible()
+    await page.waitForTimeout(500)
+    // 0.1 is the limit for "good". Leave room for a slower machine.
+    expect(await page.evaluate(() => (window as unknown as { shift: number }).shift)).toBeLessThan(0.05)
+  })
