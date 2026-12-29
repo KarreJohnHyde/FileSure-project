@@ -1,4 +1,5 @@
-import { summarize } from '../src/data/insights.js'
+import { explore } from '../src/data/explore.js'
+import { rangeKeys, rangeError, readBounds } from '../src/search/ranges.js'
 import { createSearchEngine } from '../src/search/searchEngine.js'
 import { createRelatedLookup } from '../src/search/related.js'
 import { isCompanyNumber } from '../src/search/companyNumber.js'
@@ -20,8 +21,34 @@ export function directory(companies: Company[]) {
   const states = [...new Set(companies.map((c) => c.state))].sort()
   const statuses: string[] = [...new Set(companies.map((c) => c.status))].sort()
   const sorts = ['relevance', 'name', 'newest', 'oldest']
+  function parse(input: URLSearchParams, paging: boolean) {
+    const allowed = ['q', 'state', 'status', 'sort', ...rangeKeys, ...(paging ? ['page', 'pageSize'] : [])]
+    for (const key of input.keys()) {
+      if (!allowed.includes(key) || input.getAll(key).length !== 1) throw new InvalidInput()
+    }
+    const query = input.get('q') ?? ''
+    const state = input.get('state') ?? ''
+    const status = input.get('status') ?? ''
+    const sort = input.get('sort') ?? 'relevance'
+
+    const limits = readBounds(input)
+    if (
+      rangeError(limits) ||
+      query.length > MAX_QUERY_LENGTH ||
+      (state && !states.includes(state)) ||
+      (status && !statuses.includes(status)) ||
+      !sorts.includes(sort)
+    )
+      throw new InvalidInput()
+
+    return { query, state, status, sort: sort as SortOrder, ...limits }
+  }
+  const overview = explore(companies, engine, { query: '' })
   return {
-    insights: summarize(companies),
+    insights: overview,
+    analyze(input: URLSearchParams) {
+      return input.size ? explore(companies, engine, parse(input, false)) : overview
+    },
     states,
     statuses,
     detail(cin: string) {
@@ -30,24 +57,10 @@ export function directory(companies: Company[]) {
       return company && { company, related: related(company) }
     },
     search(input: URLSearchParams): SearchPage {
-      const allowed = ['q', 'state', 'status', 'sort', 'page', 'pageSize']
-      for (const key of input.keys()) {
-        if (!allowed.includes(key) || input.getAll(key).length !== 1) throw new InvalidInput()
-      }
-      const query = input.get('q') ?? ''
-      const state = input.get('state') ?? ''
-      const status = input.get('status') ?? ''
-      const sort = input.get('sort') ?? 'relevance'
+      const params = parse(input, true)
       const page = positive(input.get('page') ?? '1', companies.length)
       const pageSize = positive(input.get('pageSize') ?? String(PAGE_SIZE), 100)
-      if (
-        query.length > MAX_QUERY_LENGTH ||
-        (state && !states.includes(state)) ||
-        (status && !statuses.includes(status)) ||
-        !sorts.includes(sort)
-      )
-        throw new InvalidInput()
-      const result = engine.search({ query, state, status, sort: sort as SortOrder })
+      const result = engine.search(params)
       const total = result.hits.length
       const start = (page - 1) * pageSize
       return {

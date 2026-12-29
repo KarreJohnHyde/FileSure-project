@@ -32,6 +32,7 @@ export function createHandler(getDatabase: () => Promise<Database>) {
       const { pathname, searchParams } = new URL(req.url ?? '/', 'http://localhost')
       const register = await load()
       if (pathname === '/api/companies/search') return send(200, register.search(searchParams))
+      if (pathname === '/api/insights') return send(200, register.analyze(searchParams))
       // Vercel also forwards [cin] as a query field. Never let it override the URL path.
       const cin = searchParams.get('cin')
       if (cin && searchParams.size === 1 && pathname === '/api/companies/' + cin) {
@@ -39,7 +40,6 @@ export function createHandler(getDatabase: () => Promise<Database>) {
       }
       if (searchParams.size) throw new InvalidInput()
       if (pathname === '/api/health') return send(200, { ok: true })
-      if (pathname === '/api/insights') return send(200, register.insights)
       if (pathname === '/api/filters')
         return send(200, { states: register.states, statuses: register.statuses })
       if (pathname.startsWith('/api/companies/')) {

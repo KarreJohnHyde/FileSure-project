@@ -128,9 +128,9 @@ export function createSearchEngine(companies: readonly Company[]): SearchEngine 
   }
 
   return {
-    search({ query, state, status, sort = 'relevance' }) {
+    search({ query, state, status, sort = 'relevance', ...ranges }) {
       const found = find(query)
-      const filters = { state, status }
+      const filters = { state, status, ...ranges }
       const hits = found.hits.filter((h) => passes(h.company, filters))
       if (sort !== 'relevance') hits.sort((a, b) => SORTS[sort](a.company, b.company))
       const hidden = hits.length === 0 && found.hits.length > 0

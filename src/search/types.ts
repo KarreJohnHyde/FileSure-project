@@ -1,3 +1,4 @@
+import type { Bounds } from './ranges.js'
 export const STATUSES = ['Active', 'Under Liquidation', 'Strike Off', 'Amalgamated'] as const
 export type Status = (typeof STATUSES)[number]
 
@@ -15,7 +16,7 @@ export interface Company {
 
 export type SortOrder = 'relevance' | 'name' | 'newest' | 'oldest'
 
-export interface SearchRequest {
+export interface SearchRequest extends Bounds {
   query: string
   state?: string | undefined
   status?: string | undefined
