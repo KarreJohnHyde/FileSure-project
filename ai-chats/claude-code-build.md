@@ -3,7 +3,7 @@
 Copied by a script from the Claude Code session log, in order. Nothing was summarised or reworded.
 
 - **You typed** and **Claude replied** are complete and unchanged.
-- Tool calls are shown as one line each. Their output and Claude's private reasoning are left out.
+- Tool calls are shown as one line each. Their output and Claude's private reasoning are left out, and so are a few short progress notes that the app stored as reasoning.
 - **Automatic check** messages were sent by the environment, not typed by a person.
 
 
@@ -9636,3 +9636,119 @@ My test called the helper wrongly, so that failure proves nothing yet. I'm corre
 > Tool: `Read` - /home/user/FileSure-project/docs/screenshots/phone-same-name.png
 
 > Tool: `Bash` - Run all tests on the finished version and refresh the chat export
+
+Everything passes and both screens look right. Committing in your name and pushing to `main`, which also updates the live page.
+
+> Tool: `Bash` - Commit in the user's name, push, and wait briefly for Vercel
+
+> Tool: `Firecrawl: firecrawl_scrape` - https://filesure-project-kappa.vercel.app/?q=Kaveriya+Trading+Pvt+Ltd
+
+> Tool: `Bash` - Read GitHub's own test results
+
+> Tool: `WrapUp`
+
+**Your app already covered almost everything in this prompt, so I kept it and closed the gaps instead of rebuilding it.** The changes are on GitHub in your name and on the live page: https://filesure-project-kappa.vercel.app
+
+## What changed
+1. **A hidden preference is gone.** Your prompt says "no hidden preference for Active status", and my code broke that rule. When companies tied, active ones came first and the page never said so. This had changed the order for 55 of the 132 shared names. They now run oldest first; search `Kaveriya Trading Pvt Ltd` to see it.
+2. **Figma rules:** [CLAUDE.md](https://github.com/KarreJohnHyde/FileSure-project/blob/main/CLAUDE.md) covers all seven topics you listed: tokens, components, frameworks, assets, icons, styling and structure.
+3. **Requirements checklist:** [REQUIREMENTS.md](https://github.com/KarreJohnHyde/FileSure-project/blob/main/docs/REQUIREMENTS.md) shows where each FileSure requirement is met and how it's checked.
+
+All 128 unit tests and 49 browser tests pass, and GitHub's own checks passed too. Search accuracy didn't change.
+
+## Where it still differs from your prompt
+- **Company numbers:** up to two typos are allowed, not one. No two numbers on the list are close enough to be confused, and the page still says "No exact match".
+- **Search and look:** it uses its own matching instead of Fuse.js, and FileSure's purple instead of navy and blue.
+- **Data audit:** the report is a readable document only, with no separate machine-readable file.
+- **Figma:** there's no Figma file yet. Your account has two teams, so I need you to choose one. FileSure doesn't ask for a Figma file, and it would be a copy of the finished page.
+
+I left out the Floot and Vercel commands at the top of your message, because Floot would have started a second app.
+
+## What's left
+It's about 11:55 am in India, so you have 12 hours. You still need to **record the video** and **submit the form**. The hidden preference is a good "what the AI got wrong" story, because your own written rule exposed it. The copy in `D:\FileSure\app` is now out of date, so record using the live page.
+
+Should I make the Figma file in "K. John hyde's team", or skip it and go to your video?
+
+
+---
+
+## You typed
+
+_2026-12-29 06:25 UTC_
+
+Make the Figma file
+
+
+---
+
+## Claude replied
+
+_2026-12-29 06:25 UTC_
+
+I'll make it in K. John hyde's team as a private draft, built from the real page's colours, sizes and company records. First I'm loading Figma's own rules for writing to a file.
+
+> Tool: `Skill` - Figma:figma-use
+
+> Tool: `Figma: create_new_file`
+
+> Tool: `Bash` - Measure the real page's sizes and positions, and read the icon shapes
+
+> Tool: `Figma: create_session` - Record an existing, live company search page in Figma: colour and size variables, text styles, reusable components, and editable laptop and phone screens built 
+
+> Tool: `Skill` - Figma:figma-generate-library
+
+> Tool: `Skill` - Figma:figma-generate-design
+
+The file is created and private. Next I'm checking that Figma has the Geist font, and copying what the real page shows in each state, so nothing in the design is invented.
+
+> Tool: `Figma: use_figma` - Read-only: list pages and check which Geist font styles are available
+
+> Tool: `Bash` - Copy the exact text the page shows in each state
+
+Geist is available, so the design can use the page's real font. My script waited for a company list on a state that has none ("no match"); fixing that and running the states at the same time.
+
+> Tool: `Bash` - Copy the exact text the page shows in each state
+
+I have the exact text for every state, and the font. Now building the foundations and reusable parts in Figma: colours named after the code's own variables, text styles, icons, and components.
+
+> Tool: `Figma: use_figma` - Create colour and radius variables, text styles, the search box shadow, icons and the reusable components of the company search page
+
+That worked first time: 24 variables, 20 text styles and 22 components. Checking how they look before building the screens.
+
+> Tool: `Figma: use_figma` - Read-only: look at the components and the colour and type board
+
+> Tool: `Figma: use_figma` - Fix the focus ring, row heights and type labels, then build 11 laptop and 6 phone screens from the components with real company rows
+
+All 17 screens are built, and the heights match the real page closely (the shared-name phone screen is 1,823 px against 1,822 on the live page). Now I'm looking at them.
+
+> Tool: `Figma: use_figma` - Correct one name where only the word India is lighter, then look at the screens
+
+> Tool: `ToolSearch` - select:mcp__Figma__use_figma
+
+> Tool: `Figma: use_figma` - Line the look-alike rows up with the column headings, check positions and fonts, then look at the phone screens and the opened company
+
+> Tool: `Figma: use_figma` - Read-only: list every company shown so it can be checked against the CSV, and look at the remaining screens
+
+The remaining screens are right. Now I'll check all the company rows against the CSV with a script, and find the docs that still say there's no Figma file.
+
+> Tool: `Bash` - Check every company in the Figma file against the CSV and find docs that mention Figma
+
+All 41 company rows in the Figma file, covering 25 different companies, match the CSV. Now the docs: I'll record what the file is and be clear that it was drawn from the finished page, not before it.
+
+> Tool: `Bash` - Record the Figma file in the docs, then run lint, unit tests and the build
+
+> Tool: `Firecrawl: firecrawl_scrape` - https://www.figma.com/design/EnEFu1Itgl8NyLLk9dwcqi
+
+> Tool: `Bash` - Commit the docs in the user's name, refresh the chat export and check it for private text
+
+The export seems to skip two of my messages from the Figma work ("Those five match…" and "The phone screens match too…"). It has to be complete, so I'm checking that before I push.
+
+> Tool: `Bash` - Compare every one of my messages in the session log with the exported chat
+
+> Tool: `Bash` - Find where those two messages are kept in the session log
+
+> Tool: `Bash` - Read what the export's opening note says is left out
+
+It already says reasoning is left out. I'll add that this includes a few progress notes, then push.
+
+> Tool: `Bash` - Commit the refreshed chat, push to main, and read the deployment and test results
