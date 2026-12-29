@@ -164,7 +164,7 @@ test('shows more companies on request', async ({ page }) => {
   await page.goto('/')
   await page.getByRole('button', { name: 'Show 25 more' }).click()
   await expect(rows(page)).toHaveCount(50)
-  await expect(page.getByText('Showing 50 of 600')).toBeVisible()
+  await expect(page.getByText('Showing 1–50 of 600')).toBeVisible()
 })
 
 test('rows do not show in the gap above the search box while scrolling', async ({ page }) => {

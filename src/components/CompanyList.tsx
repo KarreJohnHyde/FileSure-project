@@ -2,7 +2,7 @@ import { useContext } from 'react'
 import { LayoutContext } from './Preferences'
 import {ArrowLeft,ArrowRight} from 'lucide-react'
 import { PAGE_SIZE as PAGE } from '../data/contracts'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { SearchParams } from '../hooks/useSearchParams'
 import type { RelatedCompanies } from '../search/related'
 import { groupHits, type HitSection } from '../search/groupHits'
@@ -16,8 +16,9 @@ interface CompanyListProps {
   hits: SearchHit[]
   grouped: boolean
   filtered: boolean
+  /** Asks for the next page when it is not loaded yet, or asks again after a failure */
   onMore?: (() => void) | undefined
-  fetching?: boolean | undefined
+  moreFailed?: boolean | undefined
   findRelated?: ((company: Company) => RelatedCompanies) | undefined
   onGoTo: (target: Partial<SearchParams>) => void
 }
@@ -57,12 +58,17 @@ function sectionHeading(section: HitSection, { isFirst, isOnly, filtered }: Sect
   }
 }
 
-/** The first `limit` companies, still in their sections. Headings keep counting the whole section. */
-function takeFirst(sections: HitSection[], limit: number) {
-  let taken = 0
+interface Range {
+  from: number
+  to: number
+}
+
+/** The companies in the range, still in their sections. Headings keep counting the whole section. */
+function takeRange(sections: HitSection[], { from, to }: Range) {
+  let start = 0
   return sections.flatMap((section) => {
-    const rows = section.hits.slice(0, Math.max(0, limit - taken))
-    taken += section.hits.length
+    const rows = section.hits.slice(Math.max(0, from - start), Math.max(0, to - start))
+    start += section.hits.length
     return rows.length > 0 ? [{ section, rows }] : []
   })
 }
@@ -71,31 +77,47 @@ export function CompanyList({
   hits,
   total,
   onMore,
-  fetching,
+  moreFailed = false,
   grouped,
   filtered,
   findRelated,
   onGoTo,
 }: CompanyListProps) {
-  const [localLimit, setLimit] = useState(PAGE)
-  const {layout}=useContext(LayoutContext)
-  const [previousLimit,showPrevious]=useState<number>()
-  const limit = onMore ? hits.length : localLimit
+  const { layout } = useContext(LayoutContext)
+  const [range, setRange] = useState<Range>({ from: 0, to: PAGE })
+  // Asked for, but not loaded yet. The current companies stay until it arrives.
+  const [wanted, setWanted] = useState<Range>()
+  const focusAt = useRef<number>(null)
+
+  if (wanted && hits.length >= Math.min(wanted.to, total)) {
+    setRange(wanted)
+    setWanted(undefined)
+  }
+
+  function show(next: Range, focus: number) {
+    focusAt.current = focus
+    if (hits.length >= Math.min(next.to, total)) {
+      setWanted(undefined)
+      setRange(next)
+    } else {
+      setWanted(next)
+      onMore?.()
+    }
+  }
+
+  // The button that was pressed may be gone, so the first new company takes the keyboard.
+  useEffect(() => {
+    if (focusAt.current === null) return
+    focusRow(focusAt.current)
+    focusAt.current = null
+  }, [range])
+
   const sections: HitSection[] = grouped ? groupHits(hits) : [{ group: 'listed', legalForm: null, hits }]
   const firstToCompare = sections.find((s) => s.group === 'name' && s.hits.length > 1)
-  const currentEnd=previousLimit ?? limit
-  const pageLeft = total-currentEnd
-  const showNext=()=>{
-    if(fetching)return
-    if(currentEnd<limit) showPrevious(currentEnd+PAGE < limit ? currentEnd+PAGE : undefined)
-    else if(onMore) onMore()
-    else setLimit(limit+PAGE)
-  }
-  const partialPage = total>currentEnd
-
-  useEffect(()=>{
-    if(currentEnd>PAGE) focusRow(Math.floor((currentEnd-1)/PAGE)*PAGE)
-  },[currentEnd])
+  const { from, to } = range
+  const left = total - to
+  const loading = wanted !== undefined && !moreFailed
+  const partialPage = left > 0 || from > 0
 
   return (
     <div className="directory" data-layout={layout} onKeyDown={moveBetweenRows}>
@@ -106,9 +128,9 @@ export function CompanyList({
         <span>Paid-up capital</span>
         <span>Status</span>
       </div>
-      {takeFirst(sections, currentEnd).map(({ section, rows }, i) => {
+      {takeRange(sections, range).map(({ section, rows }) => {
         const heading = sectionHeading(section, {
-          isFirst: i === 0,
+          isFirst: section === sections[0],
           isOnly: sections.length === 1,
           filtered: filtered || partialPage,
         })
@@ -135,15 +157,46 @@ export function CompanyList({
           </section>
         )
       })}
+      {wanted && moreFailed && (
+        <p className="more__error" role="alert">
+          The next companies did not load. The ones above are still correct.
+        </p>
+      )}
       {total > PAGE && (
-        <div className="more">
-        <button type="button" className="button button--quiet" aria-label="Previous page" disabled={currentEnd<=PAGE || fetching}
-        onClick={()=>{showPrevious(Math.max(PAGE,Math.floor((currentEnd-1)/PAGE)*PAGE));document.getElementById('results')?.scrollIntoView()}}><ArrowLeft size={16}/>Previous</button>
+        <div className="more" aria-busy={loading}>
+          <button
+            type="button"
+            className="button button--quiet"
+            aria-label="Previous page"
+            disabled={from === 0 || loading}
+            onClick={() => show({ from: from - PAGE, to: from }, 0)}
+          >
+            <ArrowLeft size={16} aria-hidden="true" />
+            Previous
+          </button>
           <p>
-            Showing {formatCount(currentEnd)} of {formatCount(total)}
+            Showing {formatCount(from + 1)}–{formatCount(Math.min(to, total))} of {formatCount(total)}
           </p>
-          <button type="button" className="button button--quiet" aria-label="Next page" disabled={fetching||pageLeft===0} onClick={showNext}>Next <ArrowRight size={16}/></button>
-          {pageLeft>0 && <button type="button" className="button show-more" disabled={fetching} onClick={showNext}>{fetching?'Loading...':`Show ${Math.min(PAGE,pageLeft)} more`}</button>}
+          <button
+            type="button"
+            className="button button--quiet"
+            aria-label="Next page"
+            disabled={left <= 0 || loading}
+            onClick={() => show({ from: to, to: to + PAGE }, 0)}
+          >
+            Next
+            <ArrowRight size={16} aria-hidden="true" />
+          </button>
+          {left > 0 && (
+            <button
+              type="button"
+              className="button show-more"
+              disabled={loading}
+              onClick={() => (wanted ? onMore?.() : show({ from, to: to + PAGE }, to - from))}
+            >
+              {loading ? 'Loading…' : wanted ? 'Try again' : `Show ${Math.min(PAGE, left)} more`}
+            </button>
+          )}
         </div>
       )}
     </div>

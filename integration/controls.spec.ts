@@ -36,7 +36,7 @@ test('insight selections are reversible and match the CSV',async({page})=>{
  await page.goto('/')
  await page.getByRole('link',{name:'Insights',exact:true}).click()
  await expect(page.getByRole('heading',{name:'Dataset insights'})).toBeVisible()
- await page.getByRole('button',{name:'States',exact:true}).click()
+ await page.getByRole('tab',{name:'States',exact:true}).click()
  const state=rows[0]!.state
  const count=rows.filter(r=>r.state===state).length
  await page.locator('.chart-row').filter({hasText:state}).click()
@@ -44,6 +44,7 @@ test('insight selections are reversible and match the CSV',async({page})=>{
  await expect(page.locator('#state')).toHaveValue(state)
  await page.goBack()
  await expect(page.locator('.chart-row').first()).toBeVisible()
+ await expect(page.getByRole('tab',{name:'States'})).toHaveAttribute('aria-selected','true')
  await page.goBack()
  await expect(page.locator('.summary')).toHaveText('All 600 companies')
 })
@@ -56,9 +57,6 @@ test('submit, cancel, reset, shortcuts, paging and recovery',async({page})=>{
  await expect(page.locator('.company')).toHaveCount(25)
  await page.getByRole('button',{name:'Show 25 more'}).click()
  await expect(page.locator('.company')).toHaveCount(50)
- await page.getByRole('button',{name:'Previous page'}).click()
- await expect(page.locator('.company')).toHaveCount(25)
- await page.getByRole('button',{name:'Next page'}).click()
  await expect(page.locator('[data-row]').nth(25)).toBeFocused()
  await page.locator('#search').fill('x'.repeat(10000))
  await expect(page.getByRole('alert')).toContainText('200')

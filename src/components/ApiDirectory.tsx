@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react'
 import { PAGE_SIZE } from '../data/contracts'
-import { searchPage } from '../data/client'
+import { RejectedRequest, searchPage } from '../data/client'
 import type { useSearchParams } from '../hooks/useSearchParams'
 import type { SearchResponse } from '../search/types'
-import { FailedToLoad, Loading } from './LoadStates'
+import { FailedToLoad, Loading, UnknownFilter } from './LoadStates'
 import { SearchResults } from './SearchResults'
 
 type Search = ReturnType<typeof useSearchParams>
+type Failure = 'unavailable' | 'rejected'
 
 export function ApiDirectory({ search }: { search: Search }) {
   const { params, update, goTo } = search
@@ -16,13 +17,13 @@ export function ApiDirectory({ search }: { search: Search }) {
   const response = loaded?.response
   const [current, setCurrent] = useState(params)
   const [page, setPage] = useState(1)
-  const [failed, setFailed] = useState(false)
+  const [failure, setFailure] = useState<Failure>()
   const [attempt, setAttempt] = useState(0)
 
   if (current !== params) {
     setCurrent(params)
     setPage(1)
-    setFailed(false)
+    setFailure(undefined)
   }
 
   useEffect(() => {
@@ -40,8 +41,8 @@ export function ApiDirectory({ search }: { search: Search }) {
                   : next,
             }))
           }
-        } catch {
-          if (!request.signal.aborted) setFailed(true)
+        } catch (error) {
+          if (!request.signal.aborted) setFailure(error instanceof RejectedRequest ? 'rejected' : 'unavailable')
         }
       },
       page === 1 ? 100 : 0,
@@ -53,33 +54,39 @@ export function ApiDirectory({ search }: { search: Search }) {
   }, [params, page, attempt])
 
   function retry() {
-    setFailed(false)
+    setFailure(undefined)
     setAttempt((n) => n + 1)
   }
 
-  if (loaded?.params !== params && failed)
+  const pending = loaded?.params !== params
+  if (pending && failure) {
     return (
       <div role="alert">
-        <FailedToLoad onRetry={retry} />
+        {failure === 'rejected' ? <UnknownFilter /> : <FailedToLoad onRetry={retry} />}
         <button type="button" className="link-button" onClick={() => goTo({})}>
           Reset search and filters
         </button>
       </div>
     )
+  }
   if (!response) return <Loading />
+
+  const arriving = response.hits.length < Math.min(page * PAGE_SIZE, response.total ?? 0)
+  function more() {
+    if (failure) retry()
+    else if (!arriving) setPage(page + 1)
+  }
+
   return (
-    <>
-      <SearchResults
-        params={params}
-        response={response}
-        pending={loaded?.params !== params}
-        unreadableRows={0}
-        onChange={update}
-        onGoTo={goTo}
-        onMore={() => setPage(page + 1)}
-        fetching={failed || response.hits.length < page * PAGE_SIZE && response.hits.length < (response.total ?? 0)}
-      />
-      {failed && <FailedToLoad onRetry={retry} />}
-    </>
+    <SearchResults
+      params={params}
+      response={response}
+      pending={pending}
+      unreadableRows={0}
+      onChange={update}
+      onGoTo={goTo}
+      onMore={more}
+      moreFailed={failure !== undefined}
+    />
   )
 }

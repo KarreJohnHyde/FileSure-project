@@ -4,8 +4,12 @@ import type { Detail, SearchPage } from './contracts'
 
 export const apiEnabled = import.meta.env.MODE === 'api' || import.meta.env.VITE_DIRECTORY === 'api'
 
+/** The service understood the request and refused it, so trying again cannot help. */
+export class RejectedRequest extends Error {}
+
 async function get<T>(url: string, signal: AbortSignal): Promise<T> {
   const response = await fetch(url, { signal: AbortSignal.any([signal, AbortSignal.timeout(30000)]) })
+  if (response.status === 400) throw new RejectedRequest()
   if (!response.ok) throw new Error('Request failed')
   const body:unknown = await response.json()
   if (!body || typeof body !== 'object') throw new Error('Invalid response')
@@ -67,7 +71,11 @@ export async function loadInsights(signal:AbortSignal):Promise<Insights>{
   return summarize(companies)
  }
  const data=await get<Insights>('/api/insights',signal)
+ const sum=(series:readonly (readonly unknown[])[])=>series.reduce((n,row)=>n+Number(row.at(-1)),0)
  if(data.total!==600||!Number.isFinite(data.median)||![data.shared,data.distinct,data.groups,data.former].every(Number.isSafeInteger) ||
- ![data.states,data.years,data.statuses,data.capital].every(series=>counts(series)&&series.reduce((n,[,count])=>n+count,0)===data.total))throw new Error('Invalid summary')
+ ![data.states,data.years,data.statuses,data.capital].every(series=>counts(series)&&sum(series)===data.total) ||
+ !counts(data.sharing) || sum(data.sharing)!==data.distinct ||
+ !Array.isArray(data.cross) || sum(data.cross)!==data.total ||
+ !Array.isArray(data.medians) || !data.medians.every(([status,value])=>typeof status==='string'&&Number.isFinite(value)))throw new Error('Invalid summary')
  return data
 }

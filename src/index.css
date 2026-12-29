@@ -117,8 +117,7 @@ main::before {
 .filter select {
   appearance: none; height: 2.75rem; min-width: 11.5rem; max-width: 100%; padding-inline: 0.75rem 2.25rem;
   color: var(--navy); border: 1px solid #b9c1cc; border-radius: var(--radius);
-  background: var(--paper) no-repeat right 0.75rem center / 0.875rem
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234b5563' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background: var(--paper) var(--chevron) no-repeat right 0.75rem center / 0.875rem;
 }
 .filter select[data-active='true'] { border-color: var(--purple); background-color: var(--purple-wash); font-weight: 500; }
 .filter--sort { margin-left: auto; order: 1; }
@@ -132,7 +131,7 @@ main::before {
 .summary { margin-top: 1.5rem; font-size: 1.125rem; font-weight: 600; color: var(--navy); overflow-wrap: anywhere; }
 .note { margin-top: 0.5rem; max-width: 70ch; overflow-wrap: anywhere; }
 .note strong { color: var(--navy); font-weight: 600; }
-.note--warn { margin-top: 0.75rem; padding: 0.75rem 1rem; border-radius: var(--radius); background: var(--liquidation-wash); color: #5f3405; }
+.note--warn { margin-top: 0.75rem; padding: 0.75rem 1rem; border-radius: var(--radius); background: var(--liquidation-wash); color: var(--liquidation); }
 .note--warn strong { color: inherit; }
 
 /* ---------- Company list ---------- */
@@ -164,7 +163,7 @@ main::before {
 .name__other { font-weight: 400; }
 
 .company__former { font-size: 0.9375rem; overflow-wrap: anywhere; }
-.company__former.is-match span { font-weight: 600; color: var(--navy); background: #f1e2f5; border-radius: 3px; padding-inline: 0.25rem; }
+.company__former.is-match span { font-weight: 600; color: var(--navy); background: var(--soft); border-radius: 3px; padding-inline: 0.25rem; }
 .company__namesakes { font-size: 0.9375rem; color: var(--purple-ink); }
 .company__number { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem; }
 
@@ -202,7 +201,7 @@ a .number [data-part='State'], a .number [data-part='Year'] { color: inherit; }
 
 /* ---------- Details ---------- */
 
-.details { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; margin-top: 1rem; padding-top: 1.25rem; border-top: 1px solid #e5d3ea; }
+.details { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; margin-top: 1rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
 .details h4 { margin-bottom: 0.5rem; font-size: 0.9375rem; font-weight: 600; color: var(--navy); overflow-wrap: anywhere; }
 .details__note { margin-top: -0.375rem; margin-bottom: 0.5rem; font-size: 0.9375rem; }
 .details__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1.5rem; }
@@ -216,7 +215,7 @@ a .number [data-part='State'], a .number [data-part='Year'] { color: inherit; }
 
 .lookalikes li {
   display: grid; grid-template-columns: var(--columns); gap: 0.25rem 1.25rem; align-items: center;
-  padding-block: 0.5rem; border-top: 1px solid #e5d3ea; color: var(--navy);
+  padding-block: 0.5rem; border-top: 1px solid var(--line); color: var(--navy);
 }
 .lookalikes li > .status { justify-self: start; }
 .lookalikes a { padding-block: 0.25rem; }

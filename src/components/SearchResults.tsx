@@ -4,6 +4,7 @@ import type { Company, SearchResponse } from '../search/types'
 import type { SearchParams } from '../hooks/useSearchParams'
 import { formatCount } from '../utils/format'
 import { CompanyList } from './CompanyList'
+import { Discover } from './Discover'
 import { Filters } from './Filters'
 import { NoResults } from './NoResults'
 import { ReadingNotes } from './ReadingNotes'
@@ -12,9 +13,10 @@ import { describeResults } from './describeResults'
 export interface SearchResultsProps {
   params: SearchParams
   response: SearchResponse
+  /** The response still belongs to the previous search. Only its filter counts may show. */
   pending?: boolean
   onMore?: (() => void) | undefined
-  fetching?: boolean | undefined
+  moreFailed?: boolean | undefined
   findRelated?: ((company: Company) => RelatedCompanies) | undefined
   unreadableRows: number
   onChange: (change: Partial<SearchParams>) => void
@@ -22,30 +24,31 @@ export interface SearchResultsProps {
 }
 
 export function SearchResults(props: SearchResultsProps) {
-  const { params, response, findRelated, unreadableRows, onChange, onGoTo } = props
+  const { params, response, pending = false, findRelated, unreadableRows, onChange, onGoTo } = props
   const hasHits = response.hits.length > 0
   const filtersUseful = hasHits || response.outcome === 'hidden_by_filters'
+  const browsing = response.outcome === 'browse' && !params.state && !params.status
 
   return (
     <>
       <div className="result-bar">
-          <div role="status" className={hasHits ? undefined : 'visually-hidden'}>
-            {hasHits ? (
-              <h2 className="summary">{describeResults(response, params)}</h2>
-            ) : (
-              describeResults(response, params)
-            )}
-          </div>
-      {filtersUseful && (
-        <Filters params={params} facets={response.facets} showClear={hasHits} onChange={onChange} />
-      )}
-
+        <div role="status" className={hasHits || pending ? undefined : 'visually-hidden'}>
+          {pending ? (
+            <p className="summary summary--pending">Searching…</p>
+          ) : hasHits ? (
+            <h2 className="summary">{describeResults(response, params)}</h2>
+          ) : (
+            describeResults(response, params)
+          )}
+        </div>
+        {filtersUseful && (
+          <Filters params={params} facets={response.facets} showClear={hasHits} onChange={onChange} />
+        )}
       </div>
-      {props.pending ? (
+      {pending ? (
         <Loading />
       ) : (
         <>
-
           {hasHits && <ReadingNotes response={response} typed={params.query.trim()} />}
           {unreadableRows > 0 && (
             <p className="note note--warn">
@@ -61,7 +64,7 @@ export function SearchResults(props: SearchResultsProps) {
               hits={response.hits}
               total={response.total ?? response.hits.length}
               onMore={props.onMore}
-              fetching={props.fetching}
+              moreFailed={props.moreFailed}
               grouped={params.sort === 'relevance'}
               filtered={params.state !== '' || params.status !== ''}
               findRelated={findRelated}
@@ -70,6 +73,7 @@ export function SearchResults(props: SearchResultsProps) {
           ) : (
             <NoResults params={params} response={response} onChange={onChange} onGoTo={onGoTo} />
           )}
+          {hasHits && browsing && <Discover facets={response.facets} onGoTo={onGoTo} />}
         </>
       )}
     </>

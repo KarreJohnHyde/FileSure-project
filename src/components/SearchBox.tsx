@@ -31,7 +31,7 @@ export function SearchBox({ value, onChange }: SearchBoxProps) {
 
     const onSlash = (event: globalThis.KeyboardEvent) => {
       const typing = event.target instanceof HTMLElement && event.target.matches('input, select, textarea')
-      if (event.key !== '/' || document.querySelector('dialog[open]') || document.querySelector('dialog[open]') || typing || event.ctrlKey || event.metaKey) return
+      if (event.key !== '/' || document.querySelector('dialog[open]') || typing || event.ctrlKey || event.metaKey) return
       event.preventDefault()
       input.current?.focus()
       input.current?.select()
@@ -92,7 +92,7 @@ export function SearchBox({ value, onChange }: SearchBoxProps) {
             <span className="visually-hidden">Clear search</span>
           </button>
         )}
-        <button type="submit" className="primary launch" aria-label="Search" title="Go to search results"><Search size={18} aria-hidden="true"/><span>Search</span></button>
+        <button type="submit" className="primary launch" aria-label="Search"><Search size={18} aria-hidden="true"/><span>Search</span></button>
       </div>
     </form>
   )

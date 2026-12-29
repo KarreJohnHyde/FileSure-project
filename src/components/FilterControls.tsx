@@ -27,8 +27,13 @@ export function FilterControls({params,apply,children,canClear}:ControlsProps){
       setExpanded(false)
       setMobile(width.matches)
     }
+    const close=()=>sheet?.close()
     width.addEventListener('change',resize)
-    return ()=>width.removeEventListener('change',resize)
+    window.addEventListener('popstate',close)
+    return ()=>{
+      width.removeEventListener('change',resize)
+      window.removeEventListener('popstate',close)
+    }
   },[])
   const controls = <div className="filters">
     {children(mobile && expanded?{...params,...changes}:params,mobile?(change)=>setChanges(c=>({...c,...change})):apply,mobile)}
