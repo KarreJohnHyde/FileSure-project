@@ -62,3 +62,5 @@ Search, menus and main buttons are at least 44 px high and example chips 40. Not
 ## Linked filters
 
 [Chart actions](VISUALIZATION_DESIGN.md) use native pressed buttons, labelled selects and range chips. The mobile API tests select namesakes by CIN, remove a pin and return to the heatmap. Browser history tests cover drill-down and Back. One regression delays an older state response until the combined state and status selection has finished.
+
+A focused status and the next hovered status could both show a tooltip. The hover target now takes precedence. The phone regression also clicks the selected ring arc again to clear its filter.

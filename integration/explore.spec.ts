@@ -115,3 +115,25 @@ test('a slow response cannot replace a newer selection and a single CIN can be c
   await expect(page.getByRole('region', { name: 'Distribution tables' })).toBeVisible()
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
 })
+
+test('moving between status keys leaves only the current tooltip and the arc clears the selection', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/#insights')
+  const keys = page.locator('.ring-key')
+  await keys.first().click()
+  await expect(keys.first()).toHaveAttribute('aria-pressed', 'true')
+  await keys.nth(1).hover()
+  await expect(page.locator('.viz-tip:visible')).toHaveCount(1)
+  const segment = page.locator('.wheel path.recharts-sector').first()
+  await segment.scrollIntoViewIfNeeded()
+  const point = await segment.evaluate((raw) => {
+    const path = raw as SVGPathElement
+    const cursor = path.getPointAtLength(40).matrixTransform(path.getScreenCTM()!)
+    return { x: cursor.x, y: cursor.y }
+  })
+  await page.mouse.click(point.x, point.y)
+  await expect(page.locator('.scope-count')).toHaveText(rows.length + ' companies')
+  await expect(keys.first()).toHaveAttribute('aria-pressed', 'false')
+})

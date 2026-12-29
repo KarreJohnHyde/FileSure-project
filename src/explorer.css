@@ -169,7 +169,8 @@ button.pin {
   z-index: 5;
   min-width: 8rem;
 }
-button:is(:hover, :focus) > .viz-tip {
+button:hover > .viz-tip,
+.insights:not(:has(button:hover > .viz-tip, .ring-key[data-hovered='true'])) button:focus-visible > .viz-tip {
   display: block;
 }
 .timeline {

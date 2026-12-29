@@ -59,3 +59,5 @@ The release at https://filesure-project-kappa.vercel.app (commit `2a05278`, depl
 ## Linked Insights rollout
 
 Use the linked project and the existing production build. The chart client and GET /api/insights share a schema. Deploy the functions and browser build together. Check an anonymous filtered request and compare the returned total and company numbers with every search page. Back should keep the filters. The CSV fallback uses npm run build. Both modes are exercised by the browser workflow.
+
+The production deployment of 303b0e4 served 600 companies. An anonymous query for Active companies in Tamil Nadu returned 35 identifiers which matched both search pages. The same filter, matching-results action and Back passed in Chromium at 1280 and 390 pixels. The first search took 364 ms and browser paging requests had an HTTP p95 of 282.87 ms across 24 pages in that run.
