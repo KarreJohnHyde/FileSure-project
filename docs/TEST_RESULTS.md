@@ -1,5 +1,11 @@
 # Test results
 
+## Coordinated insights
+
+The final working tree passed lint, typecheck, 149 Vitest tests, 87 static Chromium tests, 30 HTTP browser tests, both production builds and the embedded database release check. A chart focus issue, undersized actions and an off-by-one oversized paste count were found during development and fixed. Production-style checks at 1280 and 390 passed. The first HTTP search took 1,030 ms and the next 24 pages had a p95 of 7.07 ms in this local run. [Validation](ANALYTICS_VALIDATION.md)
+
+## Earlier release measurements
+
 Measured on 29 December 2026 on Windows with Node 24.22.1 and Chromium, on clean copies of this code.
 Local and public timings use different paths.
 

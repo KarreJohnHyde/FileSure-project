@@ -58,3 +58,7 @@ What happens when the input, the person or the network does something awkward. "
 ## Known gaps
 
 Two wrong letters in one short word can still miss. See [known limits](KNOWN_LIMITATIONS.md).
+
+## Ranges and charts
+
+The same predicate applies to search, facets and Insights. Zero companies produce a reset action. Empty categories stay labelled. With one CIN the quartiles coincide. Invalid limits raise a range error. A slow aborted request cannot overwrite a later chart selection. [Scope and validation](ANALYTICS_VALIDATION.md).

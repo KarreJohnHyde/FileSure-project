@@ -15,3 +15,7 @@
 - A reload or shared link restores the search, filters and sort, then opens the first page.
 - Without JavaScript the page only says that it needs it.
 - Keyboard and axe checks ran in Chromium. Real phones and screen readers require manual testing.
+
+- Insights returns up to the full 600 fictional records. A larger register would need scoped aggregates and paged lookup. Comparison pins clear on reload. The optional external design update was blocked by Figma's Starter tool limit.
+
+The finance workbook carries forward historical planning examples. New expenditure and existing subscription fees need receipts. Detailed year and capital charts show the selected population. Clear the active bounds to see other periods and bins.

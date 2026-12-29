@@ -37,3 +37,7 @@ real screen reader, and automatic tools find only some problems.
 
 Open an issue in [the repository](https://github.com/KarreJohnHyde/FileSure-project/issues) with the page
 address, what you did, and the browser or assistive tool you use.
+
+## Data exploration
+
+Status buttons duplicate the ring controls for keyboard users. Heatmap buttons include the count and both dimensions. The register offers exact CINs and amounts. Annual counts and status and state tables provide alternatives to the bars. The mobile browser check runs axe after removing a comparison, returning to the controls and selecting a heatmap cell. Speech output still needs manual testing.

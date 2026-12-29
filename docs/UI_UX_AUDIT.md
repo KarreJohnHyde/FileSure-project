@@ -74,3 +74,7 @@ So state and date are always on screen together, at every width, before anything
 - **No company comparison tray.** Namesakes already line up in the same columns.
 - **No logos.** Initials stand in, because a drawn logo would look like an official one.
 - **No sign-in, enquiry form or sales prompt.** None of the five tasks needs one.
+
+## Insights review
+
+The directory shows a result summary and an Explore results link. The revised landing page and [chart screens](VISUALIZATION_DESIGN.md) use the same layout preferences. The mobile stack keeps the legend visible without hover. Range controls use explicit units. The first QA pass found two 37px actions. The corrected controls pass the target-size checks.

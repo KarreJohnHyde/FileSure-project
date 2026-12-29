@@ -51,3 +51,7 @@ The static keyboard checks cover focus restoration after paging, returning to se
 sticky search field. Copy permission denial shows a usable answer. The offline and server
 messages share retry. The checks used Chromium emulation and automated accessibility rules.
 Hardware phones, Firefox, Safari and screen reader speech are still unverified.
+
+## Linked Insights
+
+Checked production builds at 1280 and 390 pixels. The 320px check opens distribution tables after a landscape resize. The comparison and heatmap flow runs with a dark colour preference and reduced motion in emulated Chromium. [New browser tests](../integration/explore.spec.ts).

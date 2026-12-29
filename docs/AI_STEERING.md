@@ -92,3 +92,7 @@ Each fault, its fix and its test are in [the interface audit](UI_UX_AUDIT.md).
 The repository's existing chat exports are unchanged. This entry records implementation choices.
 The owner still needs to export this session and any other outstanding original AI conversations,
 check them for personal data and credentials, and record the demonstration in their own words.
+
+## Linked chart iteration
+
+The user requested interactive analytics and approved publication to main and production. Codex extended the existing search engine and Insights view, tested against independent CSV counts and used browser failures to correct focus, target size and long pasted text. [Release tests](TEST_RESULTS.md). Figma blocked the new call and the workbook checks ran locally.

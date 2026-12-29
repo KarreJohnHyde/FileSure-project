@@ -62,4 +62,17 @@ A server that has been idle starts first, which took 1 to 3 seconds locally.
 ## Left alone
 
 - The browser is told not to store API answers, so a corrected list shows at once.
-- No motion or chart library. Both are CSS and plain elements.
+- Recharts draws the status ring on the lazily loaded Insights page. CSS handles transitions.
+
+## Linked charts compared with the previous checkout
+
+The same local Vite production server and Playwright Chromium loaded a fresh context three times per width per build. These are medians with no throttling. Timing starts at navigation for the first row and at the hash change for the tabs. A requestAnimationFrame loop waited for each element. These are local render observations, with no API or Internet latency.
+
+| Observation | Before | Linked |
+| --- | ---: | ---: |
+| Entry JS, gzip bytes | 94,724 | 98,002 |
+| Lazy Insights JS, gzip bytes | 2,409 | 97,701 |
+| First company / tabs at 1280px, ms | 150 / 339 | 150 / 355 |
+| First company / tabs at 390px, ms | 127 / 334 | 128 / 359 |
+
+The chart code, expanded UI and dependencies together add 95,292 gzip bytes to the lazy chunk. The API build produced 93.89 kB entry JavaScript and 98.82 kB Insights JavaScript compressed. This measures the entire change. Three local observations cannot predict a user's network time.

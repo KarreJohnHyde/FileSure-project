@@ -7,6 +7,16 @@ name or company number, even when the spelling is off.
 
 ![A misspelt search, read as Manthan Logistics](docs/screenshots/desktop-misspelt.png)
 
+## Filter the register from a chart
+
+Use **Explore results** to carry a name, former name or CIN into Insights. Select a state and a status, then **View matching companies**. Back restores the selected scope. Pick a year or capital band to narrow results, or select a heatmap cell to apply two filters at once. Pin up to four CINs for comparison.
+
+[Chart guide](docs/VISUALIZATION_DESIGN.md) · [Independent checks](docs/ANALYTICS_VALIDATION.md) · [Measured page costs](docs/PERFORMANCE.md)
+
+## Linked company insights
+
+Explore results carries the current search into Insights. Choose a state, then a status. **View matching companies** returns the corresponding company numbers in search. Select a registration year, apply inclusive year and paid-up capital ranges, or pick both state and status in one heatmap cell. Pins let you compare two to four companies by CIN. Back restores the chart scope. Reset all removes the search and filters. The [chart guide](docs/VISUALIZATION_DESIGN.md) explains the denominators and the [CSV checks](docs/ANALYTICS_VALIDATION.md) reconcile them.
+
 ## What it does
 
 | You type | You get |
@@ -23,7 +33,7 @@ name or company number, even when the spelling is off.
 Every search has its own web address, so it can be shared, bookmarked and reached with Back.
 
 There is also a list and a grid, a dark theme that follows your device, and an
-[Insights page](https://filesure-project-kappa.vercel.app/#insights) that counts the list by status, state, year, capital and shared names.
+[Insights page](https://filesure-project-kappa.vercel.app/#insights) with linked filters, annual registrations and company comparisons.
 
 | Dark | Insights | Phone |
 | --- | --- | --- |

@@ -9,7 +9,7 @@ The handler sets Cache-Control to no-store. A server index can be reused for 60 
 | /api/filters | states and statuses from the complete register |
 | /api/companies/search | A SearchPage as defined in [contracts](../src/data/contracts.ts) |
 | /api/companies/{cin} | An exact company and related companies, including namesakes and former-name links |
-| /api/insights | Counts for the charts, worked out from the complete register |
+| /api/insights | Chart totals and matching records, filtered before pagination |
 
 ## Search
 
@@ -32,6 +32,11 @@ before slicing. The response also carries spelling notes, suggestions and facet 
 Changing one filter keeps the other filter active when counts are calculated.
 
 ## Insights
+
+`GET /api/insights?state=Tamil%20Nadu&status=Active&yearFrom=2000&capitalMin=5000000` returns the matching dataset. Use the same filters with `/api/companies/search` for paged hits. Both accept q, state, status, sort, yearFrom, yearTo, capitalMin and capitalMax. Year and capital endpoints are inclusive. Use four digits for years and nonnegative safe integers for INR. Omit open bounds. Repeated keys, reversed bounds and unrecognised categories return HTTP 400. Only the directory accepts pagination.
+
+The response includes annual [year, count] pairs, bands with inclusive filter objects, minimum, maximum, mean, quartiles, records and scope. Details, totals and records use all filters. Scope holds the state-by-status matrix before the two category selections so you can choose alternatives. The public fixture is small enough to include all matching rows, including namesakes, for the comparison picker. This route can return all 600 public records. [Filter definitions](VISUALIZATION_DESIGN.md).
+
 
 Every number is counted from the register when it is asked for. Pairs are `[label, count]`.
 

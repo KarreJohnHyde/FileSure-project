@@ -96,3 +96,7 @@ the account's free Figma plan had used its monthly allowance of connector calls,
 
 The page and the tables above are the current design. The [screenshots](BROWSER_VERIFICATION.md) show every state.
 The file is private, so the link opens only for people the owner has invited.
+
+## Linked insights
+
+[Chart controls and their data](VISUALIZATION_DESIGN.md) use the same night mode, labelled controls and keyboard focus as search. Compact metrics precede two connected charts on desktop. On phones the status keys precede the states. The comparison table scrolls within its own region.

@@ -55,3 +55,7 @@ assessment once. There is no automatic form submission.
 ## Verified release
 
 The release at https://filesure-project-kappa.vercel.app (commit `2a05278`, deployment `dpl_LhhNBQgdPhqG4yEzFn9jzfqSevQ7`, 29 December 2026) passed anonymous checks of the API and browser at 1280 and 390 px, as did https://filesure-company-search-pi.vercel.app. To go back, promote `dpl_HNtNCYqNHd9Ar8TJah3iGyvFfDad`. The health and search functions were queried without Vercel authentication. See [release measurements](TEST_RESULTS.md).
+
+## Linked Insights rollout
+
+Use the linked project and the existing production build. The chart client and GET /api/insights share a schema. Deploy the functions and browser build together. Check an anonymous filtered request and compare the returned total and company numbers with every search page. Back should keep the filters. The CSV fallback uses npm run build. Both modes are exercised by the browser workflow.

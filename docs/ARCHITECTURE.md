@@ -89,3 +89,7 @@ Someone types `Manthn Logstics` and picks Telangana.
 | A company is hidden by its namesake | Tests look up all 600 companies by number and by name |
 | Ranking gets worse after a change | `npm run evaluate` compares it with fixed misspelt searches |
 | Very long input freezes the page | Searches stop at 200 characters, in API mode |
+
+## Coordinated insights
+
+The directory takes a consistent snapshot of the validated companies. Its search engine and range predicate also feed src/data/explore.ts. The HTTP handler validates parameters and calls the same aggregator the CSV client calls. In both modes, matching rows stay identified by company number. The chart request cancels when the selection changes or the page closes. The last rendered values stay visible with an updating message and result navigation is disabled until the response belongs to the current filters. Selection is in browser history. Comparisons stay in React context and clear on reload.

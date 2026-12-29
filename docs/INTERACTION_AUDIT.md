@@ -58,3 +58,7 @@ Selected is never shown by colour alone.
 
 Search, menus and main buttons are at least 44 px high and example chips 40. Nothing is under 24 px.
 `e2e/appearance.spec.ts` measures this at phone, tablet and laptop widths.
+
+## Linked filters
+
+[Chart actions](VISUALIZATION_DESIGN.md) use native pressed buttons, labelled selects and range chips. The mobile API tests select namesakes by CIN, remove a pin and return to the heatmap. Browser history tests cover drill-down and Back. One regression delays an older state response until the combined state and status selection has finished.

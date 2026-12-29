@@ -36,3 +36,5 @@ verified, then reused. A configured DATABASE_URL takes precedence. There are no 
 The local disk import and deployed embedded snapshot were exercised. An independent managed
 PostgreSQL instance was not provisioned. Supabase asked for reauthentication and Vercel had no
 connected database. Plan for cold-start time and use a persistent provider before adding writes.
+
+The read-only analytics route uses the same verified snapshot as search. Filtering, distribution calculations and comparison selection do not write to company tables. See [architecture](ARCHITECTURE.md).

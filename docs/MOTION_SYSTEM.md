@@ -40,3 +40,7 @@ still works. `movement stops when the device asks for less of it` checks this.
 ## Browser support
 
 Browsers without `@starting-style` open and close dialogs at once. Nothing else changes.
+
+## Analytics
+
+Metric values enter over 210 ms when changed. Bars transition in place. The ring draws without a sweep so the labelled counts and arcs appear together. Reduced motion removes the transitions. No chart loops or delays the response.
