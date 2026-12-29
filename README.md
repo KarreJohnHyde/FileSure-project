@@ -57,6 +57,13 @@ npm ci
 npm run dev:api
 ```
 
+On the computer where it is already set up:
+
+```powershell
+cd D:\FileSure\live
+npm run dev:api
+```
+
 | Command | What it does |
 | --- | --- |
 | `npm run build` | Type-checks and builds the page into `dist` |
