@@ -2,15 +2,30 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
   "installCommand": "npm ci",
-  "buildCommand": "npm run build",
+  "buildCommand": "npm run build:api",
   "outputDirectory": "dist",
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
       ]
     }
-  ]
+  ],
+  "env": {
+    "FILESURE_EMBEDDED": "1"
+  },
+  "functions": {
+    "api/**/*.ts": {
+      "includeFiles": "{public/data/**,db/**,node_modules/@electric-sql/pglite/dist/**}",
+      "maxDuration": 30
+    }
+  }
 }

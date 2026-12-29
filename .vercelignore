@@ -1,0 +1,13 @@
+ai-chats
+docs
+test-results
+playwright-report
+.filesure-pg
+.lighthouse
+.env.local
+.env.*.local
+**/*.local
+*.log
+.git
+
+api-test-results
