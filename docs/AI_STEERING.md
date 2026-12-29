@@ -83,6 +83,9 @@ All of these are the assistant's own mistakes, or faults that earlier passing te
    With the first block's values, none did.
 5. **A new test measured the wrong area.** The contrast check failed on laptops because it included the empty
    half of the paragraph's box. The test was corrected, then run against the old styles to prove it still fails there.
+6. **The drawing was never shown whole.** Earlier checks looked at the text over it, not at the picture.
+   Karre John Hyde sent the full drawing back, and comparing it with eight widths showed the tower, the sun or
+   the domed building cut off at most of them. A test now checks the shape and the edges.
 
 Each fault, its fix and its test are in [the interface audit](UI_UX_AUDIT.md).
 

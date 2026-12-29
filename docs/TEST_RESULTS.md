@@ -9,7 +9,7 @@ Local and public timings use different paths.
 | Import | Two imports, exact comparison of all seven fields and rejection of an invalid import |
 | Lint, types and builds | Passed. CSV fallback, API build and Vercel production build |
 | Vitest | 141 passed, including the database and service tests |
-| Playwright | 86 without the API and 26 with it passed |
+| Playwright | 87 without the API and 26 with it passed |
 | Release check | The Vercel build with the real HTTP functions passed at 1280 and 390 px |
 | Layout audit | No findings at ten sizes, light and dark, list and grid. [Details](UI_UX_AUDIT.md) |
 | Search | Median 0.84 ms, p95 1.33 ms across 1,694 misspelt inputs in Node |

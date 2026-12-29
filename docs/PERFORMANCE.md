@@ -9,21 +9,21 @@ Production build without the API, served from the same laptop.
 
 | Phone, 390 px, slow 4G, processor slowed 4 times | Before | After |
 | --- | ---: | ---: |
-| Largest item visible | 4,016 ms | 2,312 ms |
-| First text visible | 1,208 ms | 1,284 ms |
+| Largest item visible | 4,016 ms | 2,344 ms |
+| First text visible | 1,232 ms | 1,260 ms |
 | Downloaded | 646 KB | 323 KB |
-| Time the page is too busy to respond | 259 ms | 321 ms |
+| Time the page is too busy to respond | 258 ms | 293 ms |
 | Layout shift | 0.0003 | 0.0005 |
-| Slowest search, from key to results | 170 ms | 157 ms |
+| Slowest search, from key to results | 169 ms | 186 ms |
 
 | Laptop, no slowdown | Before | After |
 | --- | ---: | ---: |
-| Largest item visible | 96 ms | 104 ms |
+| Largest item visible | 92 ms | 104 ms |
 | Slowest search, from key to results | 20 ms | 21 ms |
 
 The gain comes from one change: the header picture was a 495 KB JPEG and is now a 161 KB WebP. The
-page does more than before, so first text and busy time on a phone are slightly worse. The laptop is
-unchanged in practice.
+page does more than before, so first text, busy time and search on a phone are slightly worse. The laptop is
+unchanged in practice. Busy time varies most: repeated runs of the new version gave 197 to 378 ms.
 
 Opening Insights directly used to shift the layout by 0.16 on a phone. A test now fails above 0.05.
 

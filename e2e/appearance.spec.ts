@@ -146,7 +146,7 @@ test('dialogs fade out instead of vanishing', async ({ page }) => {
 async function contrastOverArt(page: Page, selector: string) {
   const target = page.locator(selector)
   const color = await target.evaluate((el) => getComputedStyle(el).color)
-  await target.evaluate((el) => el.setAttribute('style', 'color: transparent; width: fit-content'))
+  await target.evaluate((el) => el.setAttribute('style', '-webkit-text-fill-color: transparent; width: fit-content'))
   const png = (await target.screenshot({ animations: 'disabled' })).toString('base64')
   await target.evaluate((el) => el.removeAttribute('style'))
   return page.evaluate(
@@ -181,9 +181,32 @@ test.describe('text over the skyline', () => {
   for (const theme of ['light', 'dark'])
     test(`stays readable in the ${theme} theme at every width`, async ({ page }) => {
       await open(page, '/', 'list', theme)
-      for (const width of [320, 390, 430, 600, 768, 1024, 1440]) {
+      for (const width of [320, 390, 430, 600, 710, 768, 900, 1030, 1280, 1440, 1920]) {
         await page.setViewportSize({ width, height: 900 })
         expect(await contrastOverArt(page, '.intro p'), `${width} px`).toBeGreaterThanOrEqual(4.5)
+        expect(await contrastOverArt(page, '.intro h1'), `heading at ${width} px`).toBeGreaterThanOrEqual(3)
       }
     })
+})
+
+test('the skyline is shown whole at every width', async ({ page }) => {
+  await open(page, '/')
+  for (const width of [320, 390, 710, 768, 900, 1030, 1280, 1440, 1920, 2560]) {
+    await page.setViewportSize({ width, height: 900 })
+    const art = await page.locator('.art').evaluate((el) => {
+      const style = getComputedStyle(el, '::before')
+      const height = parseFloat(style.height)
+      return {
+        shape: parseFloat(style.width) / height,
+        fit: style.backgroundSize,
+        pastTheEdge: el.getBoundingClientRect().right - parseFloat(style.right) - document.documentElement.clientWidth,
+        belowTheHeader: el.clientHeight - height,
+      }
+    })
+    // public/skyline.webp is 1600 by 592. Any other shape crops or squashes it.
+    expect(art.shape, `shape at ${width} px`).toBeCloseTo(1600 / 592, 1)
+    expect(art.fit, `fit at ${width} px`).toBe('100% 100%')
+    expect(art.pastTheEdge, `cut off by the screen at ${width} px`).toBeLessThanOrEqual(1)
+    expect(art.belowTheHeader, `room at ${width} px`).toBeGreaterThanOrEqual(0)
+  }
 })

@@ -9,7 +9,7 @@ real screen reader, and automatic tools find only some problems.
 | --- | --- |
 | axe, WCAG 2.0, 2.1 and 2.2 A and AA rules, ten sizes, light and dark, list and grid | No problems |
 | Lighthouse accessibility, start page and Insights, phone and laptop | 100 each |
-| Contrast of text over the header drawing, measured from the painted pixels at seven widths | At least 4.5 to 1 |
+| Contrast of text over the header drawing, measured from the painted pixels at eleven widths | At least 4.5 to 1, and 3 to 1 for the large heading |
 | 200% zoom of a 1280 px window | No sideways scrolling, nothing cut off |
 | Keyboard only | Every kind of control reachable and usable, with a visible outline |
 | Controls | None under 24 px. Main controls 44 px |

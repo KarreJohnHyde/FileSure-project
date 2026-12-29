@@ -19,7 +19,7 @@ A script cannot say whether a page looks right, so the screens were also read by
 
 ## What was wrong, and the fix
 
-Every row has a test that failed before the fix and passes now.
+Every row but the tab icon has a test that failed before the fix and passes now.
 
 | Found | Fix |
 | --- | --- |
@@ -38,6 +38,9 @@ Every row has a test that failed before the fix and passes now.
 | Tablet grid: dates and amounts broke across lines | Each fact stays in one piece |
 | The header drawing ran behind the results heading | It stops above it |
 | Phone: the line under the main heading ran over the drawing, as low as 1.6 to 1 | The drawing ends beside the heading |
+| The header drawing was cropped: the tower and sun lost their tops from 1920 px, the domed building was cut in half at 1280 px and missing on tablets | The drawing is shown whole from 320 to 2560 px, and starts after the text |
+| Dark mode on a phone: the drawing was brighter behind the heading than in light mode | Both themes use the same softer drawing |
+| The icon in the browser tab was an old mark in another colour | It is the logo from the header |
 | Opening Insights directly made the footer jump (layout shift 0.16 on a phone) | The loading state holds the space |
 
 The phone text row matters most for method. axe passed that page, because it does not judge text on top of a picture.

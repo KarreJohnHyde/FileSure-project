@@ -54,7 +54,7 @@ npm run dev:api
 | `npm run build:api` | Build the API-connected website for Vercel |
 | `npm run test:api` | 26 browser tests of the page and API together |
 | `npm run check:release` | After build:api, test the production client against the HTTP functions |
-| `npm run test:e2e` | 86 browser tests from 320 to 1440 px, light and dark, with accessibility checks |
+| `npm run test:e2e` | 87 browser tests from 320 to 2560 px, light and dark, with accessibility checks |
 | `npm run lint` | Code rules, including "the search engine may not use React" |
 | `npm run audit:data` | Checks the CSV and rewrites [docs/DATASET_ANALYSIS.md](docs/DATASET_ANALYSIS.md) |
 | `npm run evaluate` | Measures search quality and rewrites [docs/SEARCH_EVALUATION.md](docs/SEARCH_EVALUATION.md), about a minute |

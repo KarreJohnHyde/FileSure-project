@@ -40,7 +40,7 @@ Calm and exact, like a register rather than a dashboard. One accent colour marks
 | Focus | A 3 px outline, 3 px away from the control |
 
 **Drawings.** The skyline in the header and the two small drawings for empty and offline pages are part of this
-project. Companies get their initials, never a drawn logo, which could be taken for an official one.
+project. The skyline is always shown whole: its box has the shape of the picture and never passes the edge of the screen. Companies get their initials, never a drawn logo, which could be taken for an official one.
 
 ## Parts
 
