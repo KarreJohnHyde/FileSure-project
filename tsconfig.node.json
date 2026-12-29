@@ -4,5 +4,5 @@
     "types": ["node", "vite/client"],
     "tsBuildInfoFile": "./node_modules/.tmp/node.tsbuildinfo"
   },
-  "include": ["scripts", "tests", "e2e", "src/search", "src/data", "vite.config.ts", "playwright.config.ts"]
+  "include": ["integration", "server", "api", "scripts", "playwright.api.config.ts", "tests", "e2e", "src/search", "src/data", "vite.config.ts", "playwright.config.ts"]
 }

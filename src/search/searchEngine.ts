@@ -1,10 +1,10 @@
-import { findByNumber, stateCode } from './companyNumber'
-import { countFacets, passes } from './filters'
-import { toWords } from './normalize'
-import { parseQuery, type NameQuery } from './parseQuery'
-import { compareNeutrally, rankNames, type IndexedCompany, type RankedNames } from './rankNames'
-import type { Company, SearchHit, SearchRequest, SearchResponse, SortOrder } from './types'
-import { createVocabulary, WEIGHT, type Vocabulary } from './vocabulary'
+import { findByNumber, stateCode } from './companyNumber.js'
+import { countFacets, passes } from './filters.js'
+import { toWords } from './normalize.js'
+import { parseQuery, type NameQuery } from './parseQuery.js'
+import { compareNeutrally, rankNames, type IndexedCompany, type RankedNames } from './rankNames.js'
+import type { Company, SearchHit, SearchRequest, SearchResponse, SortOrder } from './types.js'
+import { createVocabulary, WEIGHT, type Vocabulary } from './vocabulary.js'
 
 export interface SearchEngine {
   search(request: SearchRequest): SearchResponse
@@ -99,7 +99,7 @@ export function createSearchEngine(companies: readonly Company[]): SearchEngine 
       company: match.company,
       group: match.sameName ? (match.matchedOn === 'former_name' ? 'former_name' : 'name') : 'similar',
       matchedOn: match.matchedOn,
-      legalForm: match.matchedOn && match.legalForm,
+      legalForm: match.matchedOn ? match.legalForm : null,
       matchedWords: new Set([...match.readAs.values()].map((m) => m.term)),
       numberDifferences: [],
     }))

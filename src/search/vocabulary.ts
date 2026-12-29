@@ -1,4 +1,4 @@
-import { editDistance, prefixDistance } from './editDistance'
+import { editDistance, prefixDistance } from './editDistance.js'
 
 /**
  * How much a word tells you about which company is meant.

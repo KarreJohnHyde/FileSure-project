@@ -1,5 +1,5 @@
-import { editDistance } from './editDistance'
-import type { Company, HitGroup } from './types'
+import { editDistance } from './editDistance.js'
+import type { Company, HitGroup } from './types.js'
 
 /**
  * A company number (CIN) reads: listing status, 5-digit industry code, state,

@@ -1,8 +1,8 @@
-import { asNumberFragment, extractCompanyNumber } from './companyNumber'
-import { editDistance } from './editDistance'
-import { normalizeText, toWords } from './normalize'
-import { repairSpacing } from './spacing'
-import { LEGAL_WORDS, WEIGHT, type Vocabulary, type WordMatch } from './vocabulary'
+import { asNumberFragment, extractCompanyNumber } from './companyNumber.js'
+import { editDistance } from './editDistance.js'
+import { normalizeText, toWords } from './normalize.js'
+import { repairSpacing } from './spacing.js'
+import { LEGAL_WORDS, WEIGHT, type Vocabulary, type WordMatch } from './vocabulary.js'
 
 /** The longest name in the register is under 50 characters. */
 export const MAX_QUERY_LENGTH = 200

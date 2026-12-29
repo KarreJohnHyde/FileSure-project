@@ -45,6 +45,7 @@ export interface SearchHit {
   /** Ending of the matched name, when the match is on a name */
   legalForm: LegalForm | null
   /** Words of the matched name that the search accounts for, in normalised form */
+  namesakes?: number
   matchedWords: ReadonlySet<string>
   /** Positions in the company number that differ from what was typed */
   numberDifferences: readonly number[]
@@ -65,6 +66,8 @@ export interface Facets {
 }
 
 export interface SearchResponse {
+  /** Full count when the service returns a page. */
+  total?: number
   outcome: Outcome
   hits: SearchHit[]
   /** Matches before the state and status filters */

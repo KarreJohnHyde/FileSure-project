@@ -1,6 +1,6 @@
-import type { NameQuery, QueryWord } from './parseQuery'
-import type { Company, LegalForm } from './types'
-import { LEGAL_WORDS, type MatchKind, type Vocabulary, type WordMatch } from './vocabulary'
+import type { NameQuery, QueryWord } from './parseQuery.js'
+import type { Company, LegalForm } from './types.js'
+import { LEGAL_WORDS, type MatchKind, type Vocabulary, type WordMatch } from './vocabulary.js'
 
 export interface IndexedCompany {
   company: Company

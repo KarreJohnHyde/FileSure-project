@@ -1,4 +1,4 @@
-import type { Company, Facets } from './types'
+import type { Company, Facets } from './types.js'
 
 export interface Filters {
   state?: string | undefined

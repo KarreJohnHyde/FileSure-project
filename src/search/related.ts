@@ -1,5 +1,5 @@
-import { toWords } from './normalize'
-import type { Company } from './types'
+import { toWords } from './normalize.js'
+import type { Company } from './types.js'
 
 export interface RelatedCompanies {
   /** Others with the same registered name */

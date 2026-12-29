@@ -1,4 +1,4 @@
-import type { Vocabulary } from './vocabulary'
+import type { Vocabulary } from './vocabulary.js'
 
 /** "blue peak" is Bluepeak: join neighbours that only make sense together. */
 function joinSplitWords(words: readonly string[], vocabulary: Vocabulary): string[] {

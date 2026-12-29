@@ -1,4 +1,4 @@
-import type { HitGroup, LegalForm, SearchHit } from './types'
+import type { HitGroup, LegalForm, SearchHit } from './types.js'
 
 export interface HitSection {
   group: HitGroup
